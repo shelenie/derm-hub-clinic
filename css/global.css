@@ -630,3 +630,6 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 /* футер: білі точки літають під лінією над розділами (висоту й відступ задає JS) */
 .footer{position:relative;isolation:isolate}
 .foot-fx{position:absolute;top:0;left:0;z-index:-1;display:block;pointer-events:none}
+
+/* онлайн-запис: фон — відео з квітами поверх картинки (те саме положення й паралакс, затемнення ::after зверху) */
+.book-bg{position:absolute;inset:-180px -20px;z-index:-1;width:calc(100% + 40px);height:calc(100% + 360px);object-fit:cover;object-position:center 40%;transform:translate3d(0,var(--py,0px),0);will-change:transform;pointer-events:none}

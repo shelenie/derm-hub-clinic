@@ -636,11 +636,9 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 
 /* хіро десктоп: скло з розмиттям не обрізається заокругленням рамки — даємо йому той самий нижній лівий кут */
 @media (min-width:901px){.hero-glass{border-bottom-left-radius:inherit}}
-/* хіро планшет: «Записатися онлайн» — червона акцентна; обидві кнопки однакової ширини й висоти */
+/* хіро планшет: «Записатися онлайн» — червона акцентна */
 @media (min-width:641px) and (max-width:900px){
   .hero-glass .btn-pop,.hero-glass .btn-pop:hover{background:var(--red);color:#fff;border-color:var(--red)}
-  .hero-glass .hero-cta{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(100%,400px)}
-  .hero-glass .hero-cta>.btn,.hero-glass .hero-cta>.hg-link{width:100%;min-height:58px;margin:0;justify-content:center;box-sizing:border-box}
 }
 /* вузькі ноутбуки (901–1180): у шапці без телефону, щоб «Записатися» вміщалась (телефон є у футері й меню) */
 @media (min-width:901px) and (max-width:1180px){.head .head-tel,.head .head-div{display:none}}
@@ -660,8 +658,13 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 /* хіро (усі екрани): «Записатися онлайн» — червона головна кнопка */
 .hero-glass .btn-pop{background:var(--red);color:#fff;border-color:var(--red)}
 .hero-glass .btn-pop:hover{background:var(--red-d,#a51f25);color:#fff;border-color:var(--red-d,#a51f25)}
-/* хіро десктоп: дві кнопки однакової ширини й висоти — в ряд, а якщо не вміщаються, одна під одною */
-@media (min-width:901px){
-  .hero-glass .hero-cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;max-width:560px}
-  .hero-glass .hero-cta>.btn,.hero-glass .hero-cta>.hg-link{width:100%;margin:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:clamp(48px,7.6vh,58px);min-height:0;padding-block:0}
+/* хіро (планшет і десктоп): кнопки звичайного розміру, «Записатися онлайн» тієї ж ширини, що й «Послуги та ціни» */
+@media (min-width:641px){
+  .hero-glass .hero-cta{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-auto-rows:1fr;width:max-content;max-width:none;align-self:flex-start;justify-self:start}
+  .hero-glass .hero-cta>.btn,.hero-glass .hero-cta>.hg-link{justify-content:center;text-align:center}
 }
+@media (min-width:641px) and (max-width:1180px){.hero-glass .hero-cta{grid-auto-flow:row}}
+/* кнопки: два стандарти висоти — основні 54px, малі (у картках, на карті, у футері) 46px */
+#about .btn{min-height:54px;box-sizing:border-box;display:inline-flex;align-items:center}
+.more-btn,.map-open{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:640px){.hero-glass .hg-link{min-height:54px}}

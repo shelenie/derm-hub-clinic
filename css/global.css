@@ -617,7 +617,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   #care-plan .ab-pyr{grid-template-columns:minmax(0,clamp(300px,24vw,440px)) minmax(0,1fr);column-gap:clamp(48px,5vw,110px)}
   #care-plan .pyr-copy{max-width:none}
 }
-@media (min-width:901px) and (max-width:1240px){
+@media (min-width:901px) and (max-width:1400px){
   #care-plan .ab-pyr{grid-template-columns:minmax(0,1fr)}
 }
 .cpa-body>span,.cpa-step b{overflow-wrap:anywhere}
@@ -668,3 +668,9 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 #about .btn{min-height:54px;box-sizing:border-box;display:inline-flex;align-items:center}
 .more-btn,.map-open{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
 @media (max-width:640px){.hero-glass .hg-link{min-height:54px}}
+/* «Лікуємо» на ноутбуках (901–1400): ширша панель і компактніші плашки — по 2–3 в рядок, секція не розтягується */
+@media (min-width:901px) and (max-width:1400px){
+  .ab-stage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .ab-treat .tags{gap:6px}
+  .ab-treat .tags li{padding:6px 11px;font-size:13px}
+}

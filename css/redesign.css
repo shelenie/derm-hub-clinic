@@ -177,7 +177,7 @@ h1,h2,h3,p{margin:0}
 .d-cols ul.pr li{align-items:baseline}
 .d-cols .wide{grid-column:span 2}
 .d-cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:1100px){.d-cols.c3{grid-template-columns:1fr 1fr}.d-cols.c3 .wide{grid-column:span 2}}
+@media (max-width:900px){.d-cols.c3{grid-template-columns:1fr 1fr}.d-cols.c3 .wide{grid-column:span 2}}
 @media (max-width:640px){.d-cols.c3,.d-cols.c3 .wide ul{grid-template-columns:1fr}.d-cols.c3 .wide{grid-column:auto}}
 .d-cols .wide ul{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
 .d-cols .na{color:var(--ink3);font-weight:400}
@@ -316,7 +316,7 @@ h1,h2,h3,p{margin:0}
 .reveal.in{opacity:1;transform:none}
 
 /* ПЛАНШЕТ (≤1100px) */
-@media (max-width:1100px){
+@media (max-width:900px){
   :root{--pad:clamp(20px,4vw,40px)}
   .navpill,.phone{display:none}
   .burger{display:block}
@@ -474,7 +474,7 @@ h1,h2,h3,p{margin:0}
 .b-addr .glass{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 18px;border-radius:var(--r-m);display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
 .b-addr b{font-weight:500;font-size:16px}.b-addr small{font-size:13px;opacity:.92}
 
-@media (max-width:1100px){
+@media (max-width:900px){
   .rail{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
   .dirs-row .dir{width:42%;height:440px}
   .ba{height:320px}
@@ -553,7 +553,7 @@ h1,h2,h3,p{margin:0}
 #about .b-card{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1px 0 #fff}
 #about .b-red{background:rgba(193,38,44,.88)}
 
-@media (max-width:1100px){
+@media (max-width:900px){
   .hero-frame>img,.hero-frame>video,.hero-frame>canvas{width:100%}
   .hero-word{display:none}
   .hero-glass{left:12px;right:12px;top:auto;bottom:12px;width:auto;padding:clamp(22px,4vw,36px);border:1px solid rgba(255,255,255,.3);border-radius:24px;display:block}
@@ -573,7 +573,7 @@ h1,h2,h3,p{margin:0}
 .hw-in,.hw-out{position:static;display:block}
 .hw-out{text-shadow:none}
 .hg-zone{margin-top:clamp(22px,2.4vw,36px)}
-@media (max-width:1100px){.hero-word{display:none}}
+@media (max-width:900px){.hero-word{display:none}}
 .hero-word{font-size:clamp(78px,6.6vw,140px);margin-top:clamp(16px,2.4vh,32px)}
 .hg-body{padding-top:clamp(20px,3vh,40px)}
 .hg-body h1{font-size:clamp(36px,3vw,60px)}
@@ -614,7 +614,7 @@ h1,h2,h3,p{margin:0}
 .d-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .d-list li{padding:8px 14px;border-radius:999px;background:#fff;font-size:14px}
 .d-about-f{margin-top:16px;font-size:14px!important;color:var(--ink)!important}
-@media (max-width:1100px){.hero-glass>*{max-width:none}.hero-glass{padding-bottom:clamp(22px,4vw,36px)}}
+@media (max-width:900px){.hero-glass>*{max-width:none}.hero-glass{padding-bottom:clamp(22px,4vw,36px)}}
 @media (max-width:640px){.d-about.has-photo{grid-template-columns:1fr}.d-about img{aspect-ratio:16/10}.rv{width:84vw}}
 .rv-shot{display:flex;align-items:center;justify-content:center}
 .rv-shot img{max-width:100%;max-height:100%;min-height:0}
@@ -626,7 +626,7 @@ h1,h2,h3,p{margin:0}
 @media (max-width:640px){.d-about.has-photo{grid-template-columns:1fr}.d-about img{max-width:100%;max-height:220px;justify-self:start}}
 
 /* v10: усі вкладки прайсу однакової висоти — 2 фіксовані ряди */
-@media (min-width:1101px){
+@media (min-width:901px){
   .panel.on{grid-template-rows:repeat(2,minmax(clamp(312px,37vh,390px),auto))}
   .panel.two .svc{min-height:0;gap:16px}
   .svc.tall{grid-row:span 2}
@@ -634,9 +634,9 @@ h1,h2,h3,p{margin:0}
   .svc-cta.wide{justify-content:space-between}
   .svc-cta.wide h3{max-width:16em}
 }
-@media (max-width:1100px){ .svc.tall{grid-row:auto} }
+@media (max-width:900px){ .svc.tall{grid-row:auto} }
 .svc-pic{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:var(--r-m)}
-@media (max-width:1100px){.svc-pic{display:none}}
+@media (max-width:900px){.svc-pic{display:none}}
 
 /* v11: ШАПКА поверх хіро (референс ICE|LEND) — без окремої смуги */
 :root{--head:88px;--hp:clamp(36px,3.4vw,64px)}
@@ -671,8 +671,8 @@ html{scroll-padding-top:96px}
 .hero{padding:12px}
 .hero-frame{height:max(calc(100svh - 24px),680px)}
 .hero-glass{padding-top:calc(var(--head) + clamp(18px,2vw,32px))}
-@media (min-width:1101px){.hero-shade{background:linear-gradient(180deg,rgba(20,16,14,.3) 0,rgba(20,16,14,0) 160px),linear-gradient(0deg,rgba(20,16,14,.45) 0%,rgba(20,16,14,0) 30%),linear-gradient(270deg,rgba(20,16,14,.32) 0%,rgba(20,16,14,0) 20%)}}
-@media (max-width:1100px){
+@media (min-width:901px){.hero-shade{background:linear-gradient(180deg,rgba(20,16,14,.3) 0,rgba(20,16,14,0) 160px),linear-gradient(0deg,rgba(20,16,14,.45) 0%,rgba(20,16,14,0) 30%),linear-gradient(270deg,rgba(20,16,14,.32) 0%,rgba(20,16,14,0) 20%)}}
+@media (max-width:900px){
   :root{--head:72px}
   .head{top:10px;left:10px;right:10px;padding-inline:14px 14px}
   .navline,.head-tel,.head .langs{display:none}
@@ -691,14 +691,14 @@ html{scroll-padding-top:96px}
   .hero{padding:8px}
   .hero-frame{height:max(calc(100svh - 16px),560px)}
 }
-@media (min-width:1101px){.hero-glass .eyebrow{white-space:nowrap;max-width:none}}
-@media (min-width:1101px){
+@media (min-width:901px){.hero-glass .eyebrow{white-space:nowrap;max-width:none}}
+@media (min-width:901px){
   .navline{gap:clamp(16px,1.8vw,34px)}
   .navline a{font-size:11.5px;letter-spacing:.12em}
   .head:not(.solid) .head-cta{display:none}
 }
-@media (min-width:1101px) and (max-width:1400px){.navline{gap:16px}.navline a{font-size:11px;letter-spacing:.08em}.head{gap:16px}}
-@media (min-width:1101px) and (max-width:1180px){.head .langs{display:none}}
+@media (min-width:901px) and (max-width:1400px){.navline{gap:16px}.navline a{font-size:11px;letter-spacing:.08em}.head{gap:16px}}
+@media (min-width:901px) and (max-width:1180px){.head .langs{display:none}}
 .foot-emblem{margin-bottom:clamp(24px,2.4vw,36px)}
 .foot-emblem svg{animation-duration:30s}
 .head.solid,.head.open{background:rgba(251,250,248,.9)}
@@ -710,7 +710,7 @@ html{scroll-padding-top:96px}
 .head.glass{height:72px;background:rgba(24,18,16,.24);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border-bottom-color:rgba(255,255,255,.14)}
 .head.solid,.head.open{height:72px;background:rgba(251,250,248,.86);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border-bottom-color:rgba(28,28,28,.07)}
 .brand{transition:transform .45s}.head.glass .brand,.head.solid .brand{transform:scale(.86);transform-origin:left center}
-@media (max-width:1100px){
+@media (max-width:900px){
   .head,.head.solid,.head.open{padding-inline:16px}
   .head.glass,.head.solid,.head.open{height:64px}
   .hero-frame{height:max(100svh,600px);border-radius:0 0 28px 28px}
@@ -813,7 +813,7 @@ html{scroll-padding-top:96px}
 .bigword{pointer-events:none}
 .map-link{position:absolute;inset:0;z-index:2}
 .map{cursor:pointer}
-@media (max-width:1100px){.foot-bottom{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.foot-bottom{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.foot-bottom{grid-template-columns:1fr}.fb-legal{flex-direction:column}}
 /* 10) кнопка «Нагору» — скло, як шапка */
 .to-top{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:40;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;color:var(--ink);background:rgba(251,250,248,.6);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(28,20,18,.12);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s,transform .35s,background .2s,color .2s}
@@ -822,7 +822,7 @@ html{scroll-padding-top:96px}
 .to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* v18: текст хіро — вгору під шапку; зона і кнопки лишаються внизу */
-@media (min-width:1101px){
+@media (min-width:901px){
   .hero-glass{padding-top:calc(var(--head) + clamp(28px,4vh,56px))}
   .hg-body{padding-top:0;flex:1;display:flex;flex-direction:column}
   .hg-body .hg-zone{margin-top:auto}
@@ -832,13 +832,13 @@ html{scroll-padding-top:96px}
 
 /* v19 */
 /* Про клініку: інтер'єр на 2 ряди, «Лікуємо» широко, ресепшн + адреса під ним */
-@media (min-width:1101px){
+@media (min-width:901px){
   .b-int{grid-column:1/5;grid-row:3/5}
   .b-treat{grid-column:5/13;grid-row:3/4}
   .b-rec{grid-column:5/9;grid-row:4/5}
   .b-addr{grid-column:9/13;grid-row:4/5}
 }
-@media (min-width:641px) and (max-width:1100px){
+@media (min-width:641px) and (max-width:900px){
   .b-treat{grid-column:1/7;order:1}
   .b-int{grid-column:1/4;grid-row:auto/span 2}
   .b-rec,.b-addr{grid-column:4/7}
@@ -862,9 +862,9 @@ html{scroll-padding-top:96px}
 .map:hover .map-open{background:var(--red);color:#fff}
 .map .osm{position:absolute;left:16px;bottom:10px;font-size:11px;color:#8A8480}
 .map .pin-card{z-index:1}
-@media (min-width:1101px){.foot-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}
+@media (min-width:901px){.foot-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}
 @media (max-width:640px){.map .osm{bottom:auto;top:auto;left:16px;bottom:74px}}
-@media (max-width:1100px){ .foot-main{grid-template-columns:1fr} .map{min-height:340px} }
+@media (max-width:900px){ .foot-main{grid-template-columns:1fr} .map{min-height:340px} }
 @media (max-width:640px){
   .fc-list{grid-template-columns:1fr}
   .foot-card .btns{flex-direction:column}.foot-card .btns .btn{justify-content:center}
@@ -875,7 +875,7 @@ html{scroll-padding-top:96px}
 
 /* v20 */
 /* хіро: текст нижче і з повітрям; зона, кнопки і DERM HUB — вище */
-@media (min-width:1101px){
+@media (min-width:901px){
   .hero-glass{padding-top:calc(var(--head) + clamp(64px,11vh,130px));padding-bottom:calc(var(--hp) + clamp(150px,13vw,240px))}
   .hg-body .eyebrow{margin-bottom:clamp(26px,3.4vh,40px)}
   .hg-body h1{margin-bottom:clamp(26px,3.4vh,40px)}
@@ -890,10 +890,10 @@ html{scroll-padding-top:96px}
 /* контакти: біла емблема, карта-арка */
 .fc-emblem{margin-bottom:4px}
 .fc-top{gap:20px}
-@media (min-width:1101px){.foot-main{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+@media (min-width:901px){.foot-main{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
 .foot-main .map{min-height:0;border-radius:999px 999px var(--r-l) var(--r-l)}
 .fb-legal-r{display:flex;gap:24px;flex-wrap:wrap}
-@media (max-width:1100px){.foot-main .map{height:420px;max-width:440px;width:100%;justify-self:center}}
+@media (max-width:900px){.foot-main .map{height:420px;max-width:440px;width:100%;justify-self:center}}
 @media (max-width:640px){.foot-main .map{height:360px}.fb-legal-r{flex-direction:column;gap:8px}}
 .agree a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* поп-ап політики */
@@ -978,7 +978,7 @@ html{scroll-padding-top:96px}
 .foot-card .btns{gap:12px}
 
 /* v26: «Про клініку» без інтер'єру і вивіски; фото команди менше; фон-інтер'єр чіткіший */
-@media (min-width:1101px){
+@media (min-width:901px){
   #about .bento{grid-template-rows:minmax(clamp(320px,40vh,380px),auto) minmax(clamp(250px,30vh,300px),auto)}
   #about .b-intro{grid-column:1/6;grid-row:1/2}
   #about .b-team{grid-column:6/9;grid-row:1/2}
@@ -987,7 +987,7 @@ html{scroll-padding-top:96px}
   #about .b-diag{grid-column:4/7;grid-row:2/3}
   #about .b-treat{grid-column:7/13;grid-row:2/3;order:0}
 }
-@media (min-width:641px) and (max-width:1100px){
+@media (min-width:641px) and (max-width:900px){
   #about .b-intro{grid-column:1/7;grid-row:auto}
   #about .b-team{grid-column:1/4;grid-row:auto}
   #about .b-rec{grid-column:4/7;grid-row:auto}
@@ -1004,19 +1004,19 @@ html{scroll-padding-top:96px}
 
 /* v27: карта в контактах — картка (як картка контактів), а не арка */
 .foot-main .map{border-radius:var(--r-l);align-self:stretch;min-height:clamp(380px,50vh,520px);box-shadow:inset 0 0 0 1px var(--line)}
-@media (max-width:1100px){.foot-main .map{height:380px;min-height:0;max-width:none;justify-self:stretch}}
+@media (max-width:900px){.foot-main .map{height:380px;min-height:0;max-width:none;justify-self:stretch}}
 @media (max-width:640px){.foot-main .map{height:300px}}
 
 /* v28: «Про клініку» + «Лікарі» в одній секції, без фону і без фото команди/ресепшну */
 #about{background:none}
-@media (min-width:1101px){
+@media (min-width:901px){
   #about .bento{grid-template-rows:auto auto}
   #about .b-intro{grid-column:1/6;grid-row:1/3}
   #about .b-treat{grid-column:6/13;grid-row:1/2}
   #about .b-red{grid-column:6/9;grid-row:2/3}
   #about .b-diag{grid-column:9/13;grid-row:2/3}
 }
-@media (min-width:641px) and (max-width:1100px){
+@media (min-width:641px) and (max-width:900px){
   #about .b-intro{grid-column:1/7}
   #about .b-treat{grid-column:1/7}
 }
@@ -1085,7 +1085,7 @@ html{scroll-padding-top:96px}
 .rvx-more{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.9)}
 .rvx-more:hover{background:#fff;border-color:#fff}
 .rvx-n{color:var(--ink3)}
-@media (max-width:1100px){
+@media (max-width:900px){
   .rvx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rvq:nth-child(3n){border-right:1px solid rgba(255,255,255,.75)}
   .rvq:nth-child(2n){border-right:0}
@@ -1107,10 +1107,10 @@ html{scroll-padding-top:96px}
 
 /* v32: хіро — уміщається в будь-яку висоту екрана; підписи не наїжджають на DERM HUB */
 
-@media (min-width:1101px){
+@media (min-width:901px){
   .hero-frame{height:100svh;min-height:600px}
 }
-@media (min-width:1101px) and (max-height:920px){
+@media (min-width:901px) and (max-height:920px){
   .hero-glass{padding-top:calc(var(--head) + clamp(16px,6vh,90px));padding-bottom:calc(var(--hp) + min(clamp(150px,13vw,240px),20vh))}
   .hero-word{font-size:min(clamp(110px,10vw,200px),17vh)}
   .hg-body .eyebrow{margin-bottom:clamp(12px,2.6vh,40px)}
@@ -1121,14 +1121,14 @@ html{scroll-padding-top:96px}
 }
 
 /* v33: DERM HUB нижче й пропорційно висоті екрана — не наїжджає на точки */
-@media (min-width:1101px){
+@media (min-width:901px){
   .hero-frame{--hw:min(clamp(100px,9vw,180px),14.5vh);--hwb:clamp(10px,1.8vh,26px)}
   .hero-word{font-size:var(--hw);bottom:var(--hwb)}
   .hero-glass{padding-bottom:calc(var(--hwb) + var(--hw) * .8 + clamp(28px,4.6vh,60px))}
 }
 
 /* v34: DERM HUB більший (але не більший за висоту екрана) */
-@media (min-width:1101px){
+@media (min-width:901px){
   .hero-frame{--hw:min(clamp(110px,10vw,200px),18vh)}
 }
 
@@ -1151,7 +1151,7 @@ html{scroll-padding-top:96px}
 
 /* v38: планшет і телефон — статичне портретне фото замість відео на скролі */
 .hero-mob{display:none}
-@media (max-width:1100px){
+@media (max-width:900px){
   .hero-frame>canvas{display:none}
   .hero-frame>.hero-mob{display:block;object-fit:cover;object-position:50% 40%}
   .hero-spacer{height:0}
@@ -1164,20 +1164,20 @@ html{scroll-padding-top:96px}
 @media (max-width:640px){
   .hero-frame>.hero-mob{top:-58%;bottom:auto;height:152%;object-position:50% 50%}
 }
-@media (min-width:641px) and (max-width:1100px){
+@media (min-width:641px) and (max-width:900px){
   .hero-frame>.hero-mob{top:-50%;bottom:auto;height:145%;object-position:50% 50%}
 }
 /* v39: DERM HUB росте разом з екраном (ширина), межа — висота екрана */
-@media (min-width:1101px){
+@media (min-width:901px){
   .hero-frame{--hw:min(clamp(110px,11vw,260px),20vh);--hwb:clamp(6px,1.2vh,20px)}
 }
 /* точка, через яку йде лінія активної зони, на цей час ховається */
 .co.placed.dim .pt{opacity:0;pointer-events:none;transition:opacity .3s}
 /* v40: планшет горизонтально — горизонтальне відео, обличчя над склом */
-@media (min-width:641px) and (max-width:1100px){
+@media (min-width:641px) and (max-width:900px){
   .hero-frame>.hero-mob.land{top:0;height:100%;object-position:52% 30%}
 }
-@media (min-width:641px) and (max-width:1100px) and (orientation:landscape){
+@media (min-width:641px) and (max-width:900px) and (orientation:landscape){
   .hero-glass{max-width:min(500px,50%)}
   .hero-frame>.hero-mob.land{object-position:8% 30%}
 }
@@ -1194,7 +1194,7 @@ html{scroll-padding-top:96px}
 .fc-title h2{margin:0}
 .fc-title .fc-emblem{flex:none}
 /* футер «Онлайн-запис» — підпис і кнопка по центру одне під одним */
-@media (min-width:1101px){.fb-cta{align-items:center;text-align:center}.fb-cta .btn{align-self:center}}
+@media (min-width:901px){.fb-cta{align-items:center;text-align:center}.fb-cta .btn{align-self:center}}
 /* DERM HUB великими — менший кегль, щоб влазило в ширину */
 .bigword{font-size:clamp(56px,12.4vw,230px);letter-spacing:-.01em}
 @media (max-width:640px){.bigword{font-size:15.5vw}}
@@ -1244,7 +1244,7 @@ html{scroll-padding-top:96px}
 .ab-treat{display:flex;flex-direction:column;gap:18px;align-self:end}
 .ab-treat .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .ab-treat .tags li{padding:8px 14px;border-radius:999px;font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26)}
-@media (max-width:1100px){
+@media (max-width:900px){
   .ab-stage{grid-template-columns:1fr;min-height:0}
   .ab-treat{align-self:stretch}
 }
@@ -1256,7 +1256,7 @@ html{scroll-padding-top:96px}
 }
 
 /* v46: шапка при скролі (десктоп) — прозоре скло, як iOS */
-@media (min-width:1101px){
+@media (min-width:901px){
   .head.solid,.head.open{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.2));
     -webkit-backdrop-filter:blur(28px) saturate(185%) brightness(1.04);backdrop-filter:blur(28px) saturate(185%) brightness(1.04);
     border-bottom:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 30px rgba(28,20,18,.06)}
@@ -1274,21 +1274,21 @@ html{scroll-padding-top:96px}
   .tab{font-size:clamp(22px,3.2vw,34px);white-space:nowrap}
 }
 /* лікарі на планшеті — сітка 2×2 замість обрізаної стрічки */
-@media (min-width:641px) and (max-width:1100px){
+@media (min-width:641px) and (max-width:900px){
   .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-inline:0;padding:0;gap:16px}
   .doc{flex:none;height:clamp(440px,62vw,620px)}
 }
 /* футер на планшеті — дві рівні колонки, «Онлайн-запис» окремим рядком зліва */
-@media (min-width:641px) and (max-width:1100px){
+@media (min-width:641px) and (max-width:900px){
   .foot-bottom{grid-template-columns:1fr 1fr;align-items:start}
   .fb-cta{grid-column:1/-1;align-items:flex-start;text-align:left}
   .fb-cta .btn{align-self:flex-start}
 }
 /* хіро на планшеті — кнопка «Послуги та ціни» нормальної висоти */
-@media (max-width:1100px){.hero-glass .hg-link{min-height:54px;align-items:center}}
+@media (max-width:900px){.hero-glass .hg-link{min-height:54px;align-items:center}}
 /* «До і після» на 13″ — картки нижчі, щоб заголовок, фільтри й картки вміщались на екран */
-@media (min-width:1101px) and (max-width:1600px){.ba{height:clamp(260px,38vh,380px)}}
-@media (min-width:1101px) and (max-height:900px){.ba{height:clamp(230px,34vh,330px)}.case-cap{padding:14px 18px 16px}}
+@media (min-width:901px) and (max-width:1600px){.ba{height:clamp(260px,38vh,380px)}}
+@media (min-width:901px) and (max-height:900px){.ba{height:clamp(230px,34vh,330px)}.case-cap{padding:14px 18px 16px}}
 
 /* v48 */
 /* контакти: «( Контакти )» одразу над заголовком */
@@ -1306,7 +1306,7 @@ html{scroll-padding-top:96px}
 /* 1) вкладки цін: на ноутбуці — один рядок, кегль підлаштовується; на планшеті й телефоні — рівна сітка */
 .tabs{flex-wrap:nowrap;gap:clamp(16px,1.8vw,30px)}
 .tab{font-size:clamp(22px,2.1vw,44px);white-space:nowrap}
-@media (max-width:1100px){
+@media (max-width:900px){
   .tabs{display:grid;grid-template-columns:repeat(3,max-content);justify-content:start;gap:14px clamp(24px,4vw,44px);overflow:visible;margin-inline:0;padding:0}
   .tab{font-size:clamp(22px,3.4vw,32px);text-align:left}
 }
@@ -1343,7 +1343,7 @@ html{scroll-padding-top:96px}
 .ab-facts .b-k{align-self:start}
 .ab-stage{min-height:min(96vh,940px);padding-block:clamp(40px,7vh,96px)}
 .ab-stage::before{background:linear-gradient(180deg,rgba(20,14,13,.34),rgba(20,14,13,.58))}
-@media (max-width:1100px){.ab-stage{min-height:0;padding-block:clamp(24px,4vw,48px)}}
+@media (max-width:900px){.ab-stage{min-height:0;padding-block:clamp(24px,4vw,48px)}}
 
 /* v52 */
 /* форма запису: поля не виходять за край на 13″ */
@@ -1358,7 +1358,7 @@ html{scroll-padding-top:96px}
 
 /* v53 */
 /* запис: ліва й права картки однакової висоти */
-@media (min-width:1101px){
+@media (min-width:901px){
 }
 
 /* EN: примітка про переклад у політиці */
@@ -1373,7 +1373,7 @@ html{scroll-padding-top:96px}
 /* кнопка в шапці — завжди в один рядок */
 .head-cta{white-space:nowrap;flex:none}
 /* хіро: більше повітря між лічильником зон і кнопками */
-@media (min-width:1101px){.hero-glass .hero-cta{margin-top:clamp(32px,4.4vh,56px)}}
+@media (min-width:901px){.hero-glass .hero-cta{margin-top:clamp(32px,4.4vh,56px)}}
 /* «Про клініку»: всередині фону — повні відступи зверху і знизу */
 .ab-stage{min-height:0;padding-block:var(--space-inner)}
 .head.nav-t3{gap:12px}.head.nav-t3 .navline{gap:10px}.head.nav-t3 .navline a{font-size:10px;letter-spacing:.02em}.head.nav-t3 .langs{transform:scale(.9)}

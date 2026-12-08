@@ -39,7 +39,7 @@
   --glass-dark-border:rgba(255,255,255,.24);
   --glass-hl:inset 0 1px 0 rgba(255,255,255,.4);
 }
-@media (max-width:1100px){
+@media (max-width:900px){
   :root{--space-section:112px;--space-head:40px;--space-block:72px}
 }
 @media (max-width:640px){
@@ -138,7 +138,7 @@
 .ab-pyr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,4vw,80px);align-items:center;margin-top:var(--space-section)}
 .pyr-copy .h-l{margin:14px 0 18px}
 .pyr-copy .muted{max-width:30em;margin:0}
-@media (max-width:1100px){
+@media (max-width:900px){
   .ab-pyr{grid-template-columns:1fr}
 }
 }
@@ -159,13 +159,13 @@
 .ab-main{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:0}
 .ab-main h2,.ab-main .ab-lead{text-shadow:0 1px 14px rgba(0,0,0,.3)}
 html.ab-v2 .ab-treat{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:0}
-@media (max-width:1100px){.ab-main,html.ab-v2 .ab-treat{padding-inline:0}}
+@media (max-width:900px){.ab-main,html.ab-v2 .ab-treat{padding-inline:0}}
 /* піраміда: місце зліва під плашки, що розкриваються, — щоб не наїжджали на текст */
-@media (min-width:1101px){
+@media (min-width:901px){
   #care-plan .ab-pyr{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(120px,13vw,260px)}
   #care-plan .pyr-copy{max-width:24em}
 }
-@media (min-width:1101px) and (max-width:1400px){
+@media (min-width:901px) and (max-width:1400px){
   #care-plan .pyr-copy{max-width:19em}
 }
 
@@ -196,14 +196,14 @@ html.ab-v2 .ab-treat{background:none;border:0;box-shadow:none;-webkit-backdrop-f
 /* поява: яруси виростають знизу догори, потім підсвічується ярус 1 */
 @media (min-width:701px) and (max-width:1700px){
 }
-@media (min-width:1101px){
+@media (min-width:901px){
   #care-plan .ab-pyr{grid-template-columns:minmax(0,1fr) minmax(0,min(56%,820px))}
   #care-plan .pyr-copy{max-width:30em}
 }
-@media (min-width:1101px) and (max-width:1400px){#care-plan .pyr-copy{max-width:24em}}
+@media (min-width:901px) and (max-width:1400px){#care-plan .pyr-copy{max-width:24em}}
 #care-plan .pyr-copy .muted{text-wrap:balance}
-@media (min-width:1101px) and (max-width:1400px){#care-plan .pyr-copy{max-width:21em}}
-@media (min-width:1101px) and (max-width:1400px){#care-plan .pyr-copy{max-width:19em}}
+@media (min-width:901px) and (max-width:1400px){#care-plan .pyr-copy{max-width:21em}}
+@media (min-width:901px) and (max-width:1400px){#care-plan .pyr-copy{max-width:19em}}
 
 /* Про клініку: фон — відео процедури (заставка, поки вантажиться / на телефоні) */
 .ab-stage{background:#2b2523 url(../img/about-poster.jpg) center 40%/cover}
@@ -272,7 +272,7 @@ html.ba-c .ba-sec .case{background:rgba(255,255,255,.55)}
 html.ba-c .ba-sec,html.ba-c #reviews{background-attachment:fixed}
 
 /* запис: лівий блок вужчий */
-@media (min-width:1101px){
+@media (min-width:901px){
   .book-text{max-width:32em}
 }
 /* відео в «Про клініку»: без смуги по краю — трохи більше за секцію й обрізане по її заокругленню */
@@ -330,7 +330,7 @@ html.ba-a .ba-sec{border-radius:clamp(28px,3vw,var(--r-xl)) clamp(28px,3vw,var(-
 .map-attr{position:absolute;left:14px;bottom:10px;z-index:2;font-size:10px;line-height:1.3;color:rgba(60,50,45,.6);pointer-events:none}
 .map-pin span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:7px 13px;border-radius:999px;background:var(--red);color:#fff;font:500 13px/1 var(--sans);letter-spacing:.02em;box-shadow:0 6px 18px rgba(120,20,24,.25)}
 /* «Лікуємо»: картка по висоті вмісту, по центру лівої колонки */
-@media (min-width:1101px){.ab-treat{align-self:center}}
+@media (min-width:901px){.ab-treat{align-self:center}}
 /* «Популярні процедури»: більше повітря над треком */
 .dirs-row + .rail-bar{margin-top:calc(var(--space-track) + clamp(24px,3.4vh,40px))}
 .map .map-gl{position:absolute;inset:0;width:100%;height:100%}
@@ -345,7 +345,7 @@ html.ba-a .ba-sec{border-radius:clamp(28px,3vw,var(--r-xl)) clamp(28px,3vw,var(-
 .svc-cta:not(.wide) .cta-doc{width:100%;height:100%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 78%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 78%);opacity:.55}
 .svc-cta.wide h3{max-width:12em}
 /* «Про клініку»: вища секція — більше видно відео; картка «Лікуємо» вужча */
-@media (min-width:1101px){
+@media (min-width:901px){
   .ab-stage{min-height:min(100svh,1000px);padding-block:clamp(72px,12vh,140px);grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:clamp(48px,8vw,160px)}
 }
 .svc-cta:not(.wide) .cta-more{display:none}
@@ -475,7 +475,7 @@ html.ba-a .ba-sec{border-radius:clamp(28px,3vw,var(--r-xl)) clamp(28px,3vw,var(-
   .hero-shade::after{content:'';position:absolute;inset:0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 56%);mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 56%)}
 }
 /* меню на телефоні/планшеті: перемикач мови всередині, більше повітря */
-@media (max-width:1100px){
+@media (max-width:900px){
   .head .head-r>.langs{display:none}
   .head .mnav .langs{display:grid;align-self:flex-start;margin:22px 0 4px}
   .head .mnav .langs button{padding:9px 16px;font-size:12px}
@@ -613,11 +613,11 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:700px){#care-plan .pyr-copy h2{margin-bottom:34px}}
 
 /* план догляду: на ноутбуках 13–15" сходинкам більше ширини (текст і плашки не вилазять) */
-@media (min-width:1101px){
+@media (min-width:901px){
   #care-plan .ab-pyr{grid-template-columns:minmax(0,clamp(300px,24vw,440px)) minmax(0,1fr);column-gap:clamp(48px,5vw,110px)}
   #care-plan .pyr-copy{max-width:none}
 }
-@media (min-width:1101px) and (max-width:1240px){
+@media (min-width:901px) and (max-width:1240px){
   #care-plan .ab-pyr{grid-template-columns:minmax(0,1fr)}
 }
 .cpa-body>span,.cpa-step b{overflow-wrap:anywhere}
@@ -633,3 +633,35 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 
 /* онлайн-запис: фон — відео з квітами поверх картинки (те саме положення й паралакс, затемнення ::after зверху) */
 .book-bg{position:absolute;inset:-180px -20px;z-index:-1;width:calc(100% + 40px);height:calc(100% + 360px);object-fit:cover;object-position:center 40%;transform:translate3d(0,var(--py,0px),0);will-change:transform;pointer-events:none}
+
+/* хіро десктоп: скло з розмиттям не обрізається заокругленням рамки — даємо йому той самий нижній лівий кут */
+@media (min-width:901px){.hero-glass{border-bottom-left-radius:inherit}}
+/* хіро планшет: «Записатися онлайн» — червона акцентна; обидві кнопки однакової ширини й висоти */
+@media (min-width:641px) and (max-width:900px){
+  .hero-glass .btn-pop,.hero-glass .btn-pop:hover{background:var(--red);color:#fff;border-color:var(--red)}
+  .hero-glass .hero-cta{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(100%,400px)}
+  .hero-glass .hero-cta>.btn,.hero-glass .hero-cta>.hg-link{width:100%;min-height:58px;margin:0;justify-content:center;box-sizing:border-box}
+}
+/* вузькі ноутбуки (901–1180): у шапці без телефону, щоб «Записатися» вміщалась (телефон є у футері й меню) */
+@media (min-width:901px) and (max-width:1180px){.head .head-tel,.head .head-div{display:none}}
+/* футер: великий «DERM HUB» на всю ширину контенту на будь-якому екрані (ширина тексту ≈ 4,9 × розмір шрифту) */
+.footer .bigword{font-size:calc((100vw - 2 * var(--pad)) / 5.05)}
+
+/* хіро (десктоп): «DERM HUB» — сериф, як у футері й на вивісці ; baseline на нижньому краї ставить JS через --hwb */
+@media (min-width:901px){
+  .hero-word{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+}
+/* «Лікуємо»: плашки оживають під курсором — м'яко піднімаються й світлішають */
+.ab-treat .tags li{transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,box-shadow .35s}
+@media (hover:hover) and (pointer:fine){
+  .ab-treat .tags li:hover{transform:translateY(-4px);background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+}
+@media (prefers-reduced-motion:reduce){.ab-treat .tags li:hover{transform:none}}
+/* хіро (усі екрани): «Записатися онлайн» — червона головна кнопка */
+.hero-glass .btn-pop{background:var(--red);color:#fff;border-color:var(--red)}
+.hero-glass .btn-pop:hover{background:var(--red-d,#a51f25);color:#fff;border-color:var(--red-d,#a51f25)}
+/* хіро десктоп: дві кнопки однакової ширини й висоти — в ряд, а якщо не вміщаються, одна під одною */
+@media (min-width:901px){
+  .hero-glass .hero-cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;max-width:560px}
+  .hero-glass .hero-cta>.btn,.hero-glass .hero-cta>.hg-link{width:100%;margin:0;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:clamp(48px,7.6vh,58px);min-height:0;padding-block:0}
+}

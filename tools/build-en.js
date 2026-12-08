@@ -50,7 +50,8 @@ const P = [
   ['<b>Ліфтинг і моделювання</b><small>від 6 500 грн</small>', '<b>Lifting and contouring</b><small>from UAH 6,500</small>'],
   ['<b>Пілінги</b><small>від 1 000 грн</small>', '<b>Chemical peels</b><small>from UAH 1,000</small>'],
   ['<b>Чистки і HydraFacial</b><small>від 1 500 грн</small>', '<b>Facials and HydraFacial</b><small>from UAH 1,500</small>'],
-  ['<b>Мезо- і плазмотерапія</b><small>ціни в прайсі</small>', '<b>Meso- and plasma therapy</b><small>prices in the price list</small>'],
+  ['<b>Мезо- і плазмотерапія волосся</b><small>від 3 000 грн</small>', '<b>Hair meso- and plasma therapy</b><small>from UAH 3,000</small>'],
+  ['<b>Плазмотерапія обличчя</b><small>від 3 200 грн</small>', '<b>Facial plasma therapy</b><small>from UAH 3,200</small>'],
   // services
   ['Послуги <span class="it">і ціни</span>', 'Services <span class="it">and prices</span>'],
   ['aria-label="Напрями"', 'aria-label="Areas"'],

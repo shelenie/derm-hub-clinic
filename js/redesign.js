@@ -169,10 +169,10 @@ function placeCallouts() {
   const k = Math.max(r.width / W, r.height / H); heroK = k;
   const ox = (r.left - f.left) + (r.width - W * k) * 0.52, oy = (r.top - f.top) + (r.height - H * k) * (isSeq ? SEQ_OY : 0.30);   // як object-position:52% 30%
   const end = Math.min(ox + 1470 * k, f.width - 250);
-  heroImg.parentElement.style.setProperty('--gw', innerWidth > 1100 ? (ox + 985 * k) + 'px' : '34%');   // край скла — одразу лівіше носа                     // лінії закінчуються за волоссям, підпис не вилазить
+  heroImg.parentElement.style.setProperty('--gw', innerWidth > 900 ? (ox + 985 * k) + 'px' : '34%');   // край скла — одразу лівіше носа                     // лінії закінчуються за волоссям, підпис не вилазить
   cos.forEach(c => {
     const x = ox + c.dataset.px * k, y = oy + c.dataset.py * k;
-    c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.width = Math.max(end - x, 40) + 'px';
+    c.style.left = x + 'px'; c.style.top = y + 'px'; const lb = c.querySelector('.lb'), lim = lb ? f.width - lb.offsetWidth - 48 : end; c.style.width = Math.max(Math.min(end, lim) - x, 40) + 'px';   // підпис не вилазить за правий край (вузькі ноутбуки)
     c.classList.add('placed');
   });
   // точки, через які проходить лінія зони, — щоб ховати їх, поки ця зона активна
@@ -217,14 +217,14 @@ if (burger) {
 const heroFrame = document.querySelector('.hero-frame');
 const browPt = document.querySelector('.co .pt');
 const setHead = () => {
-  let solid = !heroFrame || scrollY > (innerWidth <= 1100 ? 8 : heroFrame.parentElement.offsetHeight - head.offsetHeight);   // планшет/телефон: шапка відокремлюється одразу з початком скролу
-  if (heroFrame && browPt && browPt.offsetParent) { const b = browPt.getBoundingClientRect(), hb = head.getBoundingClientRect().bottom; solid = b.top < hb + 24; }
+  let solid = !heroFrame || scrollY > (innerWidth <= 900 ? 8 : heroFrame.parentElement.offsetHeight - head.offsetHeight);   // планшет/телефон: шапка відокремлюється одразу з початком скролу
+  if (heroFrame && browPt && browPt.offsetParent && innerWidth <= 900) { /* лише планшет/телефон; на десктопі шапка прозора, поки видно хіро */ const b = browPt.getBoundingClientRect(), hb = head.getBoundingClientRect().bottom; solid = b.top < hb + 24; }
   head.classList.toggle('solid', solid);
   head.classList.toggle('glass', solid);
   // над хіро меню не заходить на скляну панель: якщо не вміщується правіше за неї — ущільнюємо шапку (без телефону, дрібніше меню)
   const nav = head.querySelector('.navline'), hg = document.querySelector('.hero-glass');
   head.classList.remove('nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5');
-  if (nav && hg && innerWidth > 1100 && !solid) {
+  if (nav && hg && innerWidth > 900 && !solid) {
     const over = () => nav.getBoundingClientRect().left < hg.getBoundingClientRect().right + 24;
     for (const c of ['nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5']) { if (!over()) break; head.classList.add(c); }   // спершу ущільнюємо меню, ховаємо соцмережі; телефон — лише в крайньому разі
   }
@@ -313,7 +313,7 @@ if (isSeq) {
   const src = i => 'img/hero-seq/f' + String(i + 1).padStart(3, '0') + '.webp';
   // кадри вантажимо лише на комп'ютері; на планшеті й телефоні — статичне фото (img.hero-mob)
   let seqLoaded = false;
-  const loadFrames = () => { if (seqLoaded || innerWidth <= 1100) return; seqLoaded = true; frames[SEQ_N - 1].src = src(SEQ_N - 1); frames.forEach((im, i) => { if (i < SEQ_N - 1) im.src = src(i); }); };
+  const loadFrames = () => { if (seqLoaded || innerWidth <= 900) return; seqLoaded = true; frames[SEQ_N - 1].src = src(SEQ_N - 1); frames.forEach((im, i) => { if (i < SEQ_N - 1) im.src = src(i); }); };
   loadFrames(); addEventListener('resize', loadFrames);
   // вступ: усмішка → закриті очі без прокрутки; далі кадри керуються прокруткою
   let intro = !calm && scrollY < 5, introT0 = 0;
@@ -413,8 +413,8 @@ if (isSeq) {
 { const v = document.querySelector('video.hero-mob');
   if (v) {
     const pick = () => {
-      if (innerWidth > 1100 && !document.documentElement.classList.contains('noseq')) return;
-      const land = innerWidth > 640 && (innerWidth > innerHeight || innerWidth > 1100);   // планшет горизонтально — горизонтальне відео
+      if (innerWidth > 900 && !document.documentElement.classList.contains('noseq')) return;
+      const land = innerWidth > 640 && (innerWidth > innerHeight || innerWidth > 900);   // планшет горизонтально — горизонтальне відео
       const src = land ? 'img/hero-face.mp4' : innerWidth <= 640 ? 'img/hero-mob.mp4' : 'img/hero-mob-hd.mp4';
       if (v.dataset.src === src) return;
       v.classList.toggle('land', land); v.poster = land ? 'img/hero-poster.jpg' : 'img/hero-mob-poster.jpg';
@@ -739,5 +739,21 @@ function dimRail(r, minO) {
     box.addEventListener('pointerleave', () => { mx = my = -1e4; });
     new ResizeObserver(size).observe(box); size();
     if (!calm) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(step); }).observe(box);
+  }
+}
+
+// хіро (десктоп): «DERM HUB» стоїть базовою лінією на нижньому краї першого екрана, як у футері — для будь-якого шрифту й висоти екрана
+{ const fr = document.querySelector('.hero-frame'), word = fr && fr.querySelector('.hero-word'), out = word && word.querySelector('.hw-out');
+  if (word && out) {
+    const mk = document.createElement('i'); mk.setAttribute('aria-hidden', 'true'); mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    out.appendChild(mk);
+    const floor = () => {
+      if (innerWidth <= 900) { fr.style.removeProperty('--hwb'); return; }
+      fr.style.setProperty('--hwb', '0px');
+      const base = mk.getBoundingClientRect().bottom, bottom = fr.getBoundingClientRect().bottom;
+      fr.style.setProperty('--hwb', (base - bottom).toFixed(1) + 'px');
+    };
+    addEventListener('resize', floor); if (document.fonts) document.fonts.ready.then(floor); floor();
+    if (document.fonts) document.fonts.ready.then(() => setTimeout(floor, 60));
   }
 }

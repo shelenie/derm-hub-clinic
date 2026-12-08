@@ -125,6 +125,10 @@ window.PRICES = [
           { h: 'By quantity', rows: [R('5–10 growths', 1500), R('10–20 growths', 3000)] },
           { h: 'By type, per growth', rows: [R('Milium', 150), R('Wart', 'from 300 to 500'), R('Angioma', 400), R('Keratoma', 600), R('Nevus', 1000), R('Nevus, difficult area', 1500)] },
           { h: 'Add-ons', rows: [R('Local anesthetic injection', 200), R('Dermatoscopy before removal', 800)] }] },
+      { cat: 'Dermatology', title: 'Facial plasma therapy', short: 'PRP for face and neck', svc: 'Facial plasma therapy',
+        about: { text: 'Plasma therapy is a treatment in which the patient’s own platelet-rich plasma is injected into the skin. It stimulates regeneration and collagen production and brings back a healthy glow.',
+          title: 'Suits you if', list: ['Your skin has lost firmness', 'You have wrinkles or acne scars', 'Your skin is depleted after sun or a season change', 'You want to prevent aging'], photo: 'img/f-eyeinj.jpg' },
+        groups: [{ h: 'Plasma therapy MM-Medic', rows: [R('PRP face', 3200, '1 tube'), R('PRP face and neck', 4200, '2 tubes')] }] },
       { cat: 'Consultations', title: 'Doctor consultations', short: 'Dermatology, trichology, aesthetics, pediatric', svc: 'Consultation',
         about: {"text":"Your doctor examines your skin or hair, makes a diagnosis and puts together a treatment or skincare plan. FotoFinder is used for mole diagnostics, trichoscopy for hair."},
         matrix: {
@@ -190,8 +194,7 @@ window.PRICES = [
         groups: [
           { h: 'Mesotherapy', rows: [R('HairFiller', 4500), R('Dutabiot', 3500)] },
           { h: 'MM-Medic plasma therapy', rows: [
-            R('PRP', 3000, '1 tube'), R('PRP', 4000, '2 tubes'), R('PRF', 3500, '2 tubes'),
-            R('PRP face', 3200, '1 tube'), R('PRP face and neck', 4200, '2 tubes')] }] },
+            R('PRP', 3000, '1 tube'), R('PRP', 4000, '2 tubes'), R('PRF', 3500, '2 tubes')] }] },
     ],
   },
   {

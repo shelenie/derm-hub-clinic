@@ -217,7 +217,7 @@ if (burger) {
 const heroFrame = document.querySelector('.hero-frame');
 const browPt = document.querySelector('.co .pt');
 const setHead = () => {
-  let solid = !heroFrame || scrollY > (innerWidth <= 900 ? 8 : heroFrame.parentElement.offsetHeight - head.offsetHeight);   // планшет/телефон: шапка відокремлюється одразу з початком скролу
+  let solid = !heroFrame || (innerWidth <= 900 ? scrollY > 8 : heroFrame.getBoundingClientRect().top < -4);   // десктоп: щойно кадр хіро почав їхати вгору — шапці потрібне скло, інакше текст хіро під нею   // планшет/телефон: шапка відокремлюється одразу з початком скролу
   if (heroFrame && browPt && browPt.offsetParent && innerWidth <= 900) { /* лише планшет/телефон; на десктопі шапка прозора, поки видно хіро */ const b = browPt.getBoundingClientRect(), hb = head.getBoundingClientRect().bottom; solid = b.top < hb + 24; }
   head.classList.toggle('solid', solid);
   head.classList.toggle('glass', solid);
@@ -317,6 +317,7 @@ if (isSeq) {
   loadFrames(); addEventListener('resize', loadFrames);
   // вступ: усмішка → закриті очі без прокрутки; далі кадри керуються прокруткою
   let intro = !calm && scrollY < 5, introT0 = 0;
+  if (heroFrame && !zoneReady) heroFrame.classList.add('zones-wait');
   if (!intro && !calm) zoneReady = true;   // сторінку відкрили вже прогорнутою — вступ не потрібен
   const INTRO_MS = 4200, introWait = performance.now();
   let cur = intro ? SEQ_N - 1 : 0, drawn = -1, needSize = true, lastZone = -1;
@@ -347,32 +348,23 @@ if (isSeq) {
     const target = p * (SEQ_N - 1);
     if (intro) {
       const el = performance.now() - introWait, ready = frames.every(ok) || el > 4000;   // вступ — лише коли всі кадри вже декодовані: без підвантажень посеред руху
-      if (ready && !introT0) { introT0 = performance.now() + 400; zoneReady = true; }   // зони — одразу разом з відео   // пів секунди посмішки
+      if (ready && !introT0) { introT0 = performance.now() + 400; }   // зони — одразу разом з відео   // пів секунди посмішки
       if (introT0) { const t = Math.min(Math.max((performance.now() - introT0) / INTRO_MS, 0), 1); const e = (1 - Math.cos(Math.PI * t)) / 2; cur = (SEQ_N - 1) * (1 - e); if (t >= 1) { intro = false; zoneReady = true; } }
       if (scrollY > 5) { intro = false; zoneReady = true; }   // почали гортати — віддаємо кадри прокрутці
     } else {
       cur += (target - cur) * 0.14;   // м'яке доганяння — без ривків від коліщатка
       if (Math.abs(target - cur) < 0.005) cur = target;
     }
+    if (zoneReady) heroFrame.classList.toggle('zones-wait', cur > 1.5);   // точки — лише коли очі заплющені й кадр стоїть; прокрутка рушить відео — точки ховаються   // точки — лише коли очі заплющені й кадр зупинився
     const i = Math.round(cur);
     keep(cur);
     // зони обличчя перемикаються від прокрутки: 8 зон на всю довжину
-    if (!intro && zoneReady) { if (scrollY < 5) { if (!auto) auto = setTimeout(() => { tick(); auto = setInterval(tick, 2800); }, 600); } else if (auto) { clearInterval(auto); auto = null; lastZone = -1; } }   // до прокрутки зони чергуються самі; з прокруткою — знову з першої
+    if (!intro && zoneReady) { if (scrollY < 5) { if (!auto) auto = setTimeout(() => { tick(); auto = setInterval(tick, 2800); }, 1500); } else if (auto) { clearInterval(auto); auto = null; lastZone = -1; } }   // до прокрутки зони чергуються самі; з прокруткою — знову з першої
     if (zoneReady && !auto) { const z = Math.min(cos.length - 1, Math.floor(p * cos.length)); if (z !== lastZone) { lastZone = z; k = z; tick(); } }
     if (Math.abs(cur - drawn) > .004) { if (drawMix(cur)) drawn = cur; else if (draw(i)) drawn = i; }
     if (coWrap && heroK) {
       const f = Math.min(cur, FY.length - 1), a = Math.floor(f), b = Math.min(a + 1, FY.length - 1), t = f - a;
       coWrap.style.translate = ((FX[a] + (FX[b] - FX[a]) * t) * heroK).toFixed(1) + 'px ' + ((FY[a] + (FY[b] - FY[a]) * t) * heroK).toFixed(1) + 'px';
-      // підпис активної зони не заходить на DERM HUB і за нижній край екрана
-      const lb = coWrap.querySelector('.co.on .lb');
-      if (lb !== lbEl) { if (lbEl) lbEl.style.top = ''; lbEl = lb; lbShift = 0; }
-      if (lb) {
-        const r = lb.getBoundingClientRect(), base = r.bottom - (parseFloat(lb.style.top) || 0);
-        let lim = Math.min(innerHeight, heroFrame.getBoundingClientRect().bottom) - 16;
-        if (word && word.offsetParent && word.firstElementChild) { const w1 = word.firstElementChild.getBoundingClientRect(), w2 = word.lastElementChild.getBoundingClientRect(); if (r.right > w1.left - 20 && r.left < w2.right + 20 && w1.top < lim) lim = Math.min(lim, w1.top - 10); }
-        const sh = Math.min(0, Math.round(lim - base));
-        if (sh !== lbShift) { lbShift = sh; lb.style.top = sh + 'px'; }
-      }
     }
     requestAnimationFrame(loop);
   };
@@ -601,9 +593,10 @@ document.querySelectorAll('.ab-video').forEach(v => {
   const clear = () => { box.querySelectorAll('.htag').forEach(el => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), 800); }); svg.querySelectorAll('path').forEach(p => { p.classList.remove('in'); setTimeout(() => p.remove(), 800); }); };
   const render = () => {
     if (!mq.matches || !frozen || !items.length || document.hidden || scrollY > innerHeight * .8 || Date.now() - lastT < 2000) return;
-    const ld = fr.querySelector('.hero-glass .slogan-m'), cta = fr.querySelector('.hero-glass .hero-cta'); if (!ld || !cta) return;
+    // смуга для підпису: між шапкою і текстом (текст Hero тепер унизу над кнопками)
+    const hd = document.querySelector('.head'), eb = fr.querySelector('.hero-glass .eyebrow'); if (!eb) return;
     const F = fr.getBoundingClientRect(), V = vid.getBoundingClientRect();
-    const top = ld.getBoundingClientRect().bottom - F.top + 14, bot = cta.getBoundingClientRect().top - F.top - 14;
+    const top = (hd ? hd.getBoundingClientRect().bottom : F.top + 70) - F.top + 14, bot = eb.getBoundingClientRect().top - F.top - 18;
     if (bot - top < 70) return;
     let n, px, py, ok = false;
     for (let t = 0; t < items.length && !ok; t++) { n = i++ % items.length; const p = PT[n] || PT[0]; px = V.left - F.left + p[0] * V.width; py = V.top - F.top + p[1] * V.height; ok = py >= top - 8 && py <= bot + 8; }
@@ -613,7 +606,7 @@ document.querySelectorAll('.ab-video').forEach(v => {
     const el = document.createElement('div'); el.className = 'htag'; el.innerHTML = '<b></b><span></span>';
     el.firstChild.textContent = b; el.lastChild.textContent = sp; box.appendChild(el);
     const w = el.offsetWidth, h = el.offsetHeight;
-    const x = Math.round(Math.max(16, px - w - 34)); el.style.left = x + 'px';
+    const x = 20;   // лівий край плашки — по полю сітки el.style.left = x + 'px';
     const y = Math.round(Math.min(Math.max(py - h / 2 - 30, top), bot - h)); el.style.top = y + 'px';
     const x1 = x + w, y1 = y + h / 2 + 6, len = Math.hypot(px - x1, py - y1);
     const ln = document.createElementNS(NS, 'path'); ln.setAttribute('d', 'M' + px + ' ' + py + ' L' + x1 + ' ' + y1);
@@ -775,3 +768,79 @@ function dimRail(r, minO) {
   let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(fit, 120); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); fit();
 })();
+
+/* Hero (≥901): лічильник зон — праворуч на відео, лівий край на колонці сітки (найправіша, де вміщується найдовша назва), по центру висоти кнопок */
+(() => {
+  const z = document.querySelector('.hg-body .hg-zone'), cta = document.querySelector('.hg-body .hero-cta'), fr = document.querySelector('.hero-frame'), wp = document.querySelector('.wrap'), nm = document.querySelector('.hg-name');
+  if (!z || !cta || !fr) return;
+  const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:var(--gut);height:0'; document.body.appendChild(probe);
+  const names = [...document.querySelectorAll('.co .lb b')].map(b => b.textContent).concat('Судини і пігментація');   // найдовша українська назва — щоб UA і EN стояли в одній колонці
+  const put = () => {
+    if (innerWidth <= 900) { z.style.left = z.style.top = ''; return; }
+    const op = z.offsetParent; if (!op) return;
+    const W = fr.clientWidth, pad = wp ? parseFloat(getComputedStyle(wp).paddingLeft) : 48, gut = probe.offsetWidth, col = (W - 2 * pad - 11 * gut) / 12;
+    // лічильник: однакова ширина — від колонки до правого поля сітки; береться найправіша колонка, де найдовша назва ще вміщується в один рядок
+    // (для цього назва трохи стискається: спершу трекінг, далі кегль, не менше 10px — однаково для всіх назв)
+    const keep = nm ? nm.textContent : '', colX = i => pad + i * (col + gut);
+    const STEPS = [[12, .1], [12, .06], [12, .03], [11.5, .03], [11, .03], [10.5, .02], [10, .02]];
+    let cw = 0; const fits = w => { if (!nm) return true; for (const [fs, ls] of STEPS) { nm.style.fontSize = fs + 'px'; nm.style.letterSpacing = ls + 'em'; let m = 0; names.forEach(n => { nm.textContent = n; m = Math.max(m, z.offsetWidth); }); if (m <= w) { cw = m; return true; } } return false; };
+    z.style.width = ''; let ic = 11; while (ic > 0 && !fits(W - pad - colX(ic))) ic--;
+    if (nm) nm.textContent = keep; z.style.width = Math.ceil(cw) + 'px';   // ширина — по найдовшій назві, однакова для всіх зон
+    // плашки: найправіша колонка, де вміщується найширша плашка, але правіше за всі точки
+    const lbs = [...document.querySelectorAll('.co .lb')]; lbs.forEach(l => { l.style.maxWidth = ''; });
+    const lbW = Math.max(0, ...lbs.map(l => l.offsetWidth));
+    const ptX = Math.max(0, ...[...document.querySelectorAll('.co')].map(c => parseFloat(c.style.left) || 0)) + 28;
+    let il = 11; while (il > 0 && colX(il) + lbW > W - pad) il--;
+    if (colX(il) < ptX) { il = 0; while (il < 11 && colX(il) < ptX) il++; }
+    window.__heroLaneX = colX(il); window.__heroLaneW = W - pad - colX(il);
+    const o = op.getBoundingClientRect(), f = fr.getBoundingClientRect(), c = (cta.lastElementChild || cta).getBoundingClientRect();
+    z.style.right = ''; z.style.left = (f.left + W - pad - Math.ceil(cw) - o.left) + 'px';   // правий край — по правому полю сітки (як перемикач мов)
+    z.style.top = (c.top + c.height / 2 - z.offsetHeight / 2 - o.top) + 'px';
+  };
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(put, 80); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(put); put();
+})();
+
+/* Hero: підпис активної зони не перекриває текст, кнопки, шапку й лічильник — інакше ховаємо підпис */
+(() => {
+  const fr = document.querySelector('.hero-frame'); if (!fr) return;
+  const obs = () => [...document.querySelectorAll('.hg-body .eyebrow, .hg-body h1, .hg-body .lead, .hg-body .hero-cta, .hg-body .hg-zone, .head')].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed' || getComputedStyle(e).position === 'sticky').map(e => e.getBoundingClientRect()).filter(r => r.width && r.height);
+  const hit = (a, b) => a.left < b.right + 8 && a.right > b.left - 8 && a.top < b.bottom + 8 && a.bottom > b.top - 8;
+  const check = () => {
+    const c = document.querySelector('.co.on'); document.querySelectorAll('.co.lb-off').forEach(x => x !== c && x.classList.remove('lb-off'));
+    if (!c) return; const lb = c.querySelector('.lb'); if (!lb) return;
+    const r = lb.getBoundingClientRect(); c.classList.toggle('lb-off', obs().some(o => hit(r, o)));
+  };
+  setInterval(() => { if (fr.getBoundingClientRect().bottom > 0) check(); }, 250);
+})();
+
+/* Hero: плашка активної зони — у «смузі» на відео: лівий край по колонці сітки (як лічильник; на телефоні — по полю),
+   по висоті між шапкою і лічильником / текстом. Лінія від точки до найближчого краю плашки, за потреби під нахилом. */
+(() => {
+  const fr = document.querySelector('.hero-frame'); if (!fr) return;
+  const head = document.querySelector('.head'), zone = document.querySelector('.hg-body .hg-zone'), wp = document.querySelector('.wrap');
+  const firstText = () => document.querySelector('.hg-body .eyebrow');
+  const step = () => {
+    requestAnimationFrame(step);
+    const f = fr.getBoundingClientRect(); if (f.bottom < 0 || f.top > innerHeight) return;
+    const c = document.querySelector('.co.on'); if (!c) return;
+    const lb = c.querySelector('.lb'), ln = c.querySelector('.ln'), pt = c.querySelector('.pt'); if (!lb || !ln || !pt) return;
+    const p = pt.getBoundingClientRect(), px = p.left + p.width / 2, py = p.top + p.height / 2;
+    const pad = wp ? parseFloat(getComputedStyle(wp).paddingLeft) : 20, desk = innerWidth > 900;
+    if (desk && window.__heroLaneW) lb.style.maxWidth = window.__heroLaneW + 'px'; else lb.style.maxWidth = '';
+    const w = lb.offsetWidth, h = lb.offsetHeight;
+    let top = (head ? head.getBoundingClientRect().bottom : f.top) + 16, bot;
+    if (desk) { const z = zone && zone.getBoundingClientRect(); bot = z && z.height ? z.top - 16 : f.bottom - 140; }
+    else { const t = firstText(); bot = t && t.getBoundingClientRect().height ? t.getBoundingClientRect().top - 16 : f.bottom - 200; }
+    const lx = desk ? f.left + (window.__heroLaneX || (f.width - pad - w)) : f.left + pad;
+    const ly = Math.max(top, Math.min(py - h / 2, bot - h));
+    // лінія — завжди в середину лівого краю плашки (з зазором 6px)
+    const dx = lx - 6 - px, dy = ly + h / 2 - py, len = Math.max(0, Math.hypot(dx, dy));
+    lb.style.marginLeft = ''; lb.style.left = (lx - px) + 'px'; lb.style.top = (ly - py) + 'px';
+    c.style.setProperty('--len', len.toFixed(1) + 'px'); c.style.setProperty('--ang', Math.atan2(dy, dx).toFixed(4) + 'rad');
+  };
+  requestAnimationFrame(step);
+})();
+
+/* плашки зон: ціна — окремим рядком (текст « · » лишається для інших скриптів) */
+document.querySelectorAll('.co .lb span').forEach(s => { const t = s.textContent, i = t.indexOf(' · '); if (i < 0) return; s.textContent = ''; s.append(t.slice(0, i)); const d = document.createElement('i'); d.className = 'sep'; d.textContent = ' · '; const p = document.createElement('em'); p.className = 'pr'; p.textContent = t.slice(i + 3); s.append(d, p); });

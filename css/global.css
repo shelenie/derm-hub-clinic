@@ -674,3 +674,12 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   .ab-treat .tags{gap:6px}
   .ab-treat .tags li{padding:6px 11px;font-size:13px}
 }
+
+/* Контакти: заголовок угорі картки, на рівні верху емблеми */
+@media (min-width:641px){.fc-title{align-items:flex-start}}
+
+/* Єдина сітка (≥641): контент повноширинних секцій — по краю сітки (--pad), внутрішній відступ карток однаковий */
+@media (min-width:641px){
+  .ab-stage{padding-inline:var(--pad)}
+  .foot-card{padding:clamp(28px,3.4vw,56px)}
+}

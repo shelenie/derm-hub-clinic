@@ -172,13 +172,13 @@ function placeCallouts() {
   heroImg.parentElement.style.setProperty('--gw', innerWidth > 900 ? (ox + 985 * k) + 'px' : '34%');   // край скла — одразу лівіше носа                     // лінії закінчуються за волоссям, підпис не вилазить
   cos.forEach(c => {
     const x = ox + c.dataset.px * k, y = oy + c.dataset.py * k;
-    c.style.left = x + 'px'; c.style.top = y + 'px'; const lb = c.querySelector('.lb'), lim = lb ? f.width - lb.offsetWidth - 48 : end; c.style.width = Math.max(Math.min(end, lim) - x, 40) + 'px';   // підпис не вилазить за правий край (вузькі ноутбуки)
+    c.style.left = x + 'px'; c.style.top = y + 'px'; const lb = c.querySelector('.lb'), wp = document.querySelector('.wrap'), gp = wp ? parseFloat(getComputedStyle(wp).paddingLeft) : 48, lim = lb ? f.width - gp - 12 - lb.offsetWidth : end; const cw = Math.max(Math.min(end, lim) - x, 40); c.style.width = cw + 'px'; if (lb) { const ov = x + cw + 12 + lb.offsetWidth - (f.width - gp); lb.style.marginLeft = ov > 0 ? -ov + 'px' : ''; }   // підпис не вилазить за правий край (вузькі ноутбуки)
     c.classList.add('placed');
   });
   // точки, через які проходить лінія зони, — щоб ховати їх, поки ця зона активна
   cos.forEach(c => { const x = parseFloat(c.style.left), y = parseFloat(c.style.top), w = parseFloat(c.style.width); c._over = cos.filter(o => o !== c && Math.abs(parseFloat(o.style.top) - y) < 16 && parseFloat(o.style.left) > x + 8 && parseFloat(o.style.left) < x + w + 8); });
 }
-if (heroImg) { if (isSeq) { placeCallouts(); } else { heroImg.complete ? placeCallouts() : heroImg.addEventListener('load', placeCallouts); } addEventListener('resize', placeCallouts); }
+if (heroImg) { if (isSeq) { placeCallouts(); } else { heroImg.complete ? placeCallouts() : heroImg.addEventListener('load', placeCallouts); } addEventListener('resize', placeCallouts); if (document.fonts) document.fonts.ready.then(placeCallouts); }
 // лічильник зон у склі синхронно з точками на обличчі
 const hgNum = document.querySelector('.hg-num'), hgName = document.querySelector('.hg-name'), hgDots = [...document.querySelectorAll('.hg-dots i')];
 let k = 0;
@@ -757,3 +757,21 @@ function dimRail(r, minO) {
     if (document.fonts) document.fonts.ready.then(() => setTimeout(floor, 60));
   }
 }
+
+/* Футер: DERM HUB рівно на ширину контейнера — по видимих краях літер (без бічних відступів гліфів) */
+(() => {
+  const w = document.querySelector('.footer .bigword'); if (!w) return;
+  const cx = document.createElement('canvas').getContext('2d'); if (!('letterSpacing' in cx)) return;
+  const txt = w.textContent.trim();
+  const ink = () => { const cs = getComputedStyle(w); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; cx.letterSpacing = cs.letterSpacing; const m = cx.measureText(txt); return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, fs: parseFloat(cs.fontSize) }; };
+  const fit = () => {
+    w.style.fontSize = ''; w.style.left = ''; w.style.position = 'relative';
+    const W = w.parentElement.clientWidth - parseFloat(getComputedStyle(w.parentElement).paddingLeft) - parseFloat(getComputedStyle(w.parentElement).paddingRight);
+    for (let i = 0; i < 3; i++) { const k = ink(); w.style.fontSize = (k.fs * W / (k.r - k.l)) + 'px'; }
+    const g = document.createRange(); g.selectNodeContents(w); const t = g.getBoundingClientRect(), k = ink();
+    const cs = getComputedStyle(w.parentElement); const cl = w.parentElement.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
+    w.style.left = (cl - (t.left + k.l)) + 'px';
+  };
+  let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(fit, 120); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); fit();
+})();

@@ -169,7 +169,7 @@ function placeCallouts() {
   const k = Math.max(r.width / W, r.height / H); heroK = k;
   const ox = (r.left - f.left) + (r.width - W * k) * 0.52, oy = (r.top - f.top) + (r.height - H * k) * (isSeq ? SEQ_OY : 0.30);   // як object-position:52% 30%
   const end = Math.min(ox + 1470 * k, f.width - 250);
-  heroImg.parentElement.style.setProperty('--gw', innerWidth > 900 ? (ox + 985 * k) + 'px' : '34%');   // край скла — одразу лівіше носа                     // лінії закінчуються за волоссям, підпис не вилазить
+  heroImg.parentElement.style.setProperty('--gw', innerWidth > 900 ? (ox + 1045 * k) + 'px' : '34%');   // край скла — одразу лівіше носа                     // лінії закінчуються за волоссям, підпис не вилазить
   cos.forEach(c => {
     const x = ox + c.dataset.px * k, y = oy + c.dataset.py * k;
     c.style.left = x + 'px'; c.style.top = y + 'px'; const lb = c.querySelector('.lb'), wp = document.querySelector('.wrap'), gp = wp ? parseFloat(getComputedStyle(wp).paddingLeft) : 48, lim = lb ? f.width - gp - 12 - lb.offsetWidth : end; const cw = Math.max(Math.min(end, lim) - x, 40); c.style.width = cw + 'px'; if (lb) { const ov = x + cw + 12 + lb.offsetWidth - (f.width - gp); lb.style.marginLeft = ov > 0 ? -ov + 'px' : ''; }   // підпис не вилазить за правий край (вузькі ноутбуки)
@@ -178,7 +178,7 @@ function placeCallouts() {
   // точки, через які проходить лінія зони, — щоб ховати їх, поки ця зона активна
   cos.forEach(c => { const x = parseFloat(c.style.left), y = parseFloat(c.style.top), w = parseFloat(c.style.width); c._over = cos.filter(o => o !== c && Math.abs(parseFloat(o.style.top) - y) < 16 && parseFloat(o.style.left) > x + 8 && parseFloat(o.style.left) < x + w + 8); });
 }
-if (heroImg) { if (isSeq) { placeCallouts(); } else { heroImg.complete ? placeCallouts() : heroImg.addEventListener('load', placeCallouts); } addEventListener('resize', placeCallouts); if (document.fonts) document.fonts.ready.then(placeCallouts); }
+if (heroImg) { if (isSeq) { placeCallouts(); } else { heroImg.complete ? placeCallouts() : heroImg.addEventListener('load', placeCallouts); } addEventListener('resize', placeCallouts); if (document.fonts) document.fonts.ready.then(() => { placeCallouts(); setHead(); }); }
 // лічильник зон у склі синхронно з точками на обличчі
 const hgNum = document.querySelector('.hg-num'), hgName = document.querySelector('.hg-name'), hgDots = [...document.querySelectorAll('.hg-dots i')];
 let k = 0;
@@ -223,10 +223,10 @@ const setHead = () => {
   head.classList.toggle('glass', solid);
   // над хіро меню не заходить на скляну панель: якщо не вміщується правіше за неї — ущільнюємо шапку (без телефону, дрібніше меню)
   const nav = head.querySelector('.navline'), hg = document.querySelector('.hero-glass');
-  head.classList.remove('nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5');
+  head.classList.remove('nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5', 'nav-t6');
   if (nav && hg && innerWidth > 900 && !solid) {
     const over = () => nav.getBoundingClientRect().left < hg.getBoundingClientRect().right + 24;
-    for (const c of ['nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5']) { if (!over()) break; head.classList.add(c); }   // спершу ущільнюємо меню, ховаємо соцмережі; телефон — лише в крайньому разі
+    for (const c of ['nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5', 'nav-t6']) { if (!over()) break; head.classList.add(c); }   // спершу ущільнюємо меню, ховаємо соцмережі; телефон — лише в крайньому разі
   }
   // після хіро: скрол вниз — шапка ховається, скрол вгору — з'являється
   const y = scrollY, d = y - lastY, past = y > (heroFrame ? heroFrame.parentElement.offsetHeight : innerHeight * .6);

@@ -683,3 +683,11 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   .ab-stage{padding-inline:var(--pad)}
   .foot-card{padding:clamp(28px,3.4vw,56px)}
 }
+
+/* Тумблер мов у шапці — компактніший */
+.head .langs{padding:2px}
+.head .langs button{padding:5px 9px;font-size:10px}
+/* 13": надзаголовок Hero вміщується на склі */
+@media (min-width:901px) and (max-width:1100px){.hero-glass .eyebrow{letter-spacing:.12em}}
+/* шапка над Hero: найщільніший крок, щоб меню стояло правіше за край скла (13") */
+.head.nav-t6{gap:8px}.head.nav-t6 .navline{gap:9px}.head.nav-t6 .navline a{font-size:9.5px;letter-spacing:0}

@@ -950,3 +950,29 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 #bookForm[data-anim]{opacity:1!important}
 /* Контакти: більше повітря над кнопками; карта тягнеться до висоти картки */
 @media (min-width:901px){.foot-card .btns{margin-top:clamp(24px,4vh,48px)}}
+/* Прайс (усі послуги): повітря під лінією над описом — як між фото і нижньою лінією; більше між описом і «Для чого» */
+.d-about{margin-top:clamp(28px,3vw,40px);padding-bottom:clamp(28px,3vw,40px)}
+.d-about-t h4{margin-top:32px}
+
+/* ===== Мобільний ===== */
+@media (max-width:640px){
+  /* меню: більше повітря зверху, під пунктами і над кнопкою */
+  .mnav{padding-top:20px}
+  .head .mnav .langs{margin-top:36px}
+  .mnav .btn,.mnav .btn:hover{margin-top:36px}
+  /* «Популярні процедури»: картки такої ж ширини, як «До і після» та відгуки */
+  .dirs .dir{width:82vw;flex:none}
+  /* «Про клініку»: відео окремо зверху, повністю видно; текст під ним */
+  .ab-stage{padding-top:calc(100vw + 12px)}
+  .ab-video{border-radius:var(--r-m)}
+  .ab-stage::before{-webkit-mask-image:linear-gradient(180deg,transparent 100vw,#000 100vw);mask-image:linear-gradient(180deg,transparent 100vw,#000 100vw);background:#2b2523;-webkit-backdrop-filter:none;backdrop-filter:none}
+  /* Контакти: «Контакти» на рівні верху лого; більше повітря над кнопками і над картою */
+  .fc-title{position:relative}
+  .fc-hd{padding-top:17px}
+  .fc-hd .fc-tag{position:absolute;left:0;top:6px}
+  .foot-card .btns{margin-top:20px}
+  .foot-main{row-gap:40px}
+  /* низ сторінки: менше повітря над © і між політикою та DERM HUB */
+  .foot-bottom .fb-legal{padding-top:18px}
+  .footer .bigword{margin-top:20px}
+}

@@ -896,3 +896,20 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 
 /* Карта: назва вулиці на SVG-заглушці */
 .map-street{font-family:var(--sans);font-size:13px;letter-spacing:1px;fill:var(--ink3)}
+
+/* ===== Урок 13 · Швейцарська типографіка: лівий край, без центрування, контраст розмірів ===== */
+/* Обладнання: текстові картки — по лівому краю, як і фото-картки */
+.tile{align-items:flex-start;text-align:left}
+/* Відгуки: заголовок під міткою, по лівому краю (як в інших секціях) */
+.rvx-head{grid-template-columns:1fr;gap:0}
+.rvx-head h2{text-align:left}
+.rvx-head .eyebrow{margin-top:0}
+.rvx-head .eyebrow + h2{margin-top:var(--space-label)}
+/* Форма запису: «або напишіть у Telegram» — по лівому краю */
+.form .alt{text-align:left}
+/* «+» у картках — на шкалі */
+.plus{font-size:var(--fs-lead)}
+/* Хіро: головний заголовок більший за заголовки секцій (64px) */
+@media (min-width:901px){
+  .hero-frame .hg-body h1{font-size:min(clamp(48px,4.7vw,96px),9vh)}
+}

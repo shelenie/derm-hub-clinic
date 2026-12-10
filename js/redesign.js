@@ -231,10 +231,11 @@ const setHead = () => {
   head.classList.toggle('glass', solid);
   // над хіро меню не заходить на скляну панель: якщо не вміщується правіше за неї — ущільнюємо шапку (без телефону, дрібніше меню)
   const nav = head.querySelector('.navline'), hg = document.querySelector('.hero-glass');
-  head.classList.remove('nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5', 'nav-t6');
+  head.classList.remove('nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5', 'nav-burger');
   if (nav && hg && innerWidth > 900 && !solid) {
     const over = () => nav.getBoundingClientRect().left < hg.getBoundingClientRect().right + 24;
-    for (const c of ['nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5', 'nav-t6']) { if (!over()) break; head.classList.add(c); }   // спершу ущільнюємо меню, ховаємо соцмережі; телефон — лише в крайньому разі
+    for (const c of ['nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5']) { if (!over()) break; head.classList.add(c); }
+    if (over()) { head.classList.remove('nav-t1', 'nav-t2', 'nav-t3', 'nav-t4', 'nav-t5'); head.classList.add('nav-burger'); }   // не вміщується — бургер замість дрібного меню   // спершу ущільнюємо меню, ховаємо соцмережі; телефон — лише в крайньому разі
   }
   // після хіро: скрол вниз — шапка ховається, скрол вгору — з'являється
   const y = scrollY, d = y - lastY, past = y > (heroFrame ? heroFrame.parentElement.offsetHeight : innerHeight * .6);

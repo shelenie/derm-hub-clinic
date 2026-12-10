@@ -572,7 +572,6 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 /* 13": надзаголовок Hero вміщується на склі */
 @media (min-width:901px) and (max-width:1100px){.hero-glass .eyebrow{letter-spacing:var(--ls-label)}}
 /* шапка над Hero: найщільніший крок, щоб меню стояло правіше за край скла (13") */
-.head.nav-t6{gap:8px}.head.nav-t6 .navline{gap:8px}.head.nav-t6 .navline a{font-size:9.5px;letter-spacing:0}
 
 /* ===== Сітка A (десктоп ≥901): 12 гумових колонок, поле --pad, проміжок --gut =====
    колонка: --col = (ширина контейнера − 11 проміжків) / 12 */
@@ -1023,7 +1022,7 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
   .hero-frame .hg-body h1{font-size:min(clamp(48px,6.1vw,124px),11.7vh);max-width:none}
   .hero-frame .hero-glass h1 .it{white-space:nowrap;display:block;margin-top:var(--hero-it-up)}   /* «яку ведуть лікарі» — один рядок, підтягнутий до першого */
 }
-@media (min-width:641px) and (max-width:900px){ .hero-frame .hero-glass h1{font-size:clamp(48px,7.4vw,66px)} }
+@media (min-width:641px) and (max-width:900px){ .hero-frame .hero-glass h1{font-size:min(calc((52vw - 2 * var(--pad)) / 6.9),60px)} }   /* «Косметологія,» вміщується в скло з запасом */
 @media (max-width:640px){ .hero-frame .hero-glass h1{font-size:clamp(40px,13.6vw,62px);--lh-hero:.755;--ls-hero:-.05em}
   .hero-frame .hero-glass h1 .it{display:block;margin-top:var(--hero-it-up);line-height:.8;--hero-it-up:0em} }   /* на телефоні ті самі ~1px: менший кегель — інші числа */
 
@@ -1037,9 +1036,34 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 }
 @media (min-width:901px){
   .hero-frame .hero-glass{--hero-h1-after:.75em}
-  .hero-frame .hero-glass .eyebrow{margin-top:clamp(16px,3.7vh,40px)}
 }
 @media (min-width:641px) and (max-width:900px){
   .hero-frame .hero-glass{--hero-h1-after:.7em}
-  .hero-frame .hero-glass h1{margin-top:28px}
+  .hero-frame .hero-glass h1{margin-top:20px}
 }
+
+/* Хіро на планшеті (641–900): скло світліше й менш розмите; текст не залазить під шапку (safe — якщо не вміщується, тримається верху) */
+@media (min-width:641px) and (max-width:900px){
+  .hero-glass{justify-content:safe flex-end;padding-top:calc(var(--head) + 40px);
+    background:linear-gradient(160deg,rgba(var(--dark-rgb),.26),rgba(var(--dark-rgb),.18) 55%,rgba(var(--dark-rgb),.12));-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%)}
+  .hero-frame .hero-glass .lead{font-size:16px!important;line-height:1.5!important}
+}
+/* Хіро на невеликих ноутбуках (901–1180): надзаголовок переноситься в межах скла, підзаголовок і плашки зон менші */
+@media (min-width:641px){ .hero-frame .hero-glass .eyebrow{white-space:normal;max-width:100%;text-wrap:balance} }
+@media (min-width:901px) and (max-width:1180px){
+  .hero-frame .hero-glass .lead{font-size:16px!important}
+  .hero-frame .co .lb{padding:6px 16px 8px}
+  .hero-frame .co .lb b{font-size:14px}
+  .hero-frame .co .lb span{font-size:12px}
+  .hero-frame .hg-body .hg-num{width:34px;height:34px;font-size:16px}
+  .hero-frame .hg-body .hg-zone b{font-size:11px}
+}
+/* Шапка над хіро: якщо меню не вміщується праворуч від скла навіть ущільнене — бургер, як на планшеті */
+.head.nav-burger .navline,.head.nav-burger .langs:not(.mnav .langs),.head.nav-burger .head-tel,.head.nav-burger .head-div{display:none}
+.head.nav-burger .burger{display:block}
+.head.nav-burger .mnav{position:absolute;right:16px;top:calc(100% + 8px);width:min(360px,calc(100vw - 32px));flex-direction:column;border-radius:28px;background:rgba(var(--cream-50-rgb),.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:8px 24px 28px;box-shadow:0 24px 60px rgba(var(--black-rgb),.18)}
+.head.nav-burger.open .mnav{display:flex}
+.head.nav-burger .mnav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:20px;font-weight:var(--fw-light);text-decoration:none;color:var(--ink)}
+.head.nav-burger .mnav .mnav-tel{border:0;font-size:var(--fs-body);font-weight:var(--fw-regular)}
+.head.nav-burger .mnav .btn{justify-content:center;font-weight:var(--fw-medium);border:0;margin-top:24px;color:var(--white)}
+.head.nav-burger .mnav .langs{display:grid;align-self:flex-start;margin:24px 0 4px}

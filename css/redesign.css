@@ -274,6 +274,8 @@ h1,h2,h3,p{margin:0}
 /* реакція на появу */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
+/* блок з відео до появи — не повністю прозорий: у прозорому батьківському блоці iPhone не запускає відео */
+@media (prefers-reduced-motion: no-preference){.reveal:has(video):not(.in){opacity:.01}}
 
 /* ПЛАНШЕТ (≤1100px) */
 @media (max-width:900px){

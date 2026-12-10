@@ -418,7 +418,7 @@ if (isSeq) {
     const land = innerWidth > 640 && (innerWidth > innerHeight || innerWidth > 900);   // планшет горизонтально — горизонтальне відео
     const src = land ? 'img/hero-face.mp4' : innerWidth <= 640 ? 'img/hero-mob.mp4' : 'img/hero-mob-hd.mp4';
     v.classList.toggle('land', land); v.poster = land ? 'img/hero-poster.jpg' : 'img/hero-mob-poster.jpg';
-    const s = document.createElement('source'); s.src = src; s.type = 'video/mp4'; v.appendChild(s);
+    const s = document.createElement('source'); s.src = innerWidth <= 640 ? src + '#t=0.8' : src; s.type = 'video/mp4'; v.appendChild(s);   // телефон: старт з 0,8 с фрагментом у src, без окремої перемотки
     v.muted = true; v.defaultMuted = true; v.setAttribute('autoplay', ''); v.setAttribute('playsinline', '');
     v.addEventListener('canplay', () => { if (v.paused && !v.ended && !v.dataset.held) v.play().catch(() => {}); }, { once: true });
     v.preload = 'auto'; v.load();
@@ -588,10 +588,9 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
   setInterval(render, 2600);
   const freeze = () => { vid.dataset.held = 1; vid.pause(); frozen = true; y0 = scrollY; setTimeout(render, 150); };
   const watch = () => { if (!mq.matches || frozen) return; if (vid.currentTime >= STOP) freeze(); else if (!vid.paused) requestAnimationFrame(watch); };
-  vid.addEventListener('loadedmetadata', () => { if (mq.matches && vid.currentTime < START) vid.currentTime = START; });
   vid.addEventListener('play', () => { delete vid.dataset.held; if (!mq.matches) return; vid.playbackRate = RATE; frozen = false; clear(); requestAnimationFrame(watch); });
   vid.addEventListener('ended', () => { if (mq.matches && !frozen) freeze(); });
-  const wake = () => { if (!mq.matches || !(frozen || vid.paused)) return; frozen = false; clear(); vid.currentTime = START; vid.play().catch(() => {}); };
+  const wake = () => { if (!mq.matches || !(frozen || vid.paused)) return; frozen = false; clear(); if (vid.readyState >= 2) vid.currentTime = START; vid.play().catch(() => {}); };   // перемотка лише коли є дані — інакше iPhone «підвисає»
   addEventListener('scroll', () => { if (Math.abs(scrollY - y0) > 2) wake(); }, { passive: true });
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && mq.matches && (frozen || vid.paused)) wake(); }), { threshold: .3 }).observe(fr);
   addEventListener('touchstart', wake, { passive: true });
@@ -824,9 +823,12 @@ document.querySelectorAll('.co .lb span').forEach(s => { const t = s.textContent
     v.addEventListener('canplay', () => { const r = box.getBoundingClientRect(); if (v.paused && r.top < innerHeight && r.bottom > 0) play(v); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { v.preload = 'auto'; play(v); } else v.pause(); }), { rootMargin: '800px 0px' }).observe(box);
-      new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting && v.paused) play(v); }), { threshold: .05 }).observe(box);
+      new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting && v.paused) play(v); }), { threshold: [.05, .3, .6] }).observe(box);
     } else play(v);
     document.addEventListener('touchend', () => { const r = box.getBoundingClientRect(); if (v.paused && r.top < innerHeight && r.bottom > 0) play(v); }, { passive: true });
+    // ще спроба, коли блок закінчив анімацію появи (до того він майже прозорий)
+    const host = box.closest('.reveal, [data-anim]') || box;
+    host.addEventListener('transitionend', () => { const r = box.getBoundingClientRect(); if (v.paused && r.top < innerHeight && r.bottom > 0) play(v); });
   });
 })();
 
@@ -849,11 +851,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelect
   const list = document.createElement('ul'); list.className = 'dd-list'; list.setAttribute('role', 'listbox'); list.id = sel.id + '-list'; btn.setAttribute('aria-controls', list.id);
   sel.before(box); box.append(btn, list, sel); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
   let hl = -1;
-  const build = () => { list.innerHTML = ''; [...sel.options].forEach((o, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o.textContent; li.setAttribute('aria-selected', i === sel.selectedIndex); li.onclick = () => pick(i); li.onmousemove = () => mark(i); list.appendChild(li); }); btn.firstChild.textContent = sel.options[sel.selectedIndex].textContent; };
+  const build = () => { list.innerHTML = ''; [...sel.options].forEach((o, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o.textContent; li.setAttribute('aria-selected', i === sel.selectedIndex); li.onclick = e => { e.preventDefault(); pick(i); }; /* список у <label>: без preventDefault клік доходить до кнопки й відкриває список знову */ li.onmousemove = () => mark(i); list.appendChild(li); }); btn.firstChild.textContent = sel.options[sel.selectedIndex].textContent; };
   const mark = i => { hl = i; [...list.children].forEach((li, k) => li.classList.toggle('hl', k === i)); const li = list.children[i]; if (li) li.scrollIntoView({ block: 'nearest' }); };
   const open = () => { document.querySelectorAll('.dd.open').forEach(d => d !== box && d.dispatchEvent(new Event('dd-close'))); box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); mark(sel.selectedIndex); };
   const close = () => { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
-  const pick = i => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); build(); close(); btn.focus(); };
+  const pick = i => { box.classList.add('closing'); close(); sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); btn.focus(); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('closing'))); };
   box.addEventListener('dd-close', close);
   btn.onclick = () => box.classList.contains('open') ? close() : open();
   btn.onkeydown = e => {
@@ -866,3 +868,11 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelect
   sel.addEventListener('change', build);
   build();
 });
+
+// ТИМЧАСОВО: діагностика відео на телефоні — ?vdebug у адресі показує плашку зі станом кожного відео (прибрати після перевірки)
+if (/[?&]vdebug/.test(location.search)) {
+  const d = document.createElement('pre');
+  d.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:92vw;font:11px/1.4 monospace;color:#fff;background:rgba(0,0,0,.8);border-radius:10px;pointer-events:none;white-space:pre-wrap';
+  document.body.appendChild(d);
+  setInterval(() => { d.textContent = [...document.querySelectorAll('video')].map(v => (v.className.split(' ')[0] || 'video') + ' ' + (v.paused ? 'PAUSED' : 'play') + ' rs' + v.readyState + ' t' + v.currentTime.toFixed(1) + (v.error ? ' err' + v.error.code : '') + ' ' + (v.currentSrc.split('/').pop() || '-')).join('\n'); }, 1000);
+}

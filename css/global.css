@@ -889,3 +889,64 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .ab-glass .ab-facts{border-top:0;padding-top:0;margin-top:clamp(28px,5vh,56px)}
 /* Контакти: «у Борисполі» не розривати */
 .fc-hd h2 .it{white-space:nowrap}
+
+/* ===== Урок 12 · Типографіка: шкала 12 / 14 / 16 / 18 / 24 / 32 / 64, ваги Montserrat 300/400/500, Playfair 400 ===== */
+/* 12 · мітки великими літерами, трекінг 12% */
+.eyebrow,.eyebrow .eb-d,.grid10 .tag,#equipment .tag,.hero-cta .hg-link,article.svc .cat,.svc-cta .cat,.fc-list dt,
+.ba .b1,.ba .b2,.head .navline a,.res-ctrl .chip,.cpa-body b,.cpa-body em{font-size:12px;letter-spacing:.12em}
+.cpa-body b,.cpa-body em{font-weight:500}
+.head .head-tel{letter-spacing:.12em}
+.head .langs button{font-size:12px;font-weight:500;letter-spacing:.08em}
+.emblem .word{font-weight:500}
+/* 14 · дрібний текст: ціни, підписи, списки */
+.lb span,.lb em.pr,.dir-cap small,.foot .more-btn,.case-cap small,.rvq figcaption small,.foot .price small{font-size:14px}
+/* 16 · основний текст */
+article.svc p,.svc-cta .cta-txt p,.tile .cap p,#services p,#equipment .cap p,.sec-head p.muted,.slots .slot,.rvx-grid .rvq blockquote,.lb b,.book-text .steps li{font-size:16px}
+.btn:not(.btn-sm),.ab-glass .btn:not(.btn-sm),.form .btn:not(.btn-sm){font-size:16px}
+/* 18 · вступні абзаци */
+.hero-glass .lead,.pyr-copy p.muted,.ab-glass .ab-lead,.fc-list dd,.plate b,.svc.photo .glass b{font-size:18px}
+/* 24 · заголовки карток */
+article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-size:24px}
+/* 32 · підзаголовки */
+@media (min-width:641px){.grid10 .tile h3,#services .tabs .tab,.cpa .cpa-n{font-size:32px}}
+/* 64 · заголовки розділів (лише десктоп/планшет) */
+@media (min-width:641px){
+  h2.h-l,h2.h-m,.dirs-head .h-m,.ab-glass .h-m,.fc-hd h2,.book-text h2{font-size:clamp(36px,4.17vw,64px)}
+}
+/* Hero: курсив тієї ж ваги, що й інші */
+
+/* Контраст неактивних вкладок ≥ 4.5:1 */
+#services .tabs .tab:not(.on){color:#75706a}
+/* Урок 12 · доведення */
+.ab-facts .b-k,.ab-glass .b-k,.fc-title .fc-tag,.foot-bottom .fb-h{font-size:12px;letter-spacing:.12em}
+.co .lb span,.cpa-step .cpa-body span,.doc .plate span,.steps li span,.foot-bottom .fb-legal span,.fb-legal .fb-legal-r a{font-size:14px}
+.co .lb b,#bookForm p.alt,.foot-bottom .fb-col a,.foot-bottom .fb-col span:not(.fb-h){font-size:16px}
+.doc .plate b{font-size:18px}
+.emblem.red .word{font-weight:500}
+
+/* Урок 12 · контраст: підписи на фото-картках — темніше скло, щоб білий текст читався на світлих фото */
+.dir-cap.glass,.svc.photo .glass{background:linear-gradient(135deg,rgba(22,16,14,.56),rgba(22,16,14,.4));border-color:rgba(255,255,255,.22)}
+/* мітки частоти в «Плані догляду» — той самий червоний, темніший відтінок для тексту на рожевому */
+.cpa-step em{color:#9e1d22}
+.cpa-step:hover em{color:#fff}
+.dir-cap small,.svc.photo .glass small{opacity:1}
+/* Про клініку: фірмовий червоний + м'яке затемнення під заголовком (без меж, розмите по краях) */
+.ab-main h2 .it{color:var(--red)}
+.ab-glass.ab-main{isolation:isolate}
+.ab-glass.ab-main::after{content:"";position:absolute;inset:-14% -10% -10% -12%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 58% at 42% 48%,rgba(14,10,9,.6),rgba(14,10,9,.34) 55%,rgba(14,10,9,0) 100%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-mask-image:radial-gradient(ellipse 60% 58% at 42% 48%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 60% 58% at 42% 48%,#000 35%,transparent 100%)}
+/* «До і після»: картки в стрічці однакової висоти — підпис тягнеться до найвищого */
+.ba-sec .res-row{align-items:stretch}
+.ba-sec .res-row .case{display:flex;flex-direction:column}
+.ba-sec .case-cap{flex:1}
+/* Hero: лічильник трохи темніший, як спливаючі плашки — білий текст читається на світлому фоні */
+@media (min-width:901px){
+  .hero-frame .hg-body .hg-zone{background:rgba(22,16,14,.3);-webkit-backdrop-filter:blur(18px) saturate(130%) brightness(.56);backdrop-filter:blur(18px) saturate(130%) brightness(.56)}
+}
+/* Форма запису: скло розмите одразу — без проявлення прозорістю, лише м'який підйом */
+.book-stage.reveal{opacity:1}
+#bookForm[data-anim]{opacity:1!important}
+/* Контакти: більше повітря над кнопками; карта тягнеться до висоти картки */
+@media (min-width:901px){.foot-card .btns{margin-top:clamp(24px,4vh,48px)}}

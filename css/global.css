@@ -903,3 +903,14 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   html.no-hw .hero-word{display:none}
   html.no-hw .hero-glass{padding-bottom:var(--hp)}
 }
+
+/* Контакти: без горизонтальної лінії, блоки трохи нижче */
+.fc-list{border-top:0;padding-top:clamp(32px,4.4vh,48px)}
+
+/* Варіанти хіро без DERM HUB (?hw=0): &cta=w — біла кнопка; &cta=m — червона кнопка, приглушені курсив і підзаголовок */
+@media (min-width:641px){
+  html.cta-w .hero-frame .hero-glass .hero-cta .btn-white{background:var(--white);border-color:var(--white);color:var(--ink)}
+  html.cta-w .hero-frame .hero-glass .hero-cta .btn-white:hover{background:var(--cream-50);border-color:var(--cream-50);color:var(--ink)}
+  html.cta-m .hero-frame .hero-glass h1 .it{color:rgba(var(--white-rgb),.6);text-shadow:none}
+  html.cta-m .hero-frame .hero-glass .lead{color:rgba(var(--white-rgb),.7)}
+}

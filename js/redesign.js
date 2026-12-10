@@ -10,6 +10,7 @@ const QS = new URLSearchParams(location.search);
 })();
 // ?hw=0 — показати хіро без великого DERM HUB (кнопки й лічильник опускаються нижче)
 if (QS.get('hw') === '0') document.documentElement.classList.add('no-hw');
+if (QS.get('cta') === 'w' || QS.get('cta') === 'm') document.documentElement.classList.add('cta-' + QS.get('cta'));
 if (QS.get('glass') === '0') document.documentElement.classList.add('noglass');
 if (QS.get('seq') === '0') { document.documentElement.classList.add('noseq'); const c = document.querySelector('canvas.hero-canvas'); if (c) c.remove(); }
 // Емблема як вивіска на фасаді: білий диск, DERM HUB дідонним серифом в один рядок,

@@ -410,10 +410,15 @@ if (isSeq) {
       const src = land ? 'img/hero-face.mp4' : innerWidth <= 640 ? 'img/hero-mob.mp4' : 'img/hero-mob-hd.mp4';
       if (v.dataset.src === src) return;
       v.classList.toggle('land', land); v.poster = land ? 'img/hero-poster.jpg' : 'img/hero-mob-poster.jpg';
-      v.dataset.src = src; v.src = src;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = true; v.play().catch(() => {}); }
+      // телефон: відео вже підключене в HTML (<source media>) і стартує саме, не чекаючи скрипта — src не чіпаємо
+      const inHtml = src === 'img/hero-mob.mp4' && v.querySelector('source') && !v.dataset.src;
+      v.dataset.src = src; if (!inHtml) v.src = src;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { v.muted = true; v.autoplay = true; v.play().catch(() => {}); }
     };
     pick(); addEventListener('resize', pick);
+    // Safari на iPhone інколи відкладає старт: пробуємо ще раз, щойно є перший кадр, і після повернення на сторінку
+    const go = () => { if (v.paused && !v.dataset.held && !matchMedia('(prefers-reduced-motion: reduce)').matches && v.getBoundingClientRect().bottom > 0) v.play().catch(() => {}); };
+    v.addEventListener('loadeddata', go); v.addEventListener('canplay', go); addEventListener('pageshow', go);
   }
 }
 
@@ -448,8 +453,6 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
   document.addEventListener('pointerenter', () => cur.classList.remove('off'));
 }
 
-// Про клініку: ?ab=2 — показати варіант без обох карток (для порівняння)
-if (/[?&]ab=2\b/.test(location.search)) document.documentElement.classList.add('ab-v2');
 
 
 // відео у «Про клініку»: грає лише коли секцію видно; на телефоні й при «менше анімацій» — заставка
@@ -601,10 +604,10 @@ document.querySelectorAll('.ab-video').forEach(v => {
     setTimeout(() => { el.classList.remove('in'); el.classList.add('out'); ln.classList.remove('in'); setTimeout(() => { el.remove(); ln.remove(); }, 800); }, 2700);
   };
   setInterval(render, 2600);
-  const freeze = () => { vid.pause(); frozen = true; y0 = scrollY; setTimeout(render, 150); };
+  const freeze = () => { vid.dataset.held = 1; vid.pause(); frozen = true; y0 = scrollY; setTimeout(render, 150); };
   const watch = () => { if (!mq.matches || frozen) return; if (vid.currentTime >= STOP) freeze(); else if (!vid.paused) requestAnimationFrame(watch); };
   vid.addEventListener('loadedmetadata', () => { if (mq.matches && vid.currentTime < START) vid.currentTime = START; });
-  vid.addEventListener('play', () => { if (!mq.matches) return; vid.playbackRate = RATE; frozen = false; clear(); requestAnimationFrame(watch); });
+  vid.addEventListener('play', () => { delete vid.dataset.held; if (!mq.matches) return; vid.playbackRate = RATE; frozen = false; clear(); requestAnimationFrame(watch); });
   vid.addEventListener('ended', () => { if (mq.matches && !frozen) freeze(); });
   const wake = () => { if (!mq.matches || !(frozen || vid.paused)) return; frozen = false; clear(); vid.currentTime = START; vid.play().catch(() => {}); };
   addEventListener('scroll', () => { if (Math.abs(scrollY - y0) > 2) wake(); }, { passive: true });
@@ -637,16 +640,17 @@ function dimRail(r, minO) {
 }
 
 // популярні процедури (комп'ютер і планшет): секція прилипає, а ряд карток їде вліво при вертикальному скролі —
-// translateX від 0 до -(ширина ряду - ширина вікна); довжина прокрутки залежить від кількості карток
+// translateX від 0 до -(ширина ряду - ширина вікна); довжина прокрутки залежить від кількості карток.
+// hold — пауза на початку й у кінці (~2 прокрутки коліщатком): секція стоїть, щоб її встигли роздивитись
 { const sec = document.querySelector('.dirs'), stage = sec && sec.querySelector('.dirs-stage'), pin = stage && stage.querySelector('.dirs-pin'),
     row = pin && pin.querySelector('.dirs-row'), bar = pin && pin.querySelector('.rail-bar i');
   if (row) {
     const mq = matchMedia('(min-width:701px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-    let on = false, dist = 0, top = 0, queued = false;
+    let on = false, dist = 0, top = 0, hold = 0, queued = false;
     const head = () => (document.querySelector('.head') || {}).offsetHeight || 0;
     const move = () => {
       queued = false; if (!on) return;
-      const k = dist > 0 ? Math.min(1, Math.max(0, (top - stage.getBoundingClientRect().top) / dist)) : 0;
+      const k = dist > 0 ? Math.min(1, Math.max(0, (top - stage.getBoundingClientRect().top - hold) / dist)) : 0;
       row.style.transform = 'translate3d(' + (-k * dist).toFixed(1) + 'px,0,0)';
       if (bar) { const part = row.clientWidth / (row.clientWidth + dist); bar.style.width = (part * 100) + '%'; bar.style.transform = 'translateX(' + (k * (1 / part - 1) * 100) + '%)'; }
     };
@@ -659,7 +663,8 @@ function dimRail(r, minO) {
       const hh = head(), ph = pin.offsetHeight;
       top = Math.max(hh, Math.round((innerHeight - ph + hh) / 2));
       pin.style.top = top + 'px';
-      stage.style.height = (ph + dist) + 'px';
+      hold = Math.round(Math.min(320, Math.max(200, innerHeight * .28)));
+      stage.style.height = (ph + dist + hold * 2) + 'px';
       move();
     };
     const ask = () => { if (!queued) { queued = true; requestAnimationFrame(move); } };

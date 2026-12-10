@@ -116,8 +116,7 @@
 .ab-stage::before{-webkit-backdrop-filter:blur(6px);}
 .ab-main{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:0}
 .ab-main h2,.ab-main .ab-lead{text-shadow:0 1px 14px rgba(var(--black-rgb),.3)}
-html.ab-v2 .ab-treat{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-inline:0}
-@media (max-width:900px){.ab-main,html.ab-v2 .ab-treat{padding-inline:0}}
+@media (max-width:900px){.ab-main{padding-inline:0}}
 /* піраміда: місце зліва під плашки, що розкриваються, — щоб не наїжджали на текст */
 
 /* Про клініку: спокійніший фон — приглушені квіти, щоб червоним лишалась лише кнопка */
@@ -153,7 +152,7 @@ html.ab-v2 .ab-treat{background:none;border:0;box-shadow:none;-webkit-backdrop-f
 #care-plan:not(.cp-in) .pyr-copy{opacity:0;transform:translateY(24px)}
 @media (prefers-reduced-motion:reduce){#care-plan:not(.cp-in) .pyr-copy{opacity:1;transform:none}}
 
-/* ════ «До і після» — окрема секція; 3 варіанти фону (html.ba-a / ba-b / ba-c) ════ */
+/* ════ «До і після» — окрема секція ════ */
 #reviews .rvx{margin-top:0}
 .ba-sec{display:block}
 /* шапка в один рядок: заголовок зліва, фільтри-вкладки і стрілки справа */
@@ -171,32 +170,9 @@ html.ab-v2 .ab-treat{background:none;border:0;box-shadow:none;-webkit-backdrop-f
 .res-foot .btn{flex:none}
 @media (max-width:700px){.res-ctrl{justify-content:space-between}.res-foot{flex-direction:column;}.res-foot .btn{align-self:flex-start}}
 
-/* A — темна галерея (графіт) */
-
-html.ba-a .ba-sec .eyebrow{color:var(--label-c-on-dark)}
-html.ba-a .ba-sec .h-l,html.ba-a .ba-sec .h-l .it{color:var(--white)}
-html.ba-a .ba-sec .chip{color:rgba(var(--white-rgb),.55)}
-html.ba-a .ba-sec .chip:hover,html.ba-a .ba-sec .chip.on{color:var(--white)}
-
-html.ba-a .ba-sec .rail-bar{background:rgba(var(--white-rgb),.16)}
-html.ba-a .ba-sec .rail-bar i{background:rgba(var(--white-rgb),.7)}
-html.ba-a .ba-sec .rail-bar i::after{background:var(--white)}
-
-/* B — чистий кремовий фон сайту, без картинки */
+/* фон — кремовий фон сайту, без картинки */
 html.ba-b .ba-sec{padding-block:calc(var(--space-section) / 2)}
 html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--black-rgb),.02),0 14px 40px rgba(var(--brown-2-rgb),.06)}
-
-/* C — разом з відгуками на м'якому розмитому градієнті (без бульбашок) */
-html.ba-c .ba-sec,html.ba-c #reviews{background:radial-gradient(60% 50% at 15% 20%,rgba(var(--blush-rgb),.75),rgba(var(--blush-rgb),0) 70%),radial-gradient(55% 45% at 90% 60%,rgba(var(--blush-rgb),.9),rgba(var(--blush-rgb),0) 70%),radial-gradient(50% 40% at 40% 100%,rgba(var(--blush-rgb),.7),rgba(var(--blush-rgb),0) 70%),var(--cream)}
-
-html.ba-c #reviews{margin-top:0;padding-top:calc(var(--space-section) / 2)}
-html.ba-c #reviews,html.ba-c #reviews::before,html.ba-c #reviews::after{border-top-left-radius:0;border-top-right-radius:0}
-html.ba-c #reviews::before,html.ba-c #reviews::after{display:none}
-
-/* перемикач варіантів (лише для перегляду, на localhost) */
-
-.ba-switch button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
-html.ba-c .ba-sec,html.ba-c #reviews{background-attachment:fixed}
 
 /* запис: лівий блок вужчий */
 @media (min-width:901px){
@@ -208,11 +184,6 @@ html.ba-c .ba-sec,html.ba-c #reviews{background-attachment:fixed}
 /* «До і після»: картки не тягнуться до найвищої в стрічці; підпис має однакову мінімальну висоту */
 
 .ba-sec .case-cap{min-height:calc(16px * 1.25 + 3px + 13px * 1.5 * 2 + 34px)}
-
-/* варіант A: темна секція і відгуки йдуть впритул, без світлої смуги між ними */
-
-html.ba-a #reviews{margin-top:0}
-html.ba-a #reviews,html.ba-a #reviews::before,html.ba-a #reviews::after{border-top-left-radius:0;border-top-right-radius:0}
 
 /* ── одна відстань «мітка ( … ) → заголовок» по всьому сайту ── */
 
@@ -370,16 +341,9 @@ html.ba-a #reviews,html.ba-a #reviews::before,html.ba-a #reviews::after{border-t
   /* план догляду: текст одразу, яруси швидше */
   #care-plan:not(.cp-in) .pyr-copy{opacity:1;transform:none}
   /* піраміда: зменшена оригінальна форма з назвами ярусів, пояснення — списком під нею */
-  /* «Про клініку»: відео — смугою 16:9 зверху, текст на склі під ним */
-  .ab-stage{background:var(--brown);padding-top:calc(100vw - 210px)}
   .ab-lead{margin-top:34px}
   
   .res-foot{margin-top:30px}
-  .ab-video{inset:0 auto auto 0;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;clip-path:none;border-radius:var(--r-m) var(--r-m) 0 0;object-position:50% 50%}
-  .ab-stage::before{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(180deg,transparent 42vw,var(--black) 76vw);}
-  .ab-treat{isolation:isolate;overflow:hidden}
-  .ab-treat::before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(../img/bg-sphere.jpg) 40% 50%/cover;filter:blur(3px) saturate(115%)}
-  .ab-treat::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(var(--dark-rgb),.45),rgba(var(--dark-rgb),.66))}
   .ab-facts{row-gap:36px}
   /* лікарі — відступ зліва при свайпі */
   
@@ -389,9 +353,9 @@ html.ba-a #reviews,html.ba-a #reviews::before,html.ba-a #reviews::after{border-t
   .rvx-grid .rvq{transition:opacity .3s}
   /* онлайн-запис: вужчий блок з кроками, форма — як була */
   .book-text{padding-inline:10px}
-  /* контакти: емблема праворуч над заголовком, трохи більша */
-  .fc-title{flex-direction:column-reverse;align-items:stretch}
-  .fc-title .fc-emblem{display:grid;align-self:flex-end;zoom:normal;transform:scale(.66);transform-origin:100% 0;margin:-6px -6px -84px 0}
+  /* контакти: «Контакти» → заголовок; емблема — праворуч біля адреси й графіка */
+  .fc-title{position:relative;flex-direction:column;align-items:stretch}
+  .fc-title .fc-emblem{display:grid;position:absolute;right:-6px;top:calc(100% + var(--em-top,40px));zoom:normal;transform:scale(.66);transform-origin:100% 0;margin:0}
   /* футер: «Онлайн-запис» і кнопка в один рядок */
   .fb-cta{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
   .fb-cta .fb-h{margin:0}
@@ -521,8 +485,6 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   /* план догляду: зверху такий самий відступ, як знизу (112px); більше повітря під заголовком */
   #care-plan .ab-pyr{margin-top:68px}
   #care-plan .cpa{margin-top:64px}
-  /* про клініку: м'якший перехід затемнення, більше повітря під кнопкою */
-  .ab-stage::before{-webkit-mask-image:linear-gradient(180deg,transparent 34vw,rgba(var(--black-rgb),.3) 50vw,rgba(var(--black-rgb),.66) 64vw,var(--black) 82vw);mask-image:linear-gradient(180deg,transparent 34vw,rgba(var(--black-rgb),.3) 50vw,rgba(var(--black-rgb),.66) 64vw,var(--black) 82vw);background:linear-gradient(180deg,rgba(var(--brown-rgb),0) 0,rgba(var(--brown-rgb),0) 34vw,rgba(var(--brown-rgb),.1) 48vw,rgba(var(--brown-rgb),.32) 62vw,rgba(var(--brown-rgb),.58) 78vw,rgba(var(--brown-rgb),.8) 94vw,var(--brown) 116vw)}
   .ab-main{padding-bottom:46px}
   /* форма запису: скло розмите одразу (прозорість батька вимикала blur до кінця появи) */
   
@@ -879,18 +841,11 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   .mnav .btn,.mnav .btn:hover{margin-top:36px}
   /* «Популярні процедури»: картки такої ж ширини, як «До і після» та відгуки */
   .dirs .dir{width:82vw;flex:none}
-  /* «Про клініку»: відео окремо зверху, повністю видно; текст під ним */
-  .ab-stage{padding-top:calc(100vw + 12px)}
-  .ab-video{border-radius:var(--r-m)}
-  .ab-stage::before{-webkit-mask-image:linear-gradient(180deg,transparent 100vw,var(--black) 100vw);mask-image:linear-gradient(180deg,transparent 100vw,var(--black) 100vw);background:var(--brown);-webkit-backdrop-filter:none;backdrop-filter:none}
-  /* Контакти: «Контакти» на рівні верху лого; більше повітря над кнопками і над картою */
-  .fc-title{position:relative}
-  .fc-hd{padding-top:17px}
-  .fc-hd .fc-tag{position:absolute;left:0;top:6px}
+  /* Контакти: більше повітря над кнопками і над картою */
   .foot-card .btns{margin-top:20px}
   .foot-main{row-gap:40px}
   /* низ сторінки: менше повітря над © і між політикою та DERM HUB */
-  .foot-bottom .fb-legal{padding-top:18px}
+  .foot-bottom .fb-legal{padding-top:14px;margin-top:calc(28px - clamp(48px,7vh,80px))}
   .footer .bigword{margin-top:20px}
 }
 
@@ -912,4 +867,16 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 /* Хіро: головний заголовок більший за заголовки секцій (64px) */
 @media (min-width:901px){
   .hero-frame .hg-body h1{font-size:min(clamp(48px,4.7vw,96px),9vh)}
+}
+
+/* «До і після»: лінія й кнопка Instagram — на такій самій відстані від карток, як лінія в «Популярних процедурах» */
+@media (min-width:701px){
+  .res-foot{margin-top:calc(var(--space-track) + clamp(24px,3.4vh,40px))}
+}
+
+/* «Про клініку» на телефоні: відео — окрема картка з полями (як картки «Обладнання»), фон секції — розмита сфера, як була під «Лікуємо» */
+@media (max-width:700px){
+  .ab-stage{overflow:hidden;background:var(--dark);padding-top:calc((100vw - var(--pad) * 2) * .75 + var(--pad) + 32px)}
+  .ab-video{z-index:0;inset:var(--pad) var(--pad) auto;width:calc(100% - var(--pad) * 2);height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;clip-path:none;border-radius:var(--r-m)}
+  .ab-stage::before{inset:-30px;border-radius:0;background:linear-gradient(160deg,rgba(var(--dark-rgb),.45),rgba(var(--dark-rgb),.66)),url(../img/bg-sphere.jpg) 40% 50%/cover;filter:blur(3px) saturate(115%);-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 }

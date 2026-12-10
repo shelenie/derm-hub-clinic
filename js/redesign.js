@@ -8,9 +8,6 @@ const QS = new URLSearchParams(location.search);
   walk(document.body);
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) walk(n); else if (n.nodeType === 3 && /\d/.test(n.data)) { const v = fix(n.data); if (v !== n.data) n.data = v; } }))).observe(document.body, { childList: true, subtree: true });
 })();
-// ?hw=0 — показати хіро без великого DERM HUB (кнопки й лічильник опускаються нижче)
-if (QS.get('hw') === '0') document.documentElement.classList.add('no-hw');
-if (QS.get('cta') === 'w' || QS.get('cta') === 'm') document.documentElement.classList.add('cta-' + QS.get('cta'));
 if (QS.get('glass') === '0') document.documentElement.classList.add('noglass');
 if (QS.get('seq') === '0') { document.documentElement.classList.add('noseq'); const c = document.querySelector('canvas.hero-canvas'); if (c) c.remove(); }
 // Емблема як вивіска на фасаді: білий диск, DERM HUB дідонним серифом в один рядок,
@@ -332,7 +329,6 @@ if (isSeq) {
   if (!intro && !calm) zoneReady = true;   // сторінку відкрили вже прогорнутою — вступ не потрібен
   const INTRO_MS = 3000, introWait = performance.now();
   let cur = intro ? SEQ_N - 1 : 0, drawn = -1, needSize = true, lastZone = -1;
-  const word = document.querySelector('.hero-word');
   let lbShift = 0, lbEl = null, auto = null;   // auto — самостійне чергування зон, поки сторінку не гортають
   const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = Math.round(cv.clientWidth * d); cv.height = Math.round(cv.clientHeight * d); drawn = -1; };
   addEventListener('resize', () => { needSize = true; });
@@ -738,21 +734,6 @@ function dimRail(r, minO) {
   }
 }
 
-// хіро (десктоп): «DERM HUB» стоїть базовою лінією на нижньому краї першого екрана, як у футері — для будь-якого шрифту й висоти екрана
-{ const fr = document.querySelector('.hero-frame'), word = fr && fr.querySelector('.hero-word'), out = word && word.querySelector('.hw-out');
-  if (word && out) {
-    const mk = document.createElement('i'); mk.setAttribute('aria-hidden', 'true'); mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
-    out.appendChild(mk);
-    const floor = () => {
-      if (innerWidth <= 900) { fr.style.removeProperty('--hwb'); return; }
-      fr.style.setProperty('--hwb', '0px');
-      const base = mk.getBoundingClientRect().bottom, bottom = fr.getBoundingClientRect().bottom;
-      fr.style.setProperty('--hwb', (base - bottom).toFixed(1) + 'px');
-    };
-    addEventListener('resize', floor); if (document.fonts) document.fonts.ready.then(floor); floor();
-    if (document.fonts) document.fonts.ready.then(() => setTimeout(floor, 60));
-  }
-}
 
 /* Футер: DERM HUB рівно на ширину контейнера — по видимих краях літер (без бічних відступів гліфів) */
 (() => {
@@ -863,3 +844,12 @@ document.querySelectorAll('.co .lb span').forEach(s => { const t = s.textContent
     ['touchend', 'click', 'scroll'].forEach(ev => addEventListener(ev, kick, { passive: true }));
   }
 }
+
+// заставка для відео: поки відео не грає, показуємо картинку-постер (без системної кнопки «play» Safari); прибираємо, щойно відео пішло
+document.querySelectorAll('video[autoplay][poster]').forEach(v => {
+  if (!v.paused && v.readyState > 2) return;
+  const im = new Image(); im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
+  im.className = v.className + ' v-cover'; im.style.cssText = v.style.cssText; im.src = v.poster;
+  v.before(im); v.classList.add('v-wait');
+  v.addEventListener('playing', () => { v.classList.remove('v-wait'); im.remove(); }, { once: true });
+});

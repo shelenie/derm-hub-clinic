@@ -531,10 +531,6 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 @media (min-width:901px) and (max-width:1180px){.head .head-tel,.head .head-div{display:none}}
 /* футер: великий «DERM HUB» на всю ширину контенту на будь-якому екрані (ширина тексту ≈ 4,9 × розмір шрифту) */
 
-/* хіро (десктоп): «DERM HUB» — сериф, як у футері й на вивісці ; baseline на нижньому краї ставить JS через --hwb */
-@media (min-width:901px){
-  .hero-word{font-family:var(--serif);font-weight:var(--fw-regular);letter-spacing:-.02em}
-}
 /* «Лікуємо»: плашки оживають під курсором — м'яко піднімаються й світлішають */
 .ab-treat .tags li{transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,box-shadow .35s}
 @media (hover:hover) and (pointer:fine){
@@ -898,26 +894,18 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   .rvx-foot{margin-top:calc(var(--space-track) + clamp(24px,3.4vh,40px) - 24px)}
 }
 
-/* ?hw=0 — хіро без великого DERM HUB: кнопки й лічильник опускаються до низу, відступ знизу = бічному */
-@media (min-width:901px){
-  html.no-hw .hero-word{display:none}
-  html.no-hw .hero-glass{padding-bottom:var(--hp)}
-}
+/* Хіро (комп'ютер): без великого DERM HUB — кнопки й лічильник зон унизу, відступ знизу = бічному */
+@media (min-width:901px){.hero-glass{padding-bottom:var(--hp)}}
 
 /* Контакти: без горизонтальної лінії, блоки трохи нижче */
 .fc-list{border-top:0;padding-top:clamp(32px,4.4vh,48px)}
 
-/* Варіанти хіро без DERM HUB (?hw=0): &cta=w — біла кнопка; &cta=m — червона кнопка, приглушені курсив і підзаголовок */
+/* Хіро (комп'ютер і планшет): червона лише кнопка «Записатися онлайн»; курсив і підзаголовок приглушені */
 @media (min-width:641px){
-  html.cta-w .hero-frame .hero-glass .hero-cta .btn-white{background:var(--white);border-color:var(--white);color:var(--ink)}
-  html.cta-w .hero-frame .hero-glass .hero-cta .btn-white:hover{background:var(--cream-50);border-color:var(--cream-50);color:var(--ink)}
-  html.cta-m .hero-frame .hero-glass h1 .it{color:rgba(var(--white-rgb),.6);text-shadow:none}
-  html.cta-m .hero-frame .hero-glass .lead{color:rgba(var(--white-rgb),.7)}
+  .hero-frame .hero-glass h1 .it{color:rgba(var(--white-rgb),.6);text-shadow:none}
+  .hero-frame .hero-glass .lead{color:rgba(var(--white-rgb),.7)}
 }
 
-/* Відео: системна кнопка «play» Safari не показується (старт — скриптом, щойно відео видно або після першого дотику) */
-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
-video::-webkit-media-controls{display:none!important}
 
 /* Відгуки: скло без рамки на всіх ширинах */
 .rvx{border:0}
@@ -937,10 +925,28 @@ video::-webkit-media-controls{display:none!important}
   /* Запис: більше повітря між пунктами й формою */
   .book-stage{margin-top:32px}
   /* Контакти: «Чекаємо / вас / у Борисполі», емблема праворуч навпроти заголовка, без лінії під нею */
-  .fc-title{flex-direction:row;align-items:center;gap:8px}
-  .fc-title .fc-hd{flex:1;min-width:0}
-  .fc-title .fc-emblem{align-self:center;transform:scale(.52);transform-origin:50% 50%;margin:-42px -40px -42px -40px}
+  .fc-title{position:relative}
+  .fc-title .fc-emblem{position:absolute;top:0;right:0;margin:0;transform:scale(.68);transform-origin:100% 0}
   .fc-list{margin-top:16px}
 }
 /* Популярні процедури (телефон): лінія під картками на тій самій відстані, що в «До і після» (36px) */
 @media (max-width:640px){.dirs .rail-bar{margin-top:calc(var(--space-track) + 4px)}}
+/* Хіро (комп'ютер): підзаголовок вужчий — коротші рядки, текст стовпчиком */
+@media (min-width:901px){.hero-frame .hg-body .lead{max-width:22em!important}}
+
+/* Відео: поки браузер не запустив відео (iPhone інколи блокує автостарт), замість нього — заставка без кнопки «play»; щойно відео пішло — заставка зникає */
+video.v-wait{opacity:0}
+.dir img.v-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+img.v-cover{pointer-events:none}
+
+@media (max-width:640px){
+  /* Хіро: «Лікування акне, розацеа, / пігментації та волосся.»; підзаголовок на рядок вище */
+  .hero-frame .hero-glass .lead{margin-bottom:24px}
+  /* Про клініку: над відео — відступ секції, від відео до «Про клініку» — 48px; повітря між білою й червоною частинами заголовка; друге речення — новим абзацом */
+  .ab-stage{padding-top:calc((100vw - var(--pad) * 2) * .75 + var(--space-section) + 24px)}
+  .ab-video{inset:var(--space-section) var(--pad) auto}
+  .ab-main h2 .it{display:block;margin-top:12px}
+  .ab-p2{display:block;margin-top:12px}
+  /* Лікарі: стрічка на всю ширину екрана (була вужча на 36px і обрізала сусідню картку), проміжок як в інших стрічках */
+  .team{width:auto;gap:16px}
+}

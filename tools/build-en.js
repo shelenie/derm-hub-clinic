@@ -37,7 +37,7 @@ const P = [
   ['<b>Пори і тон шкіри</b><span>мікроголковий RF · від 5 000 грн</span>', '<b>Pores &amp; skin tone</b><span>RF microneedling · from UAH 5,000</span>'],
   ['<b>Овал обличчя</b><span>ліфтинг і моделювання · від 6 500 грн</span>', '<b>Facial contour</b><span>lifting and contouring · from UAH 6,500</span>'],
   ['Дерматологія&nbsp;· Трихологія&nbsp;· Косметологія&nbsp;· Бориспіль', 'Dermatology&nbsp;· Hair &amp; Scalp&nbsp;· Aesthetics&nbsp;· Boryspil'],
-  ["Лікування акне, розацеа, пігментації та волосся.<br class=\"br-d\"> Перевірка та видалення родимок.<br class=\"br-d\"> Лазер, <span class=\"nw\">RF-ліфтинг</span>, ботокс і контурна пластика.","Treatment for acne, rosacea, pigmentation and hair.<br class=\"br-d\"> Mole checks and removal.<br class=\"br-d\"> Laser, RF lifting, Botox and dermal fillers."],
+  ["Лікування акне, розацеа,<br class=\"br-m\"> пігментації та волосся.<br class=\"br-d\"> Перевірка та видалення родимок.<br class=\"br-d\"> Лазер, <span class=\"nw\">RF-ліфтинг</span>, ботокс і контурна пластика.","Treatment for acne, rosacea, pigmentation and hair.<br class=\"br-d\"> Mole checks and removal.<br class=\"br-d\"> Laser, RF lifting, Botox and dermal fillers."],
   ['<span class="h1-d">Косметологія,<br><span class="it">яку ведуть<br class="br-m"> лікарі</span></span>', '<span class="h1-d">Cosmetology<br><span class="it">led by<br class="br-m"> doctors</span></span>'],
   ['<b class="hg-name">Мімічні зморшки</b>', '<b class="hg-name">Expression lines</b>'],
   ['Послуги та ціни<i></i>', 'Services and prices<i></i>'],
@@ -141,7 +141,7 @@ const P = [
   // about
   ['Про клініку', 'About the clinic'],
   ['Доказова дерматологія, трихологія, <span class="it">апаратна та ін\'єкційна косметологія</span>', 'Evidence-based dermatology, hair and scalp care, <span class="it">laser and injectable aesthetics</span>'],
-  ['Головний лікар — Тетяна Заєнц. У команді дерматологи, трихологи, косметологи і майстер з волосся.', 'Led by medical director Tetiana Zaients, our team includes dermatologists, trichologists, aesthetic physicians and a hair care specialist.'],
+  ['Головний лікар — Тетяна Заєнц. <span class="ab-p2">У команді дерматологи, трихологи, косметологи і майстер з волосся.</span>', 'Led by medical director Tetiana Zaients, our team includes dermatologists, trichologists, aesthetic physicians and a hair care specialist.'],
   ['<span class="b-k">Ліцензія</span><b>МОЗ України</b><small>процедури проводять лікарі</small>', '<span class="b-k">License</span><b>Ministry of Health of Ukraine</b><small>all treatments done by physicians</small>'],
   ['<span class="b-k">Діагностика родимок</span><b>FotoFinder</b><small>огляд родимок</small>', '<span class="b-k">Mole diagnostics</span><b>FotoFinder</b><small>mole mapping</small>'],
   ['<span class="b-k">Діагностика волосся</span><b>Трихоскопія</b><small>волосся і шкіра голови</small>', '<span class="b-k">Hair diagnostics</span><b>Trichoscopy</b><small>hair and scalp</small>'],

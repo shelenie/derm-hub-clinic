@@ -470,8 +470,6 @@ h1,h2,h3,p{margin:0}
 .hg-link i{position:relative;height:1px;background:rgba(var(--white-rgb),.8);}
 .hg-link i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--white);border-right:1px solid var(--white);transform:rotate(45deg)}
 .hg-link:hover i{width:96px}
-.hero-word{font-weight:200;pointer-events:none;white-space:nowrap}
-.hw-in{background:linear-gradient(180deg,rgba(var(--white-rgb),.62),rgba(var(--white-rgb),.22));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* фон із картинки під матовим склом (щоб не було видно, що він розмитий) */
 .frost::after{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(44px) saturate(120%);}
@@ -496,7 +494,6 @@ h1,h2,h3,p{margin:0}
 /* слово всередині скла: DERM — напівпрозоре, HUB — суцільне */
 
 .hg-zone{margin-top:clamp(24px,2.4vw,36px)}
-@media (max-width:900px){.hero-word{display:none}}
 
 .hg-body{padding-top:clamp(20px,3vh,40px)}
 .hg-body h1{font-size:clamp(36px,3vw,60px)}
@@ -504,9 +501,6 @@ h1,h2,h3,p{margin:0}
 /* ===== v9: хіро як у референсі — скло ріже обличчя навпіл, DERM | HUB ===== */
 .hero-frame>img,.hero-frame>video,.hero-frame>canvas{width:100%}
 
-.hero-word{position:absolute;left:0;right:0;top:auto;bottom:calc(var(--hp) - .06em);margin:0;font-size:clamp(110px,10vw,200px);line-height:.8;letter-spacing:.01em;z-index:2}
-.hw-in{position:absolute;right:calc(100% - var(--gw) + .1em);bottom:0;display:block}
-.hw-out{position:absolute;left:calc(var(--gw) + .08em);bottom:0;display:block;color:var(--white);text-shadow:0 4px 40px rgba(var(--black-rgb),.25)}
 .hero-shade{background:linear-gradient(0deg,rgba(var(--dark-rgb),.45) 0%,rgba(var(--dark-rgb),0) 30%),linear-gradient(270deg,rgba(var(--dark-rgb),.32) 0%,rgba(var(--dark-rgb),0) 20%)}
 
 /* відео в картці напряму */
@@ -1001,17 +995,7 @@ html{scroll-padding-top:96px}
   .hero-glass .hero-cta .btn,.hg-link{min-height:min(54px,6.4vh)}
 }
 
-/* v33: DERM HUB нижче й пропорційно висоті екрана — не наїжджає на точки */
-@media (min-width:901px){
-  .hero-frame{--hw:min(clamp(100px,9vw,180px),14.5vh);--hwb:clamp(10px,1.8vh,26px)}
-  .hero-word{font-size:var(--hw);bottom:var(--hwb)}
-  .hero-glass{padding-bottom:calc(var(--hwb) + var(--hw) * .8 + clamp(28px,4.6vh,60px))}
-}
 
-/* v34: DERM HUB більший (але не більший за висоту екрана) */
-@media (min-width:901px){
-  .hero-frame{--hw:min(clamp(110px,10vw,200px),18vh)}
-}
 
 /* v35: оригінал відгуку — іконка і маленький поп-ап */
 .rvq-src{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--ink2);
@@ -1045,10 +1029,6 @@ html{scroll-padding-top:96px}
 
 @media (min-width:641px) and (max-width:900px){
   .hero-frame>.hero-mob{top:-50%;bottom:auto;height:145%;object-position:50% 50%}
-}
-/* v39: DERM HUB росте разом з екраном (ширина), межа — висота екрана */
-@media (min-width:901px){
-  .hero-frame{--hw:min(clamp(110px,11vw,260px),20vh);--hwb:clamp(6px,1.2vh,20px)}
 }
 /* точка, через яку йде лінія активної зони, на цей час ховається */
 .co.placed.dim .pt{opacity:0;pointer-events:none;transition:opacity .3s}

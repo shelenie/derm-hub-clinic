@@ -1,5 +1,15 @@
 // тестові режими для діагностики: ?seq=0 — хіро без покадрової анімації, ?glass=0 — без ефекту розмитого скла
 const QS = new URLSearchParams(location.search);
+
+// ціни не розриваються: «від 1 900 грн» / «from UAH 1 900» — пробіли всередині ціни стають нерозривними (і в тексті, який з'являється пізніше)
+(() => {
+  const NB = '\u00A0', fix = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(^|[\s(])(від|from|UAH|грн) (?=\d)/g, '$1$2' + NB).replace(/(\d) (?=(грн|UAH)\b)/g, '$1' + NB);
+  const walk = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (!/\d/.test(n.data)) continue; const v = fix(n.data); if (v !== n.data) n.data = v; } };
+  walk(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) walk(n); else if (n.nodeType === 3 && /\d/.test(n.data)) { const v = fix(n.data); if (v !== n.data) n.data = v; } }))).observe(document.body, { childList: true, subtree: true });
+})();
+// ?hw=0 — показати хіро без великого DERM HUB (кнопки й лічильник опускаються нижче)
+if (QS.get('hw') === '0') document.documentElement.classList.add('no-hw');
 if (QS.get('glass') === '0') document.documentElement.classList.add('noglass');
 if (QS.get('seq') === '0') { document.documentElement.classList.add('noseq'); const c = document.querySelector('canvas.hero-canvas'); if (c) c.remove(); }
 // Емблема як вивіска на фасаді: білий диск, DERM HUB дідонним серифом в один рядок,

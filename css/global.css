@@ -884,3 +884,22 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 /* Урок 14 · Ритм: однаковий верхній відступ у картках «Відгуки» і «Контакти» */
 @media (min-width:901px){.rvx,.foot-card{padding:64px}}
 @media (max-width:640px){.rvx{padding:32px 16px}.foot-card{padding:32px 24px}}
+
+/* Хіро на планшеті (641–900): як на комп'ютері — ліва половина розмите скло на всю висоту, права відкрита; без окремої плашки */
+@media (min-width:641px) and (max-width:900px){
+  .hero-glass{left:0;top:0;bottom:0;right:auto;width:52%;padding:calc(var(--head) + 32px) var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:flex-end;border:0;border-radius:0;box-shadow:none;
+    background:linear-gradient(160deg,rgba(var(--dark-rgb),.5),rgba(var(--dark-rgb),.42) 55%,rgba(var(--dark-rgb),.36));-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+  .hero-frame>.hero-mob{inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+}
+
+/* Відгуки (комп'ютер): скло без рамки, трохи прозоріше; кнопки — на такій самій відстані від карток, як кнопка в «До і після» */
+@media (min-width:901px){
+  .rvx{border:0;background:linear-gradient(160deg,rgba(var(--white-rgb),.3),rgba(var(--white-rgb),.12));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0 40px rgba(var(--white-rgb),.14),0 30px 80px rgba(var(--brown-2-rgb),.12)}
+  .rvx-foot{margin-top:calc(var(--space-track) + clamp(24px,3.4vh,40px) - 24px)}
+}
+
+/* ?hw=0 — хіро без великого DERM HUB: кнопки й лічильник опускаються до низу, відступ знизу = бічному */
+@media (min-width:901px){
+  html.no-hw .hero-word{display:none}
+  html.no-hw .hero-glass{padding-bottom:var(--hp)}
+}

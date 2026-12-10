@@ -2,17 +2,7 @@
    data-theme="light" — світлий, як Blissful (01, 05, 07) + HAAN (02)
    data-theme="red"   — той самий каркас + червоні блоки й серифний курсив (11, 08, 10, 16) */
 
-:root{
-  --red:#C1262C; --red-d:#A51F25;
-  --ink:#1C1C1C; --ink2:#55504C; --ink3:#6F6965;
-  --page:#ECEBE9; --sheet:#FFFFFF; --card:#F3F2F0; --card2:#E9E7E4;
-  --line:rgba(28,28,28,.12);
-  --r-xl:52px; --r-l:40px; --r-m:28px;
-  --pad:clamp(20px,3.4vw,64px);
-  --head:76px;
-  --sans:'Montserrat',system-ui,sans-serif;
-  --serif:'Playfair Display',Georgia,serif;
-}
+
 [data-theme=red]{
   --page:#EFE9E2; --card:#F6F1EB; --card2:#ECE4DB;
 }
@@ -317,7 +307,7 @@ h1,h2,h3,p{margin:0}
 
 /* ПЛАНШЕТ (≤1100px) */
 @media (max-width:900px){
-  :root{--pad:clamp(20px,4vw,40px)}
+  
   .navpill,.phone{display:none}
   .burger{display:block}
   .mnav{position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:12px var(--pad) 24px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.08)}
@@ -353,7 +343,7 @@ h1,h2,h3,p{margin:0}
 }
 /* ТЕЛЕФОН (≤640px) */
 @media (max-width:640px){
-  :root{--head:66px;--pad:18px}
+  
   .head{gap:10px}
   .langs,.head-r>.btn{display:none}
   .brand,.brand .emblem{width:54px!important;height:54px!important}
@@ -639,7 +629,7 @@ h1,h2,h3,p{margin:0}
 @media (max-width:900px){.svc-pic{display:none}}
 
 /* v11: ШАПКА поверх хіро (референс ICE|LEND) — без окремої смуги */
-:root{--head:88px;--hp:clamp(36px,3.4vw,64px)}
+
 html{scroll-padding-top:96px}
 .head{position:fixed;top:12px;left:12px;right:12px;height:var(--head);padding-inline:var(--hp);gap:clamp(16px,2vw,36px);background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff;border-radius:32px;border:1px solid transparent;
   transition:background .45s,color .45s,height .45s,padding .45s,box-shadow .45s,border-color .45s,top .45s,left .45s,right .45s}
@@ -673,7 +663,7 @@ html{scroll-padding-top:96px}
 .hero-glass{padding-top:calc(var(--head) + clamp(18px,2vw,32px))}
 @media (min-width:901px){.hero-shade{background:linear-gradient(180deg,rgba(20,16,14,.3) 0,rgba(20,16,14,0) 160px),linear-gradient(0deg,rgba(20,16,14,.45) 0%,rgba(20,16,14,0) 30%),linear-gradient(270deg,rgba(20,16,14,.32) 0%,rgba(20,16,14,0) 20%)}}
 @media (max-width:900px){
-  :root{--head:72px}
+  
   .head{top:10px;left:10px;right:10px;padding-inline:14px 14px}
   .navline,.head-tel,.head .langs{display:none}
   .hero{padding:10px}
@@ -683,7 +673,7 @@ html{scroll-padding-top:96px}
   .mnav a{color:var(--ink)}
 }
 @media (max-width:640px){
-  :root{--head:64px}
+  
   .head{top:8px;left:8px;right:8px;padding-inline:10px}
   .head.solid,.head.open{top:8px;left:8px;right:8px;height:60px}
   .brand,.brand .emblem,.head.solid .brand,.head.solid .brand .emblem,.head.open .brand,.head.open .brand .emblem{width:46px!important;height:46px!important}
@@ -753,7 +743,7 @@ html{scroll-padding-top:96px}
 
 /* v16 */
 /* шапка нижча; ліва частина: лого | телефон · Instagram · Telegram */
-:root{--head:72px}
+
 .head.glass,.head.solid,.head.open{height:60px}
 .head-l{gap:16px}
 .head-div{width:1px;height:26px;background:currentColor;opacity:.28}

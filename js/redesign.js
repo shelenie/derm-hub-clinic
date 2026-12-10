@@ -416,7 +416,7 @@ if (isSeq) {
 // повтор на canplay, у режимі енергозбереження — запуск на перший дотик (touchend/click), доки не заграє
 { const v = document.querySelector('video.hero-mob');
   if (v && (innerWidth <= 900 || document.documentElement.classList.contains('noseq'))) {
-    const land = innerWidth > 640 && (innerWidth > innerHeight || innerWidth > 900);   // планшет горизонтально — горизонтальне відео
+    const land = innerWidth > 640 && (innerWidth > innerHeight * .85 || innerWidth > 900);   // планшет горизонтально або майже квадратне вікно — горизонтальне відео (обличчя праворуч, велике)
     const src = land ? 'img/hero-face.mp4' : innerWidth <= 640 ? 'img/hero-mob.mp4' : 'img/hero-mob-hd.mp4';
     v.classList.toggle('land', land); v.poster = land ? 'img/hero-poster.jpg' : 'img/hero-mob-poster.jpg';
     const s = document.createElement('source'); s.src = innerWidth <= 640 ? src + '#t=0.8' : src; s.type = 'video/mp4'; v.appendChild(s);   // телефон: старт з 0,8 с фрагментом у src, без окремої перемотки

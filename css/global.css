@@ -871,3 +871,21 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .fc-tag::before,.b-k::before,.fb-h::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:.2em}
 /* підзаголовок Hero (короткий): кожне речення з нового рядка скрізь */
 .hero-glass .lead .br-d{display:inline}
+/* Урок 11 — тотожність: прибрати випадкові «майже однакові» відмінності */
+/* заголовки секцій — один розмір (як .h-l); «Онлайн-запис» лишається більшим навмисно */
+.dirs-head .h-m,.ab-glass .h-m,.fc-hd h2{font-size:clamp(36px,4.2vw,72px);line-height:1.02;letter-spacing:-.03em}
+@media (max-width:640px){.dirs-head .h-m,.ab-glass .h-m,.fc-hd h2{font-size:clamp(34px,10vw,44px)}}
+/* кнопки — два рівні: основна 54px, мала 46px */
+.ab-glass .btn:not(.btn-sm),.form .btn:not(.btn-sm){min-height:54px;height:54px;font-size:15px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}
+/* підписи — 12px скрізь */
+#equipment .tag{font-size:12px;letter-spacing:.16em}
+/* скруглення — 40 великі картки, 28 внутрішні, 999 кнопки/плашки */
+.rvx,.ab-stage{border-radius:40px}
+.cpa-step{border-radius:28px}
+/* текст — 15px у картках, 17px вступні абзаци */
+#services p,#equipment .cap p,.form .alt{font-size:15px}
+.pyr-copy p.muted,.ab-glass .ab-lead{font-size:17px}
+/* Про клініку: без білої лінії над фактами, більше повітря */
+.ab-glass .ab-facts{border-top:0;padding-top:0;margin-top:clamp(28px,5vh,56px)}
+/* Контакти: «у Борисполі» не розривати */
+.fc-hd h2 .it{white-space:nowrap}

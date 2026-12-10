@@ -319,7 +319,7 @@ if (isSeq) {
   let intro = !calm && scrollY < 5, introT0 = 0;
   if (heroFrame && !zoneReady) heroFrame.classList.add('zones-wait');
   if (!intro && !calm) zoneReady = true;   // сторінку відкрили вже прогорнутою — вступ не потрібен
-  const INTRO_MS = 4200, introWait = performance.now();
+  const INTRO_MS = 3000, introWait = performance.now();
   let cur = intro ? SEQ_N - 1 : 0, drawn = -1, needSize = true, lastZone = -1;
   const word = document.querySelector('.hero-word');
   let lbShift = 0, lbEl = null, auto = null;   // auto — самостійне чергування зон, поки сторінку не гортають
@@ -349,7 +349,7 @@ if (isSeq) {
     if (intro) {
       const el = performance.now() - introWait, ready = frames.every(ok) || el > 4000;   // вступ — лише коли всі кадри вже декодовані: без підвантажень посеред руху
       if (ready && !introT0) { introT0 = performance.now() + 400; }   // зони — одразу разом з відео   // пів секунди посмішки
-      if (introT0) { const t = Math.min(Math.max((performance.now() - introT0) / INTRO_MS, 0), 1); const e = (1 - Math.cos(Math.PI * t)) / 2; cur = (SEQ_N - 1) * (1 - e); if (t >= 1) { intro = false; zoneReady = true; } }
+      if (introT0) { const t = Math.min(Math.max((performance.now() - introT0) / INTRO_MS, 0), 1); const e = t - Math.sin(2 * Math.PI * t) / (2 * Math.PI) * 0.35; cur = (SEQ_N - 1) * (1 - e); if (t >= 1) { intro = false; zoneReady = true; } }
       if (scrollY > 5) { intro = false; zoneReady = true; }   // почали гортати — віддаємо кадри прокрутці
     } else {
       cur += (target - cur) * 0.14;   // м'яке доганяння — без ривків від коліщатка
@@ -359,7 +359,7 @@ if (isSeq) {
     const i = Math.round(cur);
     keep(cur);
     // зони обличчя перемикаються від прокрутки: 8 зон на всю довжину
-    if (!intro && zoneReady) { if (scrollY < 5) { if (!auto) auto = setTimeout(() => { tick(); auto = setInterval(tick, 2800); }, 1500); } else if (auto) { clearInterval(auto); auto = null; lastZone = -1; } }   // до прокрутки зони чергуються самі; з прокруткою — знову з першої
+    if (!intro && zoneReady) { if (scrollY < 5) { if (!auto) auto = setTimeout(() => { tick(); auto = setInterval(tick, 2800); }, 250); } else if (auto) { clearInterval(auto); auto = null; lastZone = -1; } }   // до прокрутки зони чергуються самі; з прокруткою — знову з першої
     if (zoneReady && !auto) { const z = Math.min(cos.length - 1, Math.floor(p * cos.length)); if (z !== lastZone) { lastZone = z; k = z; tick(); } }
     if (Math.abs(cur - drawn) > .004) { if (drawMix(cur)) drawn = cur; else if (draw(i)) drawn = i; }
     if (coWrap && heroK) {

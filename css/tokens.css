@@ -57,12 +57,12 @@
   --head:72px;                    /* висота шапки */
   --hp:clamp(36px,3.4vw,64px);
 
-  /* ── Ритм відступів ────────────────────────────────────────────── */
-  --space-section:clamp(96px,min(9.4vw,15.5vh),184px);   /* між секціями */
+  /* ── Ритм відступів (урок 14: усе кратне 8) ────────────────────────────────────────────── */
+  --space-section:120px;   /* між секціями */
   --space-inner:var(--space-section);        /* внутрішні поля секцій з власним фоном */
-  --space-head:clamp(40px,6vh,72px);         /* від заголовка секції до вмісту */
-  --space-label:clamp(14px,1.8vh,20px);      /* від мітки до заголовка */
-  --space-track:clamp(32px,4.4vh,48px);      /* до смуги прокрутки під стрічкою */
+  --space-head:48px;         /* від заголовка секції до вмісту */
+  --space-label:16px;      /* від мітки до заголовка */
+  --space-track:48px;      /* до смуги прокрутки під стрічкою */
 
   /* ── Скло ──────────────────────────────────────────────────────── */
   --glass-blur:blur(24px) saturate(160%);
@@ -76,9 +76,9 @@
 
 /* Планшет */
 @media (max-width:900px){
-  :root{--pad:clamp(20px,4vw,40px);--space-section:112px;--space-head:40px}
+  :root{--pad:clamp(20px,4vw,40px);--space-section:96px;--space-head:40px}
 }
 /* Телефон */
 @media (max-width:640px){
-  :root{--pad:18px;--space-section:88px;--space-head:28px;--r-xl:32px;--r-l:28px;--r-m:24px}
+  :root{--pad:18px;--space-section:80px;--space-head:32px;--space-track:32px;--r-xl:32px;--r-l:28px;--r-m:24px}
 }

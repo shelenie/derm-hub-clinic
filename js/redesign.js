@@ -464,21 +464,8 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
 
 
 
-// відео у «Про клініку»: грає лише коли секцію видно; на телефоні й при «менше анімацій» — заставка
-document.querySelectorAll('.ab-video').forEach(v => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.preload = 'none'; return; }
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .1 }).observe(v);
-});
 
 
-// відео у «Про клініку»: якщо браузер не запустив його одразу — пробуємо ще раз, коли дані підвантажились або після першої взаємодії
-document.querySelectorAll('.ab-video').forEach(v => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const vis = () => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-  const kick = () => { if (v.paused && vis()) v.play().catch(() => {}); };
-  v.addEventListener('loadeddata', kick); v.addEventListener('canplay', kick);
-  ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, kick, { passive: true }));
-});
 
 // карта в «Контактах»: власний векторний стиль на тайлах OpenFreeMap (без ключа) у кольорах сайту, з червоним піном; SVG — запасний варіант
 (() => {
@@ -540,19 +527,6 @@ document.querySelectorAll('.ab-video').forEach(v => {
   io.observe(box);
 })();
 
-// усі фонові відео: грають, коли їх видно; якщо браузер сам зупинив (iOS, економія заряду) — запускаємо знову при дотику чи прокрутці
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const seen = new Set();
-  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { seen.add(v); if (v.loop) v.play().catch(() => {}); } else { seen.delete(v); v.pause(); } }), { threshold: .05 });
-  document.querySelectorAll('video[loop]').forEach(v => {
-    v.muted = true; v.playsInline = true; io.observe(v);
-    v.addEventListener('pause', () => setTimeout(() => { if (v.loop && seen.has(v) && v.paused && !document.hidden) v.play().catch(() => {}); }, 250));
-  });
-  const kick = () => seen.forEach(v => { if (v.paused && v.loop) v.play().catch(() => {}); });
-  ['touchstart', 'pointerdown', 'scroll'].forEach(ev => addEventListener(ev, kick, { passive: true }));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
-})();
 
 
 
@@ -833,23 +807,35 @@ document.querySelectorAll('.co .lb span').forEach(s => { const t = s.textContent
 { let w0 = 0; const lock = () => { if (innerWidth === w0) return; w0 = innerWidth; document.documentElement.style.setProperty('--vh0', innerHeight + 'px'); };
   lock(); addEventListener('resize', lock); }
 
-// усі фонові відео: грають, щойно їх видно, і стають на паузу поза екраном; якщо браузер не дав стартувати (iPhone у режимі енергозбереження) — запускаються від першого дотику
-{ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const vids = [...document.querySelectorAll('video[autoplay]')].filter(v => !v.classList.contains('hero-mob') && !v.classList.contains('ab-video'));
-  if (!calm && vids.length) {
-    const seen = new Set();
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target); e.target.muted = true; e.target.play().catch(() => {}); } else { seen.delete(e.target); e.target.pause(); } }), { threshold: .15 });
-    vids.forEach(v => io.observe(v));
-    const kick = () => { seen.forEach(v => { if (v.paused) v.play().catch(() => {}); }); const h = document.querySelector('video.hero-mob'); if (h && h.paused && !h.dataset.held && h.getBoundingClientRect().bottom > 0) h.play().catch(() => {}); };
-    ['touchend', 'click', 'scroll'].forEach(ev => addEventListener(ev, kick, { passive: true }));
-  }
-}
 
-// заставка для відео: поки відео не грає, показуємо картинку-постер (без системної кнопки «play» Safari); прибираємо, щойно відео пішло
-document.querySelectorAll('video[autoplay][poster]').forEach(v => {
-  if (!v.paused && v.readyState > 2) return;
-  const im = new Image(); im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
-  im.className = v.className + ' v-cover'; im.style.cssText = v.style.cssText; im.src = v.poster;
-  v.before(im); v.classList.add('v-wait');
-  v.addEventListener('playing', () => { v.classList.remove('v-wait'); im.remove(); }, { once: true });
-});
+
+// Фонові відео (усі ширини): одна логіка замість кількох. iOS запускає лише видиме відео без звуку з playsinline,
+// тому: muted/playsInline ще й з JS, play() при появі в екрані, повтор на loadeddata/canplay, при прокрутці (картка могла ще проявлятися)
+// і на першому дотику. Поза екраном — пауза (крім хіро на телефоні: там своя логіка «завмирання»).
+// Поки відео не пішло — поверх показуємо постер, а саме відео майже прозоре (0.01, не 0: невидиме iOS не запускає).
+(() => {
+  const vids = [...document.querySelectorAll('video[autoplay]')]; if (!vids.length) return;
+  const seen = new Set(), heroPhone = v => v.classList.contains('hero-mob') && innerWidth <= 640;
+  const tryPlay = v => { if (v.paused && !v.dataset.held) { v.muted = true; v.playsInline = true; v.play().catch(() => {}); } };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { seen.add(v); tryPlay(v); setTimeout(() => seen.has(v) && tryPlay(v), 700); setTimeout(() => seen.has(v) && tryPlay(v), 1600); }
+    else { seen.delete(v); if (!heroPhone(v)) v.pause(); }
+  }), { threshold: .05 });
+  vids.forEach(v => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    io.observe(v);
+    ['loadeddata', 'canplay'].forEach(ev => v.addEventListener(ev, () => { if (seen.has(v)) tryPlay(v); }));
+    // iOS інколи сам ставить фонове відео на паузу — відновлюємо, якщо його видно
+    v.addEventListener('pause', () => setTimeout(() => { if (v.loop && seen.has(v) && !document.hidden && !heroPhone(v)) tryPlay(v); }, 250));
+    if (v.poster && v.paused) {
+      const im = new Image(); im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
+      im.className = v.className + ' v-cover'; im.style.cssText = v.style.cssText; im.src = v.poster;
+      v.before(im); v.classList.add('v-wait');
+      v.addEventListener('playing', () => { v.classList.remove('v-wait'); im.remove(); }, { once: true });
+    }
+  });
+  let q = false; const kick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; seen.forEach(tryPlay); }); };
+  ['touchstart', 'pointerdown', 'scroll'].forEach(ev => addEventListener(ev, kick, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+})();

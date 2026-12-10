@@ -911,7 +911,7 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 .rvx{border:0}
 
 /* Форма запису: «Послуга» і «Лікар» такої ж висоти, як «Ім'я» і «Телефон», зі своєю стрілкою */
-.field select{-webkit-appearance:none;appearance:none;line-height:1.6;padding-right:48px;
+.field select{-webkit-appearance:none;appearance:none;line-height:34px;padding-top:12px;padding-bottom:12px;padding-right:48px;
   background:rgba(var(--white-rgb),.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 20px center}
 .field select option{color:var(--ink)}
 
@@ -926,7 +926,7 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   .book-stage{margin-top:32px}
   /* Контакти: «Чекаємо / вас / у Борисполі», емблема праворуч навпроти заголовка, без лінії під нею */
   .fc-title{position:relative}
-  .fc-title .fc-emblem{position:absolute;top:0;right:0;margin:0;transform:scale(.68);transform-origin:100% 0}
+  .fc-title .fc-emblem{position:absolute;top:0;right:0;margin:0;transform:scale(.6);transform-origin:100% 0}
   .fc-list{margin-top:16px}
 }
 /* Популярні процедури (телефон): лінія під картками на тій самій відстані, що в «До і після» (36px) */
@@ -935,7 +935,7 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 @media (min-width:901px){.hero-frame .hg-body .lead{max-width:22em!important}}
 
 /* Відео: поки браузер не запустив відео (iPhone інколи блокує автостарт), замість нього — заставка без кнопки «play»; щойно відео пішло — заставка зникає */
-video.v-wait{opacity:0}
+video.v-wait{opacity:.01}
 .dir img.v-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 img.v-cover{pointer-events:none}
 
@@ -950,3 +950,5 @@ img.v-cover{pointer-events:none}
   /* Лікарі: стрічка на всю ширину екрана (була вужча на 36px і обрізала сусідню картку), проміжок як в інших стрічках */
   .team{width:auto;gap:16px}
 }
+/* Телефон: великі блоки з тим самим радіусом, що й решта (28px) — «Про клініку», скло відгуків, підкладка й форма запису */
+@media (max-width:640px){.ab-stage,.rvx,.book-stage,#bookForm.form{border-radius:var(--r-l)}}

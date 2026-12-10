@@ -410,24 +410,23 @@ if (isSeq) {
   }
 }
 
-// телефон і планшет: замість кадрів на скролі — коротке зациклене відео (на комп'ютері не вантажиться)
+// Хіро на телефоні й планшеті: відео (на комп'ютері — кадри на канвасі, відео не вантажиться).
+// Як на сайті Velmar (перевірено на iPhone): джерело підставляє скрипт, muted ще й властивістю, load() + play(),
+// повтор на canplay, у режимі енергозбереження — запуск на перший дотик (touchend/click), доки не заграє
 { const v = document.querySelector('video.hero-mob');
-  if (v) {
-    const pick = () => {
-      if (innerWidth > 900 && !document.documentElement.classList.contains('noseq')) return;
-      const land = innerWidth > 640 && (innerWidth > innerHeight || innerWidth > 900);   // планшет горизонтально — горизонтальне відео
-      const src = land ? 'img/hero-face.mp4' : innerWidth <= 640 ? 'img/hero-mob.mp4' : 'img/hero-mob-hd.mp4';
-      if (v.dataset.src === src) return;
-      v.classList.toggle('land', land); v.poster = land ? 'img/hero-poster.jpg' : 'img/hero-mob-poster.jpg';
-      // телефон: відео вже підключене в HTML (<source media>) і стартує саме, не чекаючи скрипта — src не чіпаємо
-      const inHtml = src === 'img/hero-mob.mp4' && v.querySelector('source') && !v.dataset.src;
-      v.dataset.src = src; if (!inHtml) v.src = src;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { v.muted = true; v.autoplay = true; v.play().catch(() => {}); }
-    };
-    pick(); addEventListener('resize', pick);
-    // Safari на iPhone інколи відкладає старт: пробуємо ще раз, щойно є перший кадр, і після повернення на сторінку
-    const go = () => { if (v.paused && !v.dataset.held && !matchMedia('(prefers-reduced-motion: reduce)').matches && v.getBoundingClientRect().bottom > 0) v.play().catch(() => {}); };
-    v.addEventListener('loadeddata', go); v.addEventListener('canplay', go); addEventListener('pageshow', go);
+  if (v && (innerWidth <= 900 || document.documentElement.classList.contains('noseq'))) {
+    const land = innerWidth > 640 && (innerWidth > innerHeight || innerWidth > 900);   // планшет горизонтально — горизонтальне відео
+    const src = land ? 'img/hero-face.mp4' : innerWidth <= 640 ? 'img/hero-mob.mp4' : 'img/hero-mob-hd.mp4';
+    v.classList.toggle('land', land); v.poster = land ? 'img/hero-poster.jpg' : 'img/hero-mob-poster.jpg';
+    const s = document.createElement('source'); s.src = src; s.type = 'video/mp4'; v.appendChild(s);
+    v.muted = true; v.defaultMuted = true; v.setAttribute('autoplay', ''); v.setAttribute('playsinline', '');
+    v.addEventListener('canplay', () => { if (v.paused && !v.ended && !v.dataset.held) v.play().catch(() => {}); }, { once: true });
+    v.preload = 'auto'; v.load();
+    v.play().catch(() => {});
+    const kick = () => { if (v.paused && !v.ended && !v.dataset.held) v.play().catch(() => {}); };
+    const unkick = () => { document.removeEventListener('touchend', kick); document.removeEventListener('click', kick); };
+    document.addEventListener('touchend', kick, { passive: true }); document.addEventListener('click', kick);
+    v.addEventListener('playing', unkick, { once: true });
   }
 }
 
@@ -740,7 +739,7 @@ function dimRail(r, minO) {
     // лічильник: однакова ширина — від колонки до правого поля сітки; береться найправіша колонка, де найдовша назва ще вміщується в один рядок
     // (для цього назва трохи стискається: спершу трекінг, далі кегль, не менше 10px — однаково для всіх назв)
     const keep = nm ? nm.textContent : '', colX = i => pad + i * (col + gut);
-    const STEPS = [[12, .1], [12, .06], [12, .03], [11.5, .03], [11, .03], [10.5, .02], [10, .02]];
+    const STEPS = [[12, .12], [12, .1], [12, .08], [11.5, .08], [11, .06], [10.5, .06], [10, .06]];   // капс-мітка: трекінг не менше +6%
     let cw = 0; const fits = w => { if (!nm) return true; for (const [fs, ls] of STEPS) { nm.style.fontSize = fs + 'px'; nm.style.letterSpacing = ls + 'em'; let m = 0; names.forEach(n => { nm.textContent = n; m = Math.max(m, z.offsetWidth); }); if (m <= w) { cw = m; return true; } } return false; };
     z.style.width = ''; let ic = 11; while (ic > 0 && !fits(W - pad - colX(ic))) ic--;
     if (nm) nm.textContent = keep; z.style.width = Math.ceil(cw) + 'px';   // ширина — по найдовшій назві, однакова для всіх зон
@@ -809,33 +808,61 @@ document.querySelectorAll('.co .lb span').forEach(s => { const t = s.textContent
 
 
 
-// Фонові відео (усі ширини): одна логіка замість кількох. iOS запускає лише видиме відео без звуку з playsinline,
-// тому: muted/playsInline ще й з JS, play() при появі в екрані, повтор на loadeddata/canplay, при прокрутці (картка могла ще проявлятися)
-// і на першому дотику. Поза екраном — пауза (крім хіро на телефоні: там своя логіка «завмирання»).
-// Поки відео не пішло — поверх показуємо постер, а саме відео майже прозоре (0.01, не 0: невидиме iOS не запускає).
+// Відео в секціях (процедури, «Про клініку», запис) — як на сайті Velmar: preload=none у HTML;
+// на телефоні — лише легкий mp4; за 800px до появи вантажимо й пробуємо грати, поза екраном — пауза;
+// Safari відхиляє play() для відео поза екраном — повторюємо, коли блок справді видно; повтор на canplay;
+// у режимі енергозбереження — запуск на дотик (touchend), якщо блок у кадрі
 (() => {
-  const vids = [...document.querySelectorAll('video[autoplay]')]; if (!vids.length) return;
-  const seen = new Set(), heroPhone = v => v.classList.contains('hero-mob') && innerWidth <= 640;
-  const tryPlay = v => { if (v.paused && !v.dataset.held) { v.muted = true; v.playsInline = true; v.play().catch(() => {}); } };
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { seen.add(v); tryPlay(v); setTimeout(() => seen.has(v) && tryPlay(v), 700); setTimeout(() => seen.has(v) && tryPlay(v), 1600); }
-    else { seen.delete(v); if (!heroPhone(v)) v.pause(); }
-  }), { threshold: .05 });
-  vids.forEach(v => {
-    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    io.observe(v);
-    ['loadeddata', 'canplay'].forEach(ev => v.addEventListener(ev, () => { if (seen.has(v)) tryPlay(v); }));
-    // iOS інколи сам ставить фонове відео на паузу — відновлюємо, якщо його видно
-    v.addEventListener('pause', () => setTimeout(() => { if (v.loop && seen.has(v) && !document.hidden && !heroPhone(v)) tryPlay(v); }, 250));
-    if (v.poster && v.paused) {
-      const im = new Image(); im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
-      im.className = v.className + ' v-cover'; im.style.cssText = v.style.cssText; im.src = v.poster;
-      v.before(im); v.classList.add('v-wait');
-      v.addEventListener('playing', () => { v.classList.remove('v-wait'); im.remove(); }, { once: true });
-    }
+  const mobile = matchMedia('(max-width:640px)').matches;
+  const LIGHT = { 'ab-video': 'img/about-video-m.mp4', 'book-bg': 'img/booking-video-m.mp4' };
+  const play = v => { const r = v.play(); if (r && r.catch) r.catch(() => {}); };
+  document.querySelectorAll('video.dir-video, video.ab-video, video.book-bg').forEach(v => {
+    const box = v.parentElement;
+    v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
+    const light = mobile && LIGHT[[...v.classList].find(c => LIGHT[c])];
+    if (light) { v.querySelectorAll('source').forEach(s => s.remove()); const s = document.createElement('source'); s.src = light; s.type = 'video/mp4'; v.appendChild(s); v.preload = 'auto'; v.load(); }
+    v.addEventListener('canplay', () => { const r = box.getBoundingClientRect(); if (v.paused && r.top < innerHeight && r.bottom > 0) play(v); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { v.preload = 'auto'; play(v); } else v.pause(); }), { rootMargin: '800px 0px' }).observe(box);
+      new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting && v.paused) play(v); }), { threshold: .05 }).observe(box);
+    } else play(v);
+    document.addEventListener('touchend', () => { const r = box.getBoundingClientRect(); if (v.paused && r.top < innerHeight && r.bottom > 0) play(v); }, { passive: true });
   });
-  let q = false; const kick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; seen.forEach(tryPlay); }); };
-  ['touchstart', 'pointerdown', 'scroll'].forEach(ev => addEventListener(ev, kick, { passive: true }));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
 })();
+
+// Заставка під відео: доки відео не грає, воно майже прозоре (0.01, не 0 — інакше iOS не запускає), під ним видно постер;
+// коли спрацювала подія playing — відео видно повністю, заставку прибираємо
+document.querySelectorAll('video.hero-mob, video.dir-video, video.ab-video, video.book-bg').forEach(v => {
+  const done = () => { v.classList.add('is-playing'); if (v._cover) { v._cover.remove(); v._cover = null; } };
+  if (!v.paused && v.readyState > 2) return done();
+  if (v.poster) { const im = new Image(); im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
+    im.className = [...v.classList].filter(c => c !== 'is-playing').join(' ') + ' v-cover'; im.style.cssText = v.style.cssText; im.src = v.poster; v.before(im); v._cover = im; }
+  v.addEventListener('playing', done);
+});
+
+// Свій дропдаун у формі запису (лише миша/тачпад; на телефоні лишається системний вибір — там він зручніший).
+// Справжній <select> лишається у формі (значення й подія change — як раніше), список — у стилі сайту, з клавіатурою
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('#bookForm .field select').forEach(sel => {
+  const box = document.createElement('div'); box.className = 'dd';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'dd-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span></span><i aria-hidden="true"></i>';
+  const list = document.createElement('ul'); list.className = 'dd-list'; list.setAttribute('role', 'listbox'); list.id = sel.id + '-list'; btn.setAttribute('aria-controls', list.id);
+  sel.before(box); box.append(btn, list, sel); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+  let hl = -1;
+  const build = () => { list.innerHTML = ''; [...sel.options].forEach((o, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o.textContent; li.setAttribute('aria-selected', i === sel.selectedIndex); li.onclick = () => pick(i); li.onmousemove = () => mark(i); list.appendChild(li); }); btn.firstChild.textContent = sel.options[sel.selectedIndex].textContent; };
+  const mark = i => { hl = i; [...list.children].forEach((li, k) => li.classList.toggle('hl', k === i)); const li = list.children[i]; if (li) li.scrollIntoView({ block: 'nearest' }); };
+  const open = () => { document.querySelectorAll('.dd.open').forEach(d => d !== box && d.dispatchEvent(new Event('dd-close'))); box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); mark(sel.selectedIndex); };
+  const close = () => { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+  const pick = i => { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', { bubbles: true })); build(); close(); btn.focus(); };
+  box.addEventListener('dd-close', close);
+  btn.onclick = () => box.classList.contains('open') ? close() : open();
+  btn.onkeydown = e => {
+    const n = sel.options.length, isOpen = box.classList.contains('open');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!isOpen) return open(); mark((hl + (e.key === 'ArrowDown' ? 1 : n - 1)) % n); }
+    else if ((e.key === 'Enter' || e.key === ' ') && isOpen) { e.preventDefault(); pick(hl); }
+    else if (e.key === 'Escape' || e.key === 'Tab') close();
+  };
+  document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
+  sel.addEventListener('change', build);
+  build();
+});

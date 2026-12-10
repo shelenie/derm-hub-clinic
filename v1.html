@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css?v=276">
-<link rel="stylesheet" href="css/redesign.css?v=276">
-<link rel="stylesheet" href="css/global.css?v=276">
+<link rel="stylesheet" href="css/tokens.css?v=281">
+<link rel="stylesheet" href="css/redesign.css?v=281">
+<link rel="stylesheet" href="css/global.css?v=281">
 </head>
 <body>
 
@@ -50,7 +50,7 @@
 <section class="hero" id="top">
   <div class="hero-frame">
     <canvas class="hero-canvas" role="img" aria-label="Жінка з доглянутою шкірою відкриває очі й усміхається"></canvas>
-    <video class="hero-mob" muted playsinline autoplay loop preload="auto" poster="img/hero-mob-poster.jpg" aria-label="Жінка з доглянутою шкірою заплющує й відкриває очі"><source media="(max-width:640px)" src="img/hero-mob.mp4" type="video/mp4"></video>
+    <video class="hero-mob" muted autoplay playsinline preload="none" poster="img/hero-mob-poster.jpg" aria-label="Жінка з доглянутою шкірою заплющує й відкриває очі"></video>
     <div class="hero-shade" aria-hidden="true"></div>
 
     <div class="callouts" aria-hidden="true">
@@ -92,7 +92,7 @@
   <div class="dirs-row rail">
     <a class="dir" href="#services" data-go="inj"><img src="img/f-duo.webp" width="736" height="1308" alt="" loading="lazy" style="object-position:50% 30%" decoding="async"><span class="dir-cap glass"><b>Ботулінотерапія</b><small>від 1 900 грн</small></span></a>
     <a class="dir" href="#services" data-go="inj"><img src="img/f-statue-660.webp" width="660" height="848" alt="" loading="lazy" style="object-position:50% 30%" decoding="async"><span class="dir-cap glass"><b>Контурна пластика губ</b><small>від 6 000 грн</small></span></a>
-    <a class="dir" href="#services" data-go="inj"><video src="img/serum.mp4" poster="img/serum-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="object-position:46% 50%"></video><span class="dir-cap glass"><b>Біорепарація</b><small>від 3 500 грн</small></span></a>
+    <a class="dir" href="#services" data-go="inj"><video class="dir-video" src="img/serum.mp4" poster="img/serum-poster.webp" muted loop playsinline preload="none" aria-hidden="true" style="object-position:46% 50%"></video><span class="dir-cap glass"><b>Біорепарація</b><small>від 3 500 грн</small></span></a>
     <a class="dir" href="#services" data-go="inj"><img src="img/f-mona.jpg" width="736" height="982" alt="" loading="lazy" style="object-position:50% 30%" decoding="async"><span class="dir-cap glass"><b>Ліфтинг і моделювання</b><small>від 6 500 грн</small></span></a>
     <a class="dir" href="#services" data-go="care"><img src="img/f-brushmask.webp" width="1152" height="2048" alt="" loading="lazy" style="object-position:30% 40%" decoding="async"><span class="dir-cap glass"><b>Пілінги</b><small>від 1 000 грн</small></span></a>
     <a class="dir" href="#services" data-go="care"><img src="img/f-gloves.webp" width="1200" height="1600" alt="" loading="lazy" style="object-position:50% 30%" decoding="async"><span class="dir-cap glass"><b>Чистки і HydraFacial</b><small>від 1 500 грн</small></span></a>
@@ -201,7 +201,7 @@
 
 <section class="wrap screen" id="about">
   <div class="ab-stage reveal">
-    <video class="ab-video" autoplay muted loop playsinline preload="auto" poster="img/about-poster.jpg?v=2" aria-hidden="true"><source media="(max-width:640px)" src="img/about-video-m.mp4" type="video/mp4"><source src="img/about-video.mp4?v=2" type="video/mp4"><source src="img/about-video.webm?v=2" type="video/webm"></video>
+    <video class="ab-video" muted loop playsinline preload="none" poster="img/about-poster.jpg?v=2" aria-hidden="true"><source src="img/about-video.mp4?v=2" type="video/mp4"><source src="img/about-video.webm?v=2" type="video/webm"></video>
     <div class="ab-glass ab-main">
       <p class="eyebrow">Про клініку</p>
       <h2 class="h-m">Доказова дерматологія, трихологія, <span class="it">апаратна та ін'єкційна косметологія</span></h2>
@@ -240,7 +240,7 @@
 <div class="sheet dark">
 
 <section class="booking wrap screen" id="booking">
-  <video class="book-bg" autoplay muted loop playsinline preload="auto" poster="img/booking-poster.webp" aria-hidden="true"><source media="(max-width:640px)" src="img/booking-video-m.mp4" type="video/mp4"><source src="img/booking-video.mp4" type="video/mp4"></video>
+  <video class="book-bg" muted loop playsinline preload="none" poster="img/booking-poster.webp" aria-hidden="true"><source src="img/booking-video.mp4" type="video/mp4"></video>
   <div class="book-grid">
     <div class="book-text reveal">
       <p class="eyebrow">Онлайн-запис</p>
@@ -380,7 +380,7 @@
 <a class="to-top" href="#top" aria-label="Нагору"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 
 
-<script src="js/prices.js?v=276" defer></script>
-<script src="js/redesign.js?v=276" defer></script>
+<script src="js/prices.js?v=281" defer></script>
+<script src="js/redesign.js?v=281" defer></script>
 </body>
 </html>

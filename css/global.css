@@ -919,7 +919,7 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   /* Хіро на телефоні: висота фіксується один раз при завантаженні (не росте, коли Safari ховає панель), дрібніші надзаголовок і підзаголовок, текст вище — більше обличчя */
   .hero-frame{height:max(calc(var(--vh0,100svh) + 54px),654px)}
   .hero-glass{inset:calc(var(--head) + 20px) 20px 58px 20px}
-  .hero-frame .hero-glass .eyebrow{font-size:9px;letter-spacing:.14em}
+  .hero-frame .hero-glass .eyebrow,.hero-frame .hero-glass .eyebrow .eb-d{font-size:10px;letter-spacing:var(--ls-label)}
   .hero-frame .hero-glass h1{margin-top:8px}
   .hero-frame .hero-glass .lead,.hero-frame .hero-glass .lead{font-size:15px!important;line-height:1.45}
   /* Запис: більше повітря між пунктами й формою */
@@ -934,8 +934,10 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 /* Хіро (комп'ютер): підзаголовок вужчий — коротші рядки, текст стовпчиком */
 @media (min-width:901px){.hero-frame .hg-body .lead{max-width:22em!important}}
 
-/* Відео: поки браузер не запустив відео (iPhone інколи блокує автостарт), замість нього — заставка без кнопки «play»; щойно відео пішло — заставка зникає */
-video.v-wait{opacity:.01}
+/* Відео: доки не грає — майже прозоре (0.01, не 0: невидиме відео iOS не запускає), під ним заставка-постер; грає — видно повністю */
+:is(video.hero-mob,video.dir-video,video.ab-video,video.book-bg):not(.is-playing){opacity:.01}
+/* картка з відео з'являється з 0.01, а не з 0 — інакше в момент play() вона «невидима» для iOS */
+@media (prefers-reduced-motion: no-preference){.dirs .dir[data-anim=appear]:has(video):not(.anim-in){opacity:.01}}
 .dir img.v-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 img.v-cover{pointer-events:none}
 
@@ -952,3 +954,53 @@ img.v-cover{pointer-events:none}
 }
 /* Телефон: великі блоки з тим самим радіусом, що й решта (28px) — «Про клініку», скло відгуків, підкладка й форма запису */
 @media (max-width:640px){.ab-stage,.rvx,.book-stage,#bookForm.form{border-radius:var(--r-l)}}
+
+/* ===== Урок «Типографіка»: трекінг і інтерліньяж за правилами =====
+   великі заголовки −5%, середні −3%, курсив Playfair −3%; капс-мітки +12%; звичайний текст 0 */
+html[data-theme] :is(h1,h2,.h-l,.h-m),html[data-theme] h1 .h1-d,.bigword{letter-spacing:var(--ls-head)}
+html[data-theme] :is(h1,h2,h3,.h-l,.h-m) .it{letter-spacing:var(--ls-it)}
+html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
+.hero-frame .hero-glass .eyebrow{letter-spacing:var(--ls-label)}
+.price small{letter-spacing:var(--ls-body)}
+
+/* Хіро: заголовок щільно, дрібний текст з повітрям — на всіх ширинах */
+.hero-frame .hero-glass h1,.hero-frame .hg-body h1{line-height:var(--lh-display)}
+.hero-frame .hero-glass .eyebrow{line-height:var(--lh-label)}
+.hero-frame .hero-glass .lead{line-height:var(--lh-text)!important}
+@media (max-width:640px){
+  .hero-frame .hero-glass h1{line-height:var(--lh-display-s)}
+  .hero-frame .hero-glass .lead{line-height:1.5!important}
+}
+
+/* Шторка меню на телефоні й планшеті: скло замість забіленої плашки */
+@media (max-width:900px){
+  .head.solid,.head.open{background:rgba(var(--white-rgb),.28);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom-color:rgba(var(--white-rgb),.35);box-shadow:0 8px 24px rgba(var(--black-rgb),.06)}
+}
+
+/* Запис: кнопки часу однакової ширини й цифри однакової ширини — нічого не стрибає при виборі */
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slot,#bookForm .btn{font-variant-numeric:tabular-nums}
+.slot{padding-inline:8px;text-align:center}
+@media (max-width:640px){.slots{grid-template-columns:repeat(3,1fr)}}
+
+/* Поля-пігулки: текст не заходить на скруглення (було 16px — «Д» обрізалась краєм) */
+.field select,.field input{padding-left:24px}
+
+/* Свій дропдаун (комп'ютер): у стилі форми — темне скло, пігулки, червоний для вибраного */
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;font:inherit;font-size:var(--fs-body);line-height:34px;text-align:left;color:var(--white);cursor:pointer;
+  background:rgba(var(--white-rgb),.07);border:1px solid rgba(var(--white-rgb),.2);border-radius:var(--r-pill);padding:12px 20px 12px 24px;transition:border-color .2s,background .2s}
+.dd-btn:hover,.dd.open .dd-btn{border-color:rgba(var(--white-rgb),.45);background:rgba(var(--white-rgb),.1)}
+.dd-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn i{flex:none;width:12px;height:12px;border-right:1.6px solid rgba(var(--white-rgb),.8);border-bottom:1.6px solid rgba(var(--white-rgb),.8);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.dd.open .dd-btn i{transform:translateY(3px) rotate(-135deg)}
+.dd-list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;max-height:320px;overflow:auto;
+  background:rgba(var(--dark-rgb),.96);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid rgba(var(--white-rgb),.16);border-radius:var(--r-m);box-shadow:0 24px 60px rgba(var(--black-rgb),.35);
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.dd.open .dd-list{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.dd-list li{padding:12px 16px;border-radius:var(--r-pill);color:rgba(var(--white-rgb),.86);cursor:pointer;font-size:var(--fs-body);line-height:1.4}
+.dd-list li:hover,.dd-list li.hl{background:rgba(var(--white-rgb),.1);color:var(--white)}
+.dd-list li[aria-selected=true]{background:var(--red);color:var(--white)}
+.dd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}

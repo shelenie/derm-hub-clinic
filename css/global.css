@@ -914,3 +914,33 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   html.cta-m .hero-frame .hero-glass h1 .it{color:rgba(var(--white-rgb),.6);text-shadow:none}
   html.cta-m .hero-frame .hero-glass .lead{color:rgba(var(--white-rgb),.7)}
 }
+
+/* Відео: системна кнопка «play» Safari не показується (старт — скриптом, щойно відео видно або після першого дотику) */
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+video::-webkit-media-controls{display:none!important}
+
+/* Відгуки: скло без рамки на всіх ширинах */
+.rvx{border:0}
+
+/* Форма запису: «Послуга» і «Лікар» такої ж висоти, як «Ім'я» і «Телефон», зі своєю стрілкою */
+.field select{-webkit-appearance:none;appearance:none;line-height:1.6;padding-right:48px;
+  background:rgba(var(--white-rgb),.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 20px center}
+.field select option{color:var(--ink)}
+
+@media (max-width:640px){
+  /* Хіро на телефоні: висота фіксується один раз при завантаженні (не росте, коли Safari ховає панель), дрібніші надзаголовок і підзаголовок, текст вище — більше обличчя */
+  .hero-frame{height:max(calc(var(--vh0,100svh) + 54px),654px)}
+  .hero-glass{inset:calc(var(--head) + 20px) 20px 58px 20px}
+  .hero-frame .hero-glass .eyebrow{font-size:9px;letter-spacing:.14em}
+  .hero-frame .hero-glass h1{margin-top:8px}
+  .hero-frame .hero-glass .lead,.hero-frame .hero-glass .lead{font-size:15px!important;line-height:1.45}
+  /* Запис: більше повітря між пунктами й формою */
+  .book-stage{margin-top:32px}
+  /* Контакти: «Чекаємо / вас / у Борисполі», емблема праворуч навпроти заголовка, без лінії під нею */
+  .fc-title{flex-direction:row;align-items:center;gap:8px}
+  .fc-title .fc-hd{flex:1;min-width:0}
+  .fc-title .fc-emblem{align-self:center;transform:scale(.52);transform-origin:50% 50%;margin:-42px -40px -42px -40px}
+  .fc-list{margin-top:16px}
+}
+/* Популярні процедури (телефон): лінія під картками на тій самій відстані, що в «До і після» (36px) */
+@media (max-width:640px){.dirs .rail-bar{margin-top:calc(var(--space-track) + 4px)}}

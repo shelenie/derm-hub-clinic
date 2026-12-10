@@ -390,7 +390,9 @@ if (isSeq) {
   const groups = [['.dirs .dir', 'appear'], ['#results .ba', 'slide'], ['#reviews .rvx-grid', 'fade'], ['#equipment .tile', 'blur'], ['#about .ab-glass', 'pop'], ['#bookForm, .foot-card, .foot-main .map', 'fade']];
   const aio = new IntersectionObserver(es => {
     es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
-      .forEach((e, n) => { e.target.style.setProperty('--ad', Math.min(n, 7) * 110 + 'ms'); e.target.classList.add('anim-in'); aio.unobserve(e.target); });
+      .forEach((e, n) => { e.target.style.setProperty('--ad', Math.min(n, 7) * 110 + 'ms'); e.target.classList.add('anim-in'); aio.unobserve(e.target);
+        // картки в горизонтальній стрічці: з'являються всі разом, інакше сусідня картка, якої видно лише край, лишається прозорою
+        if (e.target.matches('.dirs .dir')) document.querySelectorAll('.dirs .dir:not(.anim-in)').forEach((d, k) => { d.style.setProperty('--ad', Math.min(n + k + 1, 7) * 110 + 'ms'); d.classList.add('anim-in'); aio.unobserve(d); }); });
   }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
   groups.forEach(([sel, type]) => document.querySelectorAll(sel).forEach(el => { el.dataset.anim = type; aio.observe(el); }));
 }
@@ -845,3 +847,19 @@ function dimRail(r, minO) {
 
 /* плашки зон: ціна — окремим рядком (текст « · » лишається для інших скриптів) */
 document.querySelectorAll('.co .lb span').forEach(s => { const t = s.textContent, i = t.indexOf(' · '); if (i < 0) return; s.textContent = ''; s.append(t.slice(0, i)); const d = document.createElement('i'); d.className = 'sep'; d.textContent = ' · '; const p = document.createElement('em'); p.className = 'pr'; p.textContent = t.slice(i + 3); s.append(d, p); });
+
+// телефон: висота хіро фіксується за першою висотою екрана й не змінюється, коли Safari ховає/показує панель (лише при зміні ширини — поворот)
+{ let w0 = 0; const lock = () => { if (innerWidth === w0) return; w0 = innerWidth; document.documentElement.style.setProperty('--vh0', innerHeight + 'px'); };
+  lock(); addEventListener('resize', lock); }
+
+// усі фонові відео: грають, щойно їх видно, і стають на паузу поза екраном; якщо браузер не дав стартувати (iPhone у режимі енергозбереження) — запускаються від першого дотику
+{ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vids = [...document.querySelectorAll('video[autoplay]')].filter(v => !v.classList.contains('hero-mob') && !v.classList.contains('ab-video'));
+  if (!calm && vids.length) {
+    const seen = new Set();
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.add(e.target); e.target.muted = true; e.target.play().catch(() => {}); } else { seen.delete(e.target); e.target.pause(); } }), { threshold: .15 });
+    vids.forEach(v => io.observe(v));
+    const kick = () => { seen.forEach(v => { if (v.paused) v.play().catch(() => {}); }); const h = document.querySelector('video.hero-mob'); if (h && h.paused && !h.dataset.held && h.getBoundingClientRect().bottom > 0) h.play().catch(() => {}); };
+    ['touchend', 'click', 'scroll'].forEach(ev => addEventListener(ev, kick, { passive: true }));
+  }
+}

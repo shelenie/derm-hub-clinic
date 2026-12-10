@@ -181,7 +181,7 @@ const P = [
   ['або напишіть у <a', 'or message us on <a'],
   // footer
   ['Контакти', 'Contacts'],
-  ['<h2>Чекаємо вас <span class="it">у Борисполі</span></h2>', '<h2>See you <span class="it">in Boryspil</span></h2>'],
+  ['<h2>Чекаємо<br class="br-m"> вас <br class="br-m"><span class="it">у Борисполі</span></h2>', '<h2>See you <span class="it">in Boryspil</span></h2>'],
   ['<dt>Адреса</dt>', '<dt>Address</dt>'], ['>вул. Шевченка, 37</a>', '>37 Shevchenka St</a>'],
   ['<dt>Графік</dt><dd>щодня 10:00–20:00</dd>', '<dt>Hours</dt><dd>daily, 10 AM–8 PM</dd>'],
   ['<dt>Телефон</dt>', '<dt>Phone</dt>'], ['<dt>Соцмережі</dt>', '<dt>Social media</dt>'],

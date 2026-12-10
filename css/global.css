@@ -1030,3 +1030,16 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 /* «Про клініку» на телефоні: відео стоїть окремо над текстом, затемнення під текстом не потрібне.
    Воно заходило на відео (inset -14%), а на iPhone маска з backdrop-filter не працює — був сірий прямокутник */
 @media (max-width:640px){.ab-glass.ab-main::after{content:none}}
+
+/* Хіро (комп'ютер і планшет): більше повітря — заголовок великий і щільний, тож під ним відступ у частках його кегля; надзаголовок нижче від шапки */
+@media (min-width:641px){
+  .hero-frame .hero-glass h1{margin-bottom:var(--hero-h1-after)}
+}
+@media (min-width:901px){
+  .hero-frame .hero-glass{--hero-h1-after:.75em}
+  .hero-frame .hero-glass .eyebrow{margin-top:clamp(16px,3.7vh,40px)}
+}
+@media (min-width:641px) and (max-width:900px){
+  .hero-frame .hero-glass{--hero-h1-after:.7em}
+  .hero-frame .hero-glass h1{margin-top:28px}
+}

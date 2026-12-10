@@ -459,21 +459,6 @@ document.querySelectorAll('.ab-video').forEach(v => {
 });
 
 
-// «До і після»: 3 варіанти фону (A — темна галерея, B — кремовий, C — разом з відгуками на градієнті); перемикач видно лише на localhost або з ?ba
-(() => {
-  const KEY = 'dh-ba', html = document.documentElement;
-  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-  const set = v => { html.classList.remove('ba-a', 'ba-b', 'ba-c'); html.classList.add('ba-' + v); try { localStorage.setItem(KEY, v); } catch (e) {} };
-  const q = (location.search.match(/[?&]ba=([ab])/) || [])[1];
-  const saved = get(); set(q || 'b');
-  if (!/[?&]ba=/.test(location.search)) return; // перемикач — лише з ?ba=a|b
-  const w = document.createElement('div'); w.className = 'ba-switch'; w.innerHTML = '<span>' + T('До/після:', 'Before/after:') + '</span>' + ['a', 'b'].map(v => '<button type="button" data-v="' + v + '">' + v.toUpperCase() + '</button>').join('');
-  document.body.appendChild(w);
-  const mark = () => w.querySelectorAll('button').forEach(b => b.classList.toggle('on', html.classList.contains('ba-' + b.dataset.v)));
-  w.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.v); mark(); document.getElementById('results').scrollIntoView({ behavior: 'smooth' }); });
-  mark();
-})();
-
 // відео у «Про клініку»: якщо браузер не запустив його одразу — пробуємо ще раз, коли дані підвантажились або після першої взаємодії
 document.querySelectorAll('.ab-video').forEach(v => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

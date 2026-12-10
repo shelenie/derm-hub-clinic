@@ -1,24 +1,28 @@
 /* ════════════════════════════════════════════════════════════════════
-   DERM HUB — ТОКЕНИ ДИЗАЙНУ
-   Усі базові значення сайту в одному місці: кольори, шрифти, шкала тексту,
-   ваги, трекінг, кути, відступи, скло. Підключається ПЕРШИМ.
-   Змінюєш тут — міняється на всьому сайті.
+   DERM HUB — ЗМІННІ ДИЗАЙНУ (палітра, шкала тексту, кути, відступи)
+   Усі базові значення сайту в одному місці. Підключається ПЕРШИМ.
+   Змінюєш тут — міняється на всьому сайті. Інших кольорів у CSS немає.
    ════════════════════════════════════════════════════════════════════ */
 
 :root{
-  /* ── Кольори ───────────────────────────────────────────────────── */
-  --red:#C1262C;            /* фірмовий червоний: акценти, кнопки, червона крапка */
-  --red-d:#A51F25;          /* червоний при наведенні на кнопку */
-  --red-text:#9E1D22;       /* той самий червоний, темніший — для дрібного тексту на рожевому */
-  --ink:#1C1C1C;            /* основний текст */
-  --ink2:#55504C;           /* другорядний текст */
-  --ink3:#6F6965;           /* підписи, мітки */
-  --ink-muted:#75706A;      /* неактивні вкладки (контраст ≥ 4.5:1 на білому) */
-  --line:rgba(28,28,28,.12);
-  --on-dark:#fff; --on-dark2:rgba(255,255,255,.82); --on-dark3:rgba(255,255,255,.72);
-  --page:#ECEBE9; --sheet:#FFFFFF; --card:#F3F2F0; --card2:#E9E7E4;
-  --shade:14,10,9;          /* темний тон для затемнень під текстом: rgba(var(--shade),.5) */
-  --shade-warm:22,16,14;
+  /* ── Палітра: 16 кольорів ──────────────────────────────────────── */
+  --red:#C1262C;        --red-rgb:193,38,44;         /* фірмовий червоний: акценти, кнопки, червона крапка */
+  --red-d:#A51F25;      --red-d-rgb:165,31,37;       /* темніший червоний: наведення, дрібний червоний текст */
+  --red-light:#E2474C;  --red-light-rgb:226,71,76;   /* світлий червоний: лише курсор і точки на обличчі */
+  --ink:#1C1C1C;        --ink-rgb:28,28,28;          /* основний текст */
+  --ink2:#55504C;                                     /* другорядний текст */
+  --ink3:#6F6965;                                     /* підписи, мітки, неактивне */
+  --stone:#B9AFA8;      --stone-rgb:185,175,168;     /* сіро-бежевий: заглушки під фото, тонкі елементи */
+  --white:#FFFFFF;      --white-rgb:255,255,255;
+  --black:#000000;      --black-rgb:0,0,0;           /* лише тіні й затемнення */
+  --cream-50:#FBFAF8;   --cream-50-rgb:251,250,248;  /* найсвітліший фон */
+  --cream:#F5F2EE;      --cream-rgb:245,242,238;     /* теплий фон секцій і карток */
+  --cream-200:#ECE4DB;  --cream-200-rgb:236,228,219; /* темніший кремовий */
+  --blush:#F0DBD6;      --blush-rgb:240,219,214;     /* рожевуватий відтінок */
+  --dark:#1C1817;       --dark-rgb:28,24,23;         /* темний теплий: скло, затемнення під текстом */
+  --brown:#2B2523;      --brown-rgb:43,37,35;        /* темний фон секцій */
+  --brown-2:#3A2D29;    --brown-2-rgb:58,45,41;      /* світліший темний */
+  --line:rgba(var(--ink-rgb),.12);                    /* лінії-розділювачі */
 
   /* ── Шрифти ────────────────────────────────────────────────────── */
   --sans:'Montserrat',system-ui,sans-serif;          /* основний: текст, заголовки, кнопки */
@@ -41,10 +45,11 @@
   --ls-head:-.03em;         /* великі заголовки */
 
   /* ── Мітки розділів (з червоною крапкою) ───────────────────────── */
-  --label-fs:var(--fs-label); --label-ls:.16em; --label-c:var(--ink3); --label-c-on-dark:var(--on-dark3);
+  --label-fs:var(--fs-label); --label-ls:.16em; --label-c:var(--ink3); --label-c-on-dark:rgba(var(--white-rgb),.72);
 
   /* ── Кути ──────────────────────────────────────────────────────── */
-  --r-xl:52px; --r-l:40px; --r-m:28px; --r-s:20px; --r-btn:999px; --r-btn-sm:999px;
+  --r-xl:52px; --r-l:40px; --r-m:28px; --r-s:20px;
+  --r-pill:999px; --r-btn:var(--r-pill); --r-btn-sm:var(--r-pill);
 
   /* ── Сітка і шапка ─────────────────────────────────────────────── */
   --pad:clamp(20px,3.4vw,64px);   /* поля сторінки */
@@ -56,27 +61,24 @@
   --space-section:clamp(96px,min(9.4vw,15.5vh),184px);   /* між секціями */
   --space-inner:var(--space-section);        /* внутрішні поля секцій з власним фоном */
   --space-head:clamp(40px,6vh,72px);         /* від заголовка секції до вмісту */
-  --space-block:clamp(64px,9vh,120px);       /* між великими блоками в секції */
-  --space-stack:clamp(18px,2.2vh,28px);      /* між елементами в картці */
   --space-label:clamp(14px,1.8vh,20px);      /* від мітки до заголовка */
   --space-track:clamp(32px,4.4vh,48px);      /* до смуги прокрутки під стрічкою */
-  --gap-cards:16px;                          /* між картками */
 
   /* ── Скло ──────────────────────────────────────────────────────── */
   --glass-blur:blur(24px) saturate(160%);
-  --glass-light-bg:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
-  --glass-light-border:rgba(255,255,255,.42);
-  --glass-dark-bg:linear-gradient(160deg,rgba(255,255,255,.12),rgba(26,19,18,.46) 45%,rgba(22,16,15,.6));
-  --glass-dark-border:rgba(255,255,255,.24);
-  --glass-hl:inset 0 1px 0 rgba(255,255,255,.4);
-  --glass-photo-cap:linear-gradient(135deg,rgba(var(--shade-warm),.56),rgba(var(--shade-warm),.4));   /* підписи на фото-картках */
+  --glass-light-bg:linear-gradient(135deg,rgba(var(--white-rgb),.26),rgba(var(--white-rgb),.08));
+  --glass-light-border:rgba(var(--white-rgb),.42);
+  --glass-dark-bg:linear-gradient(160deg,rgba(var(--white-rgb),.12),rgba(var(--dark-rgb),.46) 45%,rgba(var(--dark-rgb),.6));
+  --glass-dark-border:rgba(var(--white-rgb),.24);
+  --glass-hl:inset 0 1px 0 rgba(var(--white-rgb),.4);
+  --glass-photo-cap:linear-gradient(135deg,rgba(var(--dark-rgb),.56),rgba(var(--dark-rgb),.4));   /* підписи на фото-картках */
 }
 
 /* Планшет */
 @media (max-width:900px){
-  :root{--pad:clamp(20px,4vw,40px);--space-section:112px;--space-head:40px;--space-block:72px}
+  :root{--pad:clamp(20px,4vw,40px);--space-section:112px;--space-head:40px}
 }
 /* Телефон */
 @media (max-width:640px){
-  :root{--pad:18px;--space-section:88px;--space-head:28px;--space-block:56px;--r-xl:32px;--r-l:28px;--r-m:24px}
+  :root{--pad:18px;--space-section:88px;--space-head:28px;--r-xl:32px;--r-l:28px;--r-m:24px}
 }

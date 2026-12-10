@@ -869,10 +869,3 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelect
   build();
 });
 
-// ТИМЧАСОВО: діагностика відео на телефоні — ?vdebug у адресі показує плашку зі станом кожного відео (прибрати після перевірки)
-if (/[?&]vdebug/.test(location.search)) {
-  const d = document.createElement('pre');
-  d.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:99999;margin:0;padding:8px 10px;max-width:92vw;font:11px/1.4 monospace;color:#fff;background:rgba(0,0,0,.8);border-radius:10px;pointer-events:none;white-space:pre-wrap';
-  document.body.appendChild(d);
-  setInterval(() => { d.textContent = [...document.querySelectorAll('video')].map(v => (v.className.split(' ')[0] || 'video') + ' ' + (v.paused ? 'PAUSED' : 'play') + ' rs' + v.readyState + ' t' + v.currentTime.toFixed(1) + (v.error ? ' err' + v.error.code : '') + ' ' + (v.currentSrc.split('/').pop() || '-')).join('\n'); }, 1000);
-}

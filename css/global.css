@@ -900,9 +900,9 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 /* Контакти: без горизонтальної лінії, блоки трохи нижче */
 .fc-list{border-top:0;padding-top:clamp(32px,4.4vh,48px)}
 
-/* Хіро (комп'ютер і планшет): червона лише кнопка «Записатися онлайн»; курсив і підзаголовок приглушені */
+/* Хіро (комп'ютер і планшет): курсив фірмовим червоним, як на телефоні; підзаголовок приглушений */
 @media (min-width:641px){
-  .hero-frame .hero-glass h1 .it{color:rgba(var(--white-rgb),.6);text-shadow:none}
+  .hero-frame .hero-glass h1 .it{color:var(--red);font-weight:var(--fw-medium);text-shadow:0 1px 1px rgba(var(--black-rgb),.12)}
   .hero-frame .hero-glass .lead{color:rgba(var(--white-rgb),.7)}
 }
 

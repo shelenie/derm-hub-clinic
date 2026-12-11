@@ -38,7 +38,7 @@ const P = [
   ['<b>Овал обличчя</b><span>ліфтинг і моделювання · від 6 500 грн</span>', '<b>Facial contour</b><span>lifting and contouring · from UAH 6,500</span>'],
   ['Дерматологія&nbsp;· Трихологія&nbsp;· Косметологія&nbsp;· Бориспіль', 'Dermatology&nbsp;· Hair &amp; Scalp&nbsp;· Aesthetics&nbsp;· Boryspil'],
   ["Лікування акне, розацеа,<br class=\"br-m\"> пігментації та волосся.<br class=\"br-d\"> Перевірка та видалення родимок.<br class=\"br-d\"> Лазер, <span class=\"nw\">RF-ліфтинг</span>, ботокс і контурна пластика.","Treatment for acne, rosacea, pigmentation and hair.<br class=\"br-d\"> Mole checks and removal.<br class=\"br-d\"> Laser, RF lifting, Botox and dermal fillers."],
-  ['<span class="h1-d">Косметологія,<br><span class="it">яку ведуть<br class="br-m"> лікарі</span></span>', '<span class="h1-d">Cosmetology<br><span class="it">led by<br class="br-m"> doctors</span></span>'],
+  ['<span class="h1-d">Косметологія,<br><span class="it"><span class="it-g">яку ведуть</span><br class="br-m"> лікарі</span></span>', '<span class="h1-d">Cosmetology<br><span class="it"><span class="it-g">led by</span><br class="br-m"> doctors</span></span>'],
   ['<b class="hg-name">Мімічні зморшки</b>', '<b class="hg-name">Expression lines</b>'],
   ['Послуги та ціни<i></i>', 'Services and prices<i></i>'],
   // dirs

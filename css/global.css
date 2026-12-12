@@ -145,7 +145,7 @@
 .ab-video{position:absolute;z-index:-2;object-fit:cover;object-position:center 40%;border-radius:inherit;pointer-events:none}
 .ab-stage::before{background:linear-gradient(180deg,rgba(var(--dark-rgb),.5),rgba(var(--dark-rgb),.66));-webkit-backdrop-filter:blur(3px) saturate(90%);backdrop-filter:blur(3px) saturate(90%)}
 
-/* онлайн-запис: фон — квіти, що були в «Про клініку» */
+/* запис: фон — квіти, що були в «Про клініку» */
 .booking::before{background:url(../img/bg-about.jpg) center 40%/cover}
 /* піраміда: виразніша поява ярусів при скролі */
 .pyr-copy{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.2,1)}
@@ -351,12 +351,12 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
   .team::-webkit-scrollbar{display:none}
   .team .doc{height:auto;aspect-ratio:3/4;scroll-snap-align:start;transition:opacity .3s}
   .rvx-grid .rvq{transition:opacity .3s}
-  /* онлайн-запис: вужчий блок з кроками, форма — як була */
+  /* запис: вужчий блок з кроками, форма — як була */
   .book-text{padding-inline:8px}
   /* контакти: «Контакти» → заголовок; емблема — під заголовком праворуч, над лінією (масштаб .66: 172px → 114px, тому низ -58px) */
   .fc-title{flex-direction:column;align-items:stretch}
   .fc-title .fc-emblem{display:grid;align-self:flex-end;zoom:normal;transform:scale(.66);transform-origin:100% 0;margin:12px -6px -58px 0}
-  /* футер: «Онлайн-запис» і кнопка в один рядок */
+  /* футер: «Ваш візит» і кнопка в один рядок */
   .fb-cta{flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
   .fb-cta .fb-h{margin:0}
 }
@@ -518,12 +518,12 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .footer{position:relative;isolation:isolate}
 .foot-fx{position:absolute;left:0;z-index:-1;display:block;pointer-events:none}
 
-/* онлайн-запис: фон — відео з квітами поверх картинки (те саме положення й паралакс, затемнення ::after зверху) */
+/* запис: фон — відео з квітами поверх картинки (те саме положення й паралакс, затемнення ::after зверху) */
 .book-bg{position:absolute;inset:-180px -20px;z-index:-1;width:calc(100% + 40px);height:calc(100% + 360px);object-fit:cover;object-position:center 40%;transform:translate3d(0,var(--py,0px),0);will-change:transform;pointer-events:none}
 
 /* хіро десктоп: скло з розмиттям не обрізається заокругленням рамки — даємо йому той самий нижній лівий кут */
 @media (min-width:901px){.hero-glass{border-bottom-left-radius:inherit}}
-/* хіро планшет: «Записатися онлайн» — червона акцентна */
+/* хіро планшет: «Записатися» — червона акцентна */
 @media (min-width:641px) and (max-width:900px){
   .hero-glass .btn-pop,.hero-glass .btn-pop:hover{background:var(--red);color:var(--white);border-color:var(--red)}
 }
@@ -537,10 +537,10 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   .ab-treat .tags li:hover{transform:translateY(-4px);background:rgba(var(--white-rgb),.22);border-color:rgba(var(--white-rgb),.55);box-shadow:0 10px 24px rgba(var(--black-rgb),.22)}
 }
 @media (prefers-reduced-motion:reduce){.ab-treat .tags li:hover{transform:none}}
-/* хіро (усі екрани): «Записатися онлайн» — червона головна кнопка */
+/* хіро (усі екрани): «Записатися» — червона головна кнопка */
 .hero-glass .btn-pop{background:var(--red);color:var(--white);border-color:var(--red)}
 .hero-glass .btn-pop:hover{background:var(--red-d,var(--red-d));color:var(--white);border-color:var(--red-d,var(--red-d))}
-/* хіро (планшет і десктоп): кнопки звичайного розміру, «Записатися онлайн» тієї ж ширини, що й «Послуги та ціни» */
+/* хіро (планшет і десктоп): кнопки звичайного розміру, «Записатися» тієї ж ширини, що й «Послуги та ціни» */
 @media (min-width:641px){
   .hero-glass .hero-cta{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-auto-rows:1fr;width:max-content;max-width:none;align-self:flex-start;justify-self:start}
   .hero-glass .hero-cta>.btn,.hero-glass .hero-cta>.hg-link{justify-content:center;text-align:center}
@@ -747,7 +747,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 /* підзаголовок Hero (короткий): кожне речення з нового рядка скрізь */
 .hero-glass .lead .br-d{display:inline}
 /* Урок 11 — тотожність: прибрати випадкові «майже однакові» відмінності */
-/* заголовки секцій — один розмір (як .h-l); «Онлайн-запис» лишається більшим навмисно */
+/* заголовки секцій — один розмір (як .h-l); «Записатися на візит» лишається більшим навмисно */
 .dirs-head .h-m,.ab-glass .h-m,.fc-hd h2{line-height:1.02;letter-spacing:var(--ls-head)}
 @media (max-width:640px){.dirs-head .h-m,.ab-glass .h-m,.fc-hd h2{font-size:clamp(34px,10vw,44px)}}
 /* кнопки — два рівні: основна 54px, мала 46px */
@@ -1071,3 +1071,39 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 .head.nav-burger .mnav .langs{display:grid;align-self:flex-start;margin:24px 0 4px}
 /* Хіро: «яку ведуть» сіре, «лікарі» червоне */
 .hero-frame .hero-glass h1 .it .it-g{color:rgba(var(--white-rgb),.6);text-shadow:none}
+
+/* Форма-заявка: вибір кількох процедур, до кожної — спеціаліст */
+.pick-l small{margin-left:6px;font-size:inherit;opacity:.7}
+.dd-multi .dd-list{padding-bottom:0;max-height:400px;background:rgb(var(--dark-rgb))}
+.dd-h{margin:0;padding:14px 16px 4px;font-size:var(--fs-small);color:rgba(var(--white-rgb),.55)}
+.dd-opt{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:var(--r-pill);color:rgba(var(--white-rgb),.86);font-size:var(--fs-body);line-height:1.4;cursor:pointer}
+.dd-opt:hover{background:rgba(var(--white-rgb),.1);color:var(--white)}
+.dd-opt:has(:focus-visible){outline:2px solid var(--red);outline-offset:-2px}
+.field .dd-opt input,.form .agree input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:0;padding:0;border:1px solid rgba(var(--white-rgb),.4);border-radius:6px;background:none;cursor:pointer}
+.field .dd-opt input:checked,.form .agree input:checked{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7'/%3E%3C/svg%3E") center/100%}
+.dd-done{position:sticky;bottom:0;display:block;width:calc(100% + 16px);margin:8px -8px 0;padding:14px;border:0;border-top:1px solid rgba(var(--white-rgb),.14);background:rgb(var(--dark-rgb));color:var(--white);font:inherit;font-size:var(--fs-body);cursor:pointer}
+.picked{list-style:none;margin:0;padding:0}
+.picked>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 36px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(var(--white-rgb),.14)}
+.picked>li>b{font-weight:var(--fw-medium);font-size:var(--fs-body);line-height:1.35;color:var(--white)}
+.picked .dd-btn,.picked>li>select{padding-block:5px;font-size:var(--fs-small)}
+.picked-n{font-size:var(--fs-small);line-height:1.4}
+.picked-x{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(var(--white-rgb),.08);color:var(--white);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+.picked-x:hover{background:rgba(var(--white-rgb),.18)}
+.slots.two{grid-template-columns:repeat(2,1fr)}
+#when{grid-template-columns:repeat(3,1fr)}
+#when .slot,.slots.two .slot{white-space:nowrap}
+.form-err{margin:0;color:var(--white);font-size:var(--fs-body)}
+.form-err::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--red)}
+@media (max-width:640px){
+  .picked>li{grid-template-columns:minmax(0,1fr) 36px;gap:8px 12px}
+  .picked>li>:nth-child(2){grid-column:1 / -1;grid-row:2}
+}
+
+/* прокрутка сторінки у стилі сайту (комп'ютер): тонка, під курсором — червона. На телефоні лишається системна */
+@media (hover:hover) and (pointer:fine){
+  @supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:rgba(var(--brown-2-rgb),.5) var(--cream-50)}}
+  html::-webkit-scrollbar{width:14px}
+  html::-webkit-scrollbar-track{background:var(--cream-50)}
+  html::-webkit-scrollbar-thumb{min-height:56px;border:4px solid transparent;border-radius:var(--r-pill);background:rgba(var(--brown-2-rgb),.5) padding-box}
+  html::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:active{background-color:var(--red)}
+}

@@ -3,6 +3,7 @@
 
 const R = (name, price, note) => ({ name, price, note });
 
+// who — хто виконує (форма заявки); без who — троє лікарів; [] — підбирає адміністратор
 window.PRICES = [
   {
     id: 'care', tab: 'Skincare', photo: 'img/f-masktowel.webp', photoPos: '50% 35%', photoAlt: 'Skincare: face mask',
@@ -95,7 +96,7 @@ window.PRICES = [
           R('1 tip', 5500, 'abdomen'), R('2 tips', 8500, 'abdomen · thighs'),
           R('1 tip', 5000, 'thighs'), R('2 tips', 8000, 'thighs · knees')] }],
         notes: ['Course of 4–5 visits, once a month'] },
-      { cat: 'Laser', title: 'Laser hair removal', short: 'Women and men, single areas and packages', svc: 'Laser hair removal', cols3: true,
+      { cat: 'Laser', title: 'Laser hair removal', who: ['lida', 'alina'], short: 'Women and men, single areas and packages', svc: 'Laser hair removal', cols3: true,
         about: {"text":"The laser destroys the hair follicle, and hair in the area stops growing. A course of treatments is needed for a lasting result.","title":"Areas","list":["Face","Underarms","Arms","Legs","Bikini","Area packages"],"photo":"img/laser-legs2.webp"},
         groups: [
           { h: 'Women · areas', wide: true, rows: [
@@ -160,7 +161,7 @@ window.PRICES = [
           { h: 'Uliana Mazurets', rows: [R('First visit', 1500, '40 min'), R('Follow-up visit', 1200, 'within 3 months · 20 min')] },
           { h: 'Tetiana Zaients', rows: [R('First visit', 1800, '40 min'), R('Follow-up visit', 1500, 'within 3 months · 20 min')] },
           { h: 'Anastasiia Taraban — pediatric', rows: [R('First visit', 1500, '40 min'), R('Follow-up visit', 1200, 'within 3 months · 20 min')] }] },
-      { cat: 'Trichology', title: 'Hair therapy', short: 'Medavita, Orising, NaGolovy, Dr.Sorbie', svc: 'Trichology',
+      { cat: 'Trichology', title: 'Hair therapy', who: ['oksana', 'tanya', 'uliana'], short: 'Medavita, Orising, NaGolovy, Dr.Sorbie', svc: 'Trichology',
         about: {"text":"Professional care programs for hair and scalp with Medavita, Orising, NaGolovy and Dr.Sorbie products. The program is chosen for the condition of your hair."},
         groups: [{ h: 'Programs', wide: true, rows: [
           R('“Hydration” program', 'from 2,000 to 2,500', 'dry, porous, dull hair after sun or heat styling'),
@@ -170,7 +171,7 @@ window.PRICES = [
           R('“Express care” program', 'from 2,300 to 3,000', 'before an important event or as maintenance'),
           R('Scalp peel', 500, 'as part of a repair program')] }],
         notes: ['The program is chosen after an in-person consultation and hair diagnostics', 'The price depends on hair length and density', 'The consultation is included in the treatment price'] },
-      { cat: 'Trichology', title: 'Scalp rehabilitation', short: 'Dandruff, seborrhea, itching, psoriasis, hair growth', svc: 'Trichology',
+      { cat: 'Trichology', title: 'Scalp rehabilitation', who: ['oksana', 'tanya', 'uliana'], short: 'Dandruff, seborrhea, itching, psoriasis, hair growth', svc: 'Trichology',
         about: {"text":"Scalp treatments: cleansing, peeling and active products for a specific problem.","title":"What it helps with","list":["Dandruff","Seborrhoea","Itching","Supporting hair growth"]},
         groups: [{ h: 'Programs', wide: true, rows: [
           R('“Balance” program', 'from 3,000 to 4,000', 'oily scalp, dandruff, seborrhea, seborrheic dermatitis'),
@@ -180,7 +181,7 @@ window.PRICES = [
           R('“Hair growth” program', 'from 3,500 to 4,500', 'stimulating growth, reducing hair loss'),
           R('Scalp peel', 500, 'as part of a repair program')] }],
         notes: ['The program is chosen after an in-person consultation and trichoscopy (Medavita, Orising, 4System)', 'The consultation is included in the treatment price'] },
-      { cat: 'Trichology', title: 'TOKIO INKARAMI', short: 'Total hair reconstruction', svc: 'Trichology',
+      { cat: 'Trichology', title: 'TOKIO INKARAMI', who: ['oksana'], short: 'Total hair reconstruction', svc: 'Trichology',
         about: {"text":"A Japanese hair reconstruction treatment: restores the structure along the full length and brings back smoothness and shine.","title":"What it helps with","list":["Damaged hair","After coloring","Brittleness","Dullness"]},
         groups: [
           { h: 'Total reconstruction', sub: 'For dry, damaged, brittle, porous hair', rows: [
@@ -188,7 +189,7 @@ window.PRICES = [
             R('Long hair', 'from 3,000 to 3,200', 'shoulder blades to waist'), R('Extra long', 'from 3,200 to 3,600', 'below the waist')] },
           { h: 'Additional trichology services', extra: true, rows: [
             R('Scalp peel', 1600), R('Trimming the ends', 500), R('At-home care consultation', 600)] }] },
-      { cat: 'Trichology', title: 'Meso- and plasma therapy', short: 'HairFiller, Dutabiot; PRP, PRF', svc: 'Meso- and plasma therapy',
+      { cat: 'Trichology', title: 'Meso- and plasma therapy', who: ['tanya', 'uliana'], short: 'HairFiller, Dutabiot; PRP, PRF', svc: 'Meso- and plasma therapy',
         about: { text: 'Plasma therapy is a treatment in which the patient’s own platelet-rich plasma is injected into the skin. It stimulates regeneration and collagen production and brings back a healthy glow.',
           title: 'Suits you if', list: ['Your skin has lost firmness', 'You have wrinkles or acne scars', 'Your skin is depleted after sun or a season change', 'You want to prevent aging'], photo: 'img/plasma.webp' },
         groups: [
@@ -200,7 +201,7 @@ window.PRICES = [
   {
     id: 'body', tab: 'Body', photo: 'img/presso-spa.webp', photoPos: '50% 45%', photoAlt: 'Pressotherapy', photoNote: 'Trial endosphere session — from UAH 700',
     cards: [
-      { cat: 'Body', title: 'Endosphere therapy', short: 'Body and face; trial sessions, courses of 5 and 10 sessions', svc: 'Endosphere',
+      { cat: 'Body', title: 'Endosphere therapy', who: ['alina', 'lida'], short: 'Body and face; trial sessions, courses of 5 and 10 sessions', svc: 'Endosphere',
         about: { text: 'Endosphere therapy is a device massage with compressive micro-vibration: a roller with spheres works on the tissues of the body or face.', title: 'What it helps with', list: ['Swelling', 'Cellulite', 'Skin tone', 'Lymphatic drainage'], foot: 'Works well combined with pressotherapy — this enhances the effect.', photo: 'img/endo-roller.jpg' },
         matrix: { head: 'Session', cols: ['Body · 30 min', 'Body · 45 min', 'Body · 60 min', 'Face · 30 min'], rows: [
           ['Trial session', '', 700, 800, 900, null],
@@ -210,7 +211,7 @@ window.PRICES = [
         groups: [
           { h: 'Body + face', rows: [R('Body 45 min + face 30 min', 1700), R('Body 60 min + face 30 min', 1850)] }],
         notes: ['Specialists: Alina and Lida'] },
-      { cat: 'Body', title: 'Pressotherapy', short: 'Full body; 30, 45, 60 min and courses', svc: 'Pressotherapy',
+      { cat: 'Body', title: 'Pressotherapy', who: [], short: 'Full body; 30, 45, 60 min and courses', svc: 'Pressotherapy',
         about: { text: 'Pressotherapy is a device lymphatic drainage massage with compressed air. A special suit inflates in sequence and gently compresses different areas of the body.',
           title: 'What it helps with', list: ['Stimulates lymph flow', 'Helps reduce swelling', 'Improves venous return', 'Reduces heaviness in the legs', 'Gives a feeling of lightness and comfort'],
           foot: 'Works well combined with endosphere therapy.', photo: 'img/presso-boot.webp' },

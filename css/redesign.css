@@ -1048,13 +1048,13 @@ html{scroll-padding-top:96px}
 #reviews,#reviews::before,#reviews::after{border-radius:clamp(28px,3vw,var(--r-xl))}   /* кути без overflow:hidden — обрізання разом зі склом валило Chrome на деяких відеокартах */
 /* лікарі — фото трохи притемнені, одним тоном */
 .doc img{filter:brightness(.86) saturate(.94) contrast(1.03)}
-/* онлайн-запис — фон світліший */
+/* запис — фон світліший */
 
 /* контакти — емблема праворуч від заголовка */
 .fc-title{display:flex;gap:clamp(16px,2vw,32px)}
 .fc-title h2{margin:0}
 .fc-title .fc-emblem{flex:none}
-/* футер «Онлайн-запис» — підпис і кнопка по центру одне під одним */
+/* футер «Ваш візит» — підпис і кнопка по центру одне під одним */
 @media (min-width:901px){.fb-cta{align-items:center;text-align:center}.fb-cta .btn{align-self:center}}
 /* DERM HUB великими — менший кегль, щоб влазило в ширину */
 
@@ -1071,7 +1071,7 @@ html{scroll-padding-top:96px}
 
 .fc-title .fc-emblem{margin:0 0 calc(clamp(34px,3vw,52px) * .2) clamp(4px,.8vw,16px)}
 
-/* онлайн-запис: без фото під формою — лише скло над фоном секції; фон чіткіший, щоб було видно скло й паралакс */
+/* запис: без фото під формою — лише скло над фоном секції; фон чіткіший, щоб було видно скло й паралакс */
 .book-stage{background:none;overflow:visible;border-radius:40px}
 
 .booking .form.glass-dark{background:linear-gradient(180deg,rgba(var(--dark-rgb),.34),rgba(var(--dark-rgb),.46));-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);
@@ -1123,7 +1123,7 @@ html{scroll-padding-top:96px}
 }
 /* «Про клініку» — фон на всю ширину екрана */
 .ab-stage{margin-inline:calc(var(--pad) * -1);padding-inline:calc(var(--pad) + clamp(0px,1vw,24px))}
-/* онлайн-запис — новий чіткий фон (вивіска з квітами), трохи притемнений */
+/* запис — новий чіткий фон (вивіска з квітами), трохи притемнений */
 .booking::before{opacity:1;filter:none}
 
 /* ── v47: планшет і 13″ ── */
@@ -1137,7 +1137,7 @@ html{scroll-padding-top:96px}
   .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin-inline:0;padding:0;gap:16px}
   .doc{flex:none;height:clamp(440px,62vw,620px)}
 }
-/* футер на планшеті — дві рівні колонки, «Онлайн-запис» окремим рядком зліва */
+/* футер на планшеті — дві рівні колонки, «Ваш візит» окремим рядком зліва */
 @media (min-width:641px) and (max-width:900px){
   .foot-bottom{grid-template-columns:1fr 1fr;align-items:start}
   .fb-cta{grid-column:1/-1;align-items:flex-start;text-align:left}
@@ -1152,7 +1152,7 @@ html{scroll-padding-top:96px}
 /* v48 */
 /* контакти: «( Контакти )» одразу над заголовком */
 .fc-hd{display:flex;flex-direction:column;}
-/* онлайн-запис: фон темніший, текст на склі */
+/* запис: фон темніший, текст на склі */
 
 .book-text{align-self:center}
 .book-text h2,.book-text .steps{text-shadow:0 1px 12px rgba(var(--black-rgb),.25)}

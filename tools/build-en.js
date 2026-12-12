@@ -17,13 +17,13 @@ const P = [
   ['"url":"https://derm-hub-clinic.vercel.app/","image":"https://derm-hub-clinic.vercel.app/img/og-uk.jpg"', '"url":"https://derm-hub-clinic.vercel.app/en.html","image":"https://derm-hub-clinic.vercel.app/img/og-en.jpg"'],
   ['<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Оригінал повідомлення з відгуком">', '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Original message with the review">'],
   ['<title>Derm Hub — дерматологія і косметологія у Борисполі</title>', '<title>Derm Hub — dermatology & aesthetics in Boryspil</title>'],
-  ['Дермато-косметологічний центр у Борисполі: доказова дерматологія, трихологія, апаратна та ін\'єкційна косметологія. Ціни на сайті, онлайн-запис.', 'Dermatology and aesthetics clinic in Boryspil: evidence-based dermatology, hair and scalp care, laser and injectable treatments. Prices and online booking.'],
+  ['Дермато-косметологічний центр у Борисполі: доказова дерматологія, трихологія, апаратна та ін\'єкційна косметологія. Ціни на сайті.', 'Dermatology and aesthetics clinic in Boryspil: evidence-based dermatology, hair and scalp care, laser and injectable treatments. Prices on the website.'],
   ['Derm Hub — на головну', 'Derm Hub — home'],
   ['aria-label="Розділи"', 'aria-label="Sections"'],
   ['<div class="langs"><button type="button" class="on">UA</button><button type="button">EN</button></div>', '<div class="langs en"><button type="button">UA</button><button type="button" class="on">EN</button></div>'],
   ['aria-label="Меню"', 'aria-label="Menu"'],
   ['Послуги і ціни', 'Services &amp; prices'], ['>Обладнання<', '>Equipment<'], ['>Лікарі<', '>Doctors<'], ['>Відгуки<', '>Reviews<'], ['>Контакти<', '>Contacts<'], ['>Про клініку<', '>About the clinic<'],
-  ['Записатися онлайн', 'Book online'],
+  ['<span class="fb-h">Ваш візит</span>', '<span class="fb-h">Your visit</span>'],
   ['<a class="btn head-cta" href="#booking">Записатися</a>', '<a class="btn head-cta" href="#booking">Book now</a>'],
   // hero
   ['Жінка з доглянутою шкірою відкриває очі й усміхається', 'A woman with well-cared-for skin opens her eyes and smiles'],
@@ -161,23 +161,21 @@ const P = [
   ['aria-label="Записатися до Уляни Мазурець"', 'aria-label="Book with Uliana Mazurets"'],
   ['aria-label="Записатися до Оксани"', 'aria-label="Book with Oksana"'],
   // booking
-  ['Онлайн-запис', 'Online booking'],
-  ['<h2>Записатися<br><span class="it">онлайн</span></h2>', '<h2>Book<br><span class="it">online</span></h2>'],
-  ['<span>01</span>Оберіть послугу і лікаря', '<span>01</span>Choose a service and doctor'],
-  ['<span>02</span>Виберіть вільний час — він береться з розкладу клініки', '<span>02</span>Pick an open time slot from the clinic’s schedule'],
-  ['<span>03</span>Отримайте підтвердження в Telegram або SMS', '<span>03</span>Get a confirmation by Telegram or text'],
+  ['<p class="eyebrow">Заявка</p>', '<p class="eyebrow">Request</p>'],
+  ['<h2>Записатися<br><span class="it">на візит</span></h2>', '<h2>Book<br><span class="it">a visit</span></h2>'],
+  ['<span>01</span>Оберіть процедури — одну або кілька', '<span>01</span>Choose your treatments, one or several'],
+  ['<span>02</span>Вкажіть бажаного спеціаліста і коли вам зручно', '<span>02</span>Tell us your preferred specialist and when suits you'],
+  ['<span>03</span>Адміністратор зв’яжеться і підбере час, щоб вистачило на все', '<span>03</span>Our front desk gets in touch and finds a time that fits it all'],
+  ['Процедури <small>можна обрати кілька</small>', 'Treatments <small>you can choose several</small>'],
+  ['Як зручніше', 'What works better'], ['За один візит', 'In one visit'], ['У різні дні', 'On different days'],
+  ['Коли вам зручно', 'When suits you'], ['>Будь-коли<', '>Any time<'], ['>Будні<', '>Weekdays<'], ['>Вихідні<', '>Weekends<'], ['>Зранку<', '>Morning<'], ['>Вдень<', '>Afternoon<'], ['>Ввечері<', '>Evening<'],
+  ['Можливо, додам ще процедуру на місці — закладіть запас часу', 'I might add another treatment on the day — please allow extra time'],
+  ['Надіслати заявку', 'Send request'],
+  ['data-doc="Оксана"', 'data-doc="Oksana"'],
   ['<span>04</span>Нагадування за день і за 2 години до візиту', '<span>04</span>Get reminders 24 hours and 2 hours before your visit'],
-  ['<label class="field">Послуга', '<label class="field">Service'],
-  ['<option>Догляди і чистки</option><option>Ботулінотерапія</option><option>Контурна пластика губ</option><option>Жовтий лазер</option><option>Мікроголковий RF-ліфтинг</option><option>Лазерна епіляція</option><option>Трихологія</option><option>Ендосфера</option><option>Інше — підкаже адміністратор</option>',
-   '<option>Facials and skincare</option><option>Botox & neurotoxins</option><option>Lip filler</option><option>Yellow laser</option><option>RF microneedling</option><option>Laser hair removal</option><option>Trichology</option><option>Endosphere</option><option>Not sure — our front desk will help</option>'],
-  ['<label class="field">Лікар', '<label class="field">Doctor'],
-  ['<option>Будь-який вільний</option>', '<option>First available</option>'],
-  ['<span>Вільний час · завтра</span>', '<span>Available times · tomorrow</span>'],
-  ['aria-label="Вільний час"', 'aria-label="Available times"'],
-  ['<label class="field">Ім\'я<input type="text" placeholder="Як до вас звертатися"', '<label class="field">Name<input type="text" placeholder="Your name"'],
+  ['<label class="field">Ім\'я<input type="text" name="name" placeholder="Як до вас звертатися"', '<label class="field">Name<input type="text" name="name" placeholder="Your name"'],
   ['<label class="field">Телефон<input', '<label class="field">Phone<input'],
   ['<span>Погоджуюсь на обробку даних для запису та нагадувань (<a href="#privacy" data-privacy>політика конфіденційності</a>)</span>', '<span>I agree to the processing of my data for booking and reminders (<a href="#privacy" data-privacy>privacy policy</a>)</span>'],
-  ['<span class="bt">Записатися на 11:30</span>', '<span class="bt">Book for 11:30 AM</span>'],
   ['або напишіть у <a', 'or message us on <a'],
   // footer
   ['Контакти', 'Contacts'],
@@ -204,9 +202,9 @@ const P = [
   ['<link rel="canonical" href="https://derm-hub-clinic.vercel.app/">', '<link rel="canonical" href="https://derm-hub-clinic.vercel.app/en.html">'],
   ['<meta property="og:locale" content="uk_UA">', '<meta property="og:locale" content="en_US">'],
   ['<meta property="og:title" content="Derm Hub — дерматологія, трихологія, косметологія">', '<meta property="og:title" content="Derm Hub — dermatology, trichology &amp; aesthetics">'],
-  ['<meta property="og:description" content="Медична клініка у Борисполі: доказова дерматологія, трихологія, апаратна та ін\'єкційна косметологія. Ціни на сайті, онлайн-запис.">', '<meta property="og:description" content="Medical clinic in Boryspil: evidence-based dermatology, hair and scalp care, laser and injectable treatments. Transparent prices and online booking.">'],
+  ['<meta property="og:description" content="Медична клініка у Борисполі: доказова дерматологія, трихологія, апаратна та ін\'єкційна косметологія. Ціни на сайті.">', '<meta property="og:description" content="Medical clinic in Boryspil: evidence-based dermatology, hair and scalp care, laser and injectable treatments. Prices on the website.">'],
   ['<meta property="og:url" content="https://derm-hub-clinic.vercel.app/">', '<meta property="og:url" content="https://derm-hub-clinic.vercel.app/en.html">'],
-  ['og-uk.jpg?v=2', 'og-en.jpg?v=2'],
+  ['og-uk.jpg?v=3', 'og-en.jpg?v=3'],
   ['<meta property="og:image:alt" content="Derm Hub — медична клініка: дерматологія, трихологія і косметологія у Борисполі">', '<meta property="og:image:alt" content="Derm Hub — medical clinic: dermatology, trichology &amp; aesthetics in Boryspil">'],
   ['Кроки <span class="it">догляду</span>', 'Skincare <span class="it">steps</span>'],
   ["Індивідуальний план", "Your personal plan"],
@@ -221,7 +219,6 @@ const P = [
   ["Щомісяця", "Monthly"],
   ["<b>Домашній догляд</b><span>засоби, які підбирає лікар: очищення, зволоження, SPF</span>", "<b>At-home routine</b><span>Doctor-picked products: cleanse, hydrate, SPF</span>"],
   ["Щодня: ранок і вечір", "Daily: AM &amp; PM"],
-  ['>10:00</button>', '>10:00 AM</button>'], ['>11:30</button>', '>11:30 AM</button>'], ['>13:00</button>', '>1:00 PM</button>'], ['>15:30</button>', '>3:30 PM</button>'], ['>17:00</button>', '>5:00 PM</button>'], ['>18:30</button>', '>6:30 PM</button>'],
 ];
 
 // політика конфіденційності — увесь блок
@@ -232,7 +229,7 @@ const polEN = `<div class="pol-body">
     <p>This policy explains what data the Derm Hub clinic website (37 Shevchenka St, Boryspil) collects, why it is needed and how we protect it. We process personal data in accordance with the Law of Ukraine “On Personal Data Protection”.</p>
     <h3>1. What data we receive</h3>
     <p>Only what you enter in the booking form yourself:</p>
-    <ul><li>your name — so we know how to address you;</li><li>your phone number — to confirm the booking and remind you of the visit;</li><li>the chosen service, doctor, date and time.</li></ul>
+    <ul><li>your name — so we know how to address you;</li><li>your phone number — to confirm the booking and remind you of the visit;</li><li>the chosen treatments, preferred specialists and times that suit you.</li></ul>
     <p>Please do not enter diagnoses, test results or other health information in the form. The doctor will discuss them with you in person at the consultation.</p>
     <h3>2. Why we use it</h3>
     <ul><li>to book you with a doctor and confirm the booking;</li><li>to send you a reminder before the visit;</li><li>to contact you if the appointment time changes.</li></ul>

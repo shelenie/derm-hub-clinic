@@ -106,7 +106,7 @@ document.querySelectorAll('.langs').forEach(t => t.onclick = () => {
     const notes = (c.notes || []).map(n => `<li>${esc(n)}</li>`).join('');
     return `<div class="d-head"><div><span class="cat">${esc(c.cat)}</span><h3>${esc(c.title)}</h3></div>` +
       `<div class="d-range">${hi && hi !== lo ? `${fmt(lo)} – ${fmt(hi)}` : `${FROM} ${fmt(lo)}`}&nbsp;${CUR}</div></div>` + about + body +
-      `<div class="d-foot">${notes ? `<ul class="d-notes">${notes}</ul>` : '<span></span>'}<a class="btn btn-red btn-arrow" href="#booking" data-svc="${esc(c.svc)}">${T('Записатися: ' + esc(c.title.toLowerCase()), 'Book: ' + esc(c.title))}<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`;
+      `<div class="d-foot">${notes ? `<ul class="d-notes">${notes}</ul>` : '<span></span>'}<a class="btn btn-red btn-arrow" href="#booking" data-svc="${esc(c.title)}">${T('Записатися: ' + esc(c.title.toLowerCase()), 'Book: ' + esc(c.title))}<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`;
   };
   tabsEl.innerHTML = PRICES.map((t, i) =>
     `<button type="button" role="tab" class="tab${i ? '' : ' on'}" data-tab="${t.id}" aria-selected="${!i}">${esc(t.tab)}<sup>${t.cards.length}</sup></button>`).join('');
@@ -116,11 +116,11 @@ document.querySelectorAll('.langs').forEach(t => t.onclick = () => {
       const { lo } = span(c);
       return `<article class="svc${few ? ' tall' : ''}" data-i="${j}"><div><span class="cat">${esc(c.cat)}</span><h3>${esc(c.title)}</h3><p>${esc(c.short)}</p></div>` + (few && c.about && c.about.photo ? `<img class="svc-pic" src="${c.about.photo}" alt="" loading="lazy">` : "") +
         `<div class="foot"><span class="price"><small>${FROM}</small>${fmt(lo)}&nbsp;${CUR}</span><span class="acts"><button type="button" class="more-btn">${T('Весь прайс', 'Full price list')}</button>` +
-        `<a class="plus" href="#booking" data-svc="${esc(c.svc)}" aria-label="${T('Записатися', 'Book')}: ${esc(c.title)}">+</a></span></div></article>`;
+        `<a class="plus" href="#booking" data-svc="${esc(c.title)}" aria-label="${T('Записатися', 'Book')}: ${esc(c.title)}">+</a></span></div></article>`;
     }).join('');
     const filler = rest ? `<a class="svc svc-cta${few ? ' tall' : ''}${rest > 1 ? ' wide' : ''}" style="--fc:${rest}" href="https://t.me/Doctors_AppointmentDERM_HUB" target="_blank" rel="noopener noreferrer"><img class="cta-doc" src="img/cta-${t.id}.webp" style="object-position:${({care:'50% 12%',inj:'50% 30%',laser:'30% 35%',derm:'70% 50%',hair:'50% 50%',body:'50% 50%'})[t.id] || '50% 50%'}" alt="" loading="lazy" decoding="async"><span class="cat">${T('Не знаєте, що обрати?', 'Not sure what to choose?')}</span><div class="cta-txt"><h3>${T('Підкажемо процедуру і лікаря', 'We’ll help you pick a treatment and a doctor')}</h3><p>${T('Напишіть адміністратору в Telegram або зателефонуйте — розповімо, з чого почати саме вам.', 'Message our front desk on Telegram or give us a call, and we’ll tell you where to start.')}</p></div><span class="btn btn-red btn-arrow"><span>${T('Написати<span class="cta-more"> в Telegram</span>', 'Message us<span class="cta-more"> on Telegram</span>')}</span><i class="ln" aria-hidden="true"></i></span></a>` : '';
     return `<div class="panel${i ? '' : ' on'} two" data-panel="${t.id}" style="--n:4">` +
-      `<div class="svc photo"><img src="${t.photo}" alt="${esc(t.photoAlt)}" style="object-position:${t.photoPos || '50% 40%'}"><div class="glass"><b>${esc(t.photoNote || T('Оберіть процедуру і вільний час', 'Choose a treatment and a free time slot'))}</b><a class="btn btn-white" href="#booking">${T('Записатися', 'Book now')}</a></div></div>` +
+      `<div class="svc photo"><img src="${t.photo}" alt="${esc(t.photoAlt)}" style="object-position:${t.photoPos || '50% 40%'}"><div class="glass"><b>${esc(t.photoNote || T('Оберіть процедури, а час узгодимо', 'Choose treatments, we’ll arrange the time'))}</b><a class="btn btn-white" href="#booking">${T('Записатися', 'Book now')}</a></div></div>` +
       cards + filler + `<div class="svc-detail" aria-live="polite"></div></div>`;
   }).join('');
   panelsEl.addEventListener('click', e => {
@@ -143,26 +143,75 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === b.dataset.tab));
 });
 
-// послуга / лікар з будь-якої кнопки → одразу у форму запису
-const svcSelect = document.getElementById('fService');
-const docSelect = document.getElementById('fDoctor');
+// ФОРМА-ЗАЯВКА: кілька процедур, до кожної — свій бажаний спеціаліст; точний час узгоджує адміністратор.
+// Форма зі слотами часу збережена в saved/online-booking. Хто що виконує — поле who у js/prices.js
+const form = document.getElementById('bookForm');
+const PEOPLE = { tanya: T('Заєнц Тетяна', 'Tetiana Zaients'), nastya: T('Тарабан Анастасія', 'Anastasiia Taraban'), uliana: T('Мазурець Уляна', 'Uliana Mazurets'),
+  oksana: T('Оксана', 'Oksana'), lida: T('Ліда', 'Lida'), alina: T('Аліна', 'Alina') };
+const DOCTORS = ['tanya', 'nastya', 'uliana'];
+const OTHER = T('Інше — підкаже адміністратор', 'Something else, please advise');
+const pick = document.getElementById('pick'), pickBtn = pick.querySelector('.dd-btn'), pickList = document.getElementById('pickList'), picked = document.getElementById('picked');
+const whoOf = {}; PRICES.forEach(t => t.cards.forEach(c => whoOf[c.title] = c.who || DOCTORS)); whoOf[OTHER] = [];
+let prefer = '';   // лікар, до якого натиснули «+» у картці
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+[...PRICES.map(t => [t.tab, t.cards.map(c => c.title)]), ['', [OTHER]]].forEach(([tab, titles]) => {
+  if (tab) pickList.append(el('p', 'dd-h', tab));
+  titles.forEach(v => { const l = el('label', 'dd-opt'), i = el('input'); i.type = 'checkbox'; i.value = v; l.append(i, el('span', '', v)); pickList.append(l); });
+});
+const pickDone = el('button', 'dd-done', T('Готово', 'Done')); pickDone.type = 'button'; pickList.append(pickDone);
+const boxes = [...pickList.querySelectorAll('input')];
+const pickOpen = on => { pick.classList.toggle('open', on); pickBtn.setAttribute('aria-expanded', on); };
+pickBtn.onclick = () => pickOpen(!pick.classList.contains('open'));
+pickDone.onclick = () => { pickOpen(false); pickBtn.focus(); };
+pick.onkeydown = e => { if (e.key === 'Escape') { pickOpen(false); pickBtn.focus(); } };
+const pickText = () => {
+  const n = picked.children.length;
+  pickBtn.firstChild.textContent = n ? T('Додати ще', 'Add more') : prefer ? T('Оберіть процедури · ', 'Choose treatments · ') + PEOPLE[prefer] : T('Оберіть процедури', 'Choose treatments');
+  document.getElementById('visitMode').hidden = n < 2;
+};
+const setPick = (v, on) => {
+  const box = boxes.find(b => b.value === v); if (!box) return;
+  box.checked = on;
+  const row = [...picked.children].find(r => r.dataset.v === v);
+  if (!on) { if (row) row.remove(); }
+  else if (!row) {
+    const li = el('li'), x = el('button', 'picked-x', '×'); li.dataset.v = v; x.type = 'button'; x.setAttribute('aria-label', T('Прибрати: ', 'Remove: ') + v); x.onclick = () => setPick(v, false);
+    li.append(el('b', '', v));
+    if (whoOf[v].length) {
+      const s = el('select'); s.setAttribute('aria-label', T('Спеціаліст: ', 'Specialist: ') + v);
+      s.add(new Option(T('Підбере адміністратор', 'Front desk will pick'), ''));
+      whoOf[v].forEach(p => s.add(new Option(PEOPLE[p], p)));
+      if (whoOf[v].includes(prefer)) s.value = prefer;
+      li.append(s); makeDD(s);
+    } else li.append(el('span', 'picked-n', T('Підбере адміністратор', 'Front desk will pick')));
+    li.append(x); picked.append(li);
+  }
+  pickText();
+};
+pickList.onchange = e => setPick(e.target.value, e.target.checked);
+// «+» на послузі чи лікарі → одразу у форму
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-svc]'), d = e.target.closest('[data-doc]');
-  if (s && svcSelect) {
-    const v = s.dataset.svc;
-    if (![...svcSelect.options].some(o => o.value === v)) svcSelect.add(new Option(v, v), svcSelect.options.length - 1);
-    svcSelect.value = v;
-  }
-  if (d && docSelect) docSelect.value = d.dataset.doc;
+  if (s) setPick(s.dataset.svc, true);
+  if (d) { prefer = Object.keys(PEOPLE).find(k => PEOPLE[k] === d.dataset.doc) || ''; pickText(); }
 });
-
-// слоти (демо)
-const submit = document.querySelector('#bookForm button[type=submit]');
-document.querySelectorAll('.slot').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.slot').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
-  submit.querySelector('.bt').textContent = T('Записатися на ', 'Book for ') + b.textContent;
+// один візит / різні дні — один варіант; коли зручно — кілька, «Будь-коли» знімає решту
+const setOn = (b, on) => { b.classList.toggle('on', on); b.setAttribute(b.getAttribute('role') === 'radio' ? 'aria-checked' : 'aria-pressed', on); };
+const modes = [...document.querySelectorAll('#visitMode .slot')], whens = [...document.querySelectorAll('#when .slot')], any = whens.find(b => 'any' in b.dataset);
+modes.forEach(b => b.onclick = () => modes.forEach(x => setOn(x, x === b)));
+whens.forEach(b => b.onclick = () => {
+  if (b === any) return whens.forEach(x => setOn(x, x === any));
+  setOn(b, !b.classList.contains('on')); setOn(any, !whens.some(x => x !== any && x.classList.contains('on')));
 });
-document.getElementById('bookForm').onsubmit = e => { e.preventDefault(); submit.querySelector('.bt').textContent = T('Заявку надіслано ✓ (демо)', 'Request sent ✓ (demo)'); };
+form.onsubmit = e => {
+  e.preventDefault();
+  const err = form.querySelector('.form-err');
+  const bad = !picked.children.length ? [pickBtn, T('Оберіть хоча б одну процедуру', 'Choose at least one treatment')]
+    : form.phone.value.replace(/\D/g, '').length < 10 ? [form.phone, T('Вкажіть номер телефону', 'Enter your phone number')]
+    : !form.consent.checked ? [form.consent, T('Потрібна згода на обробку даних', 'Please agree to data processing')] : null;
+  err.hidden = !bad; if (bad) { err.textContent = bad[1]; bad[0].focus(); return; }
+  form.querySelector('[type=submit] .bt').textContent = T('Заявку надіслано ✓ (демо)', 'Request sent ✓ (demo)');
+};
 
 // підписи зон: точки задані в пікселях фото (data-px/py) і перераховуються під object-fit:cover
 const heroImg = document.querySelector('.hero-frame>canvas, .hero-frame>img');
@@ -845,11 +894,12 @@ document.querySelectorAll('video.hero-mob, video.dir-video, video.ab-video, vide
 
 // Свій дропдаун у формі запису (лише миша/тачпад; на телефоні лишається системний вибір — там він зручніший).
 // Справжній <select> лишається у формі (значення й подія change — як раніше), список — у стилі сайту, з клавіатурою
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('#bookForm .field select').forEach(sel => {
+function makeDD(sel) {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const box = document.createElement('div'); box.className = 'dd';
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'dd-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span></span><i aria-hidden="true"></i>';
-  const list = document.createElement('ul'); list.className = 'dd-list'; list.setAttribute('role', 'listbox'); list.id = sel.id + '-list'; btn.setAttribute('aria-controls', list.id);
+  const list = document.createElement('ul'); list.className = 'dd-list'; list.setAttribute('role', 'listbox'); if (sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
   sel.before(box); box.append(btn, list, sel); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
   let hl = -1;
   const build = () => { list.innerHTML = ''; [...sel.options].forEach((o, i) => { const li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = o.textContent; li.setAttribute('aria-selected', i === sel.selectedIndex); li.onclick = e => { e.preventDefault(); pick(i); }; /* список у <label>: без preventDefault клік доходить до кнопки й відкриває список знову */ li.onmousemove = () => mark(i); list.appendChild(li); }); btn.firstChild.textContent = sel.options[sel.selectedIndex].textContent; };
@@ -865,8 +915,12 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelect
     else if ((e.key === 'Enter' || e.key === ' ') && isOpen) { e.preventDefault(); pick(hl); }
     else if (e.key === 'Escape' || e.key === 'Tab') close();
   };
-  document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
   sel.addEventListener('change', build);
   build();
+}
+// клік повз список — закрити
+document.addEventListener('click', e => {
+  document.querySelectorAll('.dd.open').forEach(d => { if (!d.contains(e.target)) d === pick ? pickOpen(false) : d.dispatchEvent(new Event('dd-close')); });
 });
+pickText();
 

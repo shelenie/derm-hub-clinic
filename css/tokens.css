@@ -10,6 +10,8 @@
   --red-d:#A51F25;      --red-d-rgb:165,31,37;       /* темніший червоний: наведення, дрібний червоний текст */
   --red-light:#E2474C;  --red-light-rgb:226,71,76;   /* світлий червоний: лише курсор і точки на обличчі */
   --ink:#1C1C1C;        --ink-rgb:28,28,28;          /* основний текст */
+  --ink-hover:#3A3330;   /* темна картка під курсором */
+  --ul-in:1px;   /* підкреслення активного пункту: наскільки коротше за слово з кожного боку */
   --ink2:#55504C;                                     /* другорядний текст */
   --ink3:#6F6965;                                     /* підписи, мітки, неактивне */
   --stone:#B9AFA8;      --stone-rgb:185,175,168;     /* сіро-бежевий: заглушки під фото, тонкі елементи */
@@ -23,6 +25,13 @@
   --brown:#2B2523;      --brown-rgb:43,37,35;        /* темний фон секцій */
   --brown-2:#3A2D29;    --brown-2-rgb:58,45,41;      /* світліший темний */
   --line:rgba(var(--ink-rgb),.12);                    /* лінії-розділювачі */
+  --vline:var(--line);  --vline-h:28px;  --vline-on-dark:rgba(var(--white-rgb),.3);   /* коротка вертикальна риска: шапка, картки обладнання */
+
+  /* ── Стрілка: одна на весь сайт, міняти тут ────────────────────── */
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+
+  /* ── Кнопки й лічильник: одна висота; коло = висота − 10px ─────── */
+  --pill-h:48px; --pill-h-s:42px;
 
   /* ── Шрифти ────────────────────────────────────────────────────── */
   --sans:'Montserrat',system-ui,sans-serif;          /* основний: текст, заголовки, кнопки */
@@ -64,12 +73,14 @@
 
   /* ── Сітка і шапка ─────────────────────────────────────────────── */
   --pad:clamp(20px,3.4vw,64px);   /* поля сторінки */
-  --gut:clamp(16px,1.6vw,32px);   /* проміжок між колонками */
+  --star:var(--red);   /* зірки у відгуках */
+  --star-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L10 15.1 4.6 18l1.1-6.1L1.2 7.6l6.1-.8z'/%3E%3C/svg%3E");
+  --gut:clamp(12px,1.1vw,20px);   /* проміжок між колонками */
   --head:72px;                    /* висота шапки */
   --hp:clamp(36px,3.4vw,64px);
 
   /* ── Ритм відступів (урок 14: усе кратне 8) ────────────────────────────────────────────── */
-  --space-section:120px;   /* між секціями */
+  --space-section:144px;   /* між секціями */
   --space-inner:var(--space-section);        /* внутрішні поля секцій з власним фоном */
   --space-head:48px;         /* від заголовка секції до вмісту */
   --space-label:16px;      /* від мітки до заголовка */
@@ -87,9 +98,9 @@
 
 /* Планшет */
 @media (max-width:900px){
-  :root{--pad:clamp(20px,4vw,40px);--space-section:96px;--space-head:40px}
+  :root{--pad:clamp(20px,4vw,40px);--space-section:112px;--space-head:40px}
 }
 /* Телефон */
 @media (max-width:640px){
-  :root{--pad:18px;--space-section:80px;--space-head:32px;--space-track:32px;--r-xl:32px;--r-l:28px;--r-m:24px}
+  :root{--pad:18px;--space-section:96px;--space-head:32px;--space-track:32px;--r-xl:32px;--r-l:28px;--r-m:24px}
 }

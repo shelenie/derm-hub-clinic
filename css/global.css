@@ -23,7 +23,7 @@
 
 /* ── 3. Малі підзаголовки «( … )» ────────────────────────────────── */
 .eyebrow,.b-k,.fb-h,.fc-tag,.sec-head .eyebrow{display:block;margin:0;font-family:var(--sans);font-weight:var(--fw-regular);font-style:normal;line-height:1.4;text-transform:uppercase;color:var(--label-c)}
-.hero-text .eyebrow,.hero-glass .eyebrow,.booking .eyebrow,.b-red .b-k,.ab-glass .b-k,.ab-glass .eyebrow,.on-dark .eyebrow{color:var(--label-c-on-dark)}
+.hero-text .eyebrow,.hero-glass .eyebrow,.booking .eyebrow,.b-red .b-k,.on-dark .eyebrow{color:var(--label-c-on-dark)}
 .sec-head .eyebrow{margin-bottom:16px}
 
 /* ── 4. Заголовки й текст ────────────────────────────────────────── */
@@ -37,17 +37,13 @@
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:54px;padding:16px 24px;
   font:inherit;font-weight:var(--fw-medium);line-height:1.2;text-decoration:none;cursor:pointer;border:1px solid transparent;
   transition:background .25s,color .25s,border-color .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
-.btn-sm,.head .btn,.svc.photo .glass .btn{min-height:46px;padding:12px 20px;font-size:var(--fs-small);border-radius:var(--r-btn-sm)}
+.btn-sm,.head .btn{min-height:46px;padding:12px 20px;font-size:var(--fs-small);border-radius:var(--r-btn-sm)}
 
 .btn-red{background:var(--red);color:var(--white)}.btn-red:hover{background:var(--red-d)}
 
 .btn-white{background:var(--white);color:var(--ink)}.btn-white:hover{background:var(--cream)}
 
 .btn-line{border-color:var(--line);color:var(--ink);background:transparent}.btn-line:hover{border-color:var(--ink)}
-.btn .ar{flex:none;width:18px;height:18px;margin-right:-4px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.btn-sm .ar{width:16px;height:16px}
-.btn-arrow:hover .ar{transform:translateX(4px)}
-.btn-arrow:hover .ar-out{transform:translate(3px,-3px)}
 .chip,.more-btn{border-radius:18px}
 
 /* ── 6. Скло ─────────────────────────────────────────────────────── */
@@ -55,24 +51,17 @@
 .glass{-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-light-border);box-shadow:var(--glass-hl),0 10px 30px rgba(var(--black-rgb),.12)}
 .glass-light{background:rgba(var(--white-rgb),.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(var(--white-rgb),.9)}
 /* темне — на темних фото (запис, «Про клініку») */
-.glass-dark,.ab-glass{background:var(--glass-dark-bg);-webkit-backdrop-filter:blur(28px) saturate(115%);backdrop-filter:blur(28px) saturate(115%);
+.glass-dark{background:var(--glass-dark-bg);-webkit-backdrop-filter:blur(28px) saturate(115%);backdrop-filter:blur(28px) saturate(115%);
   border:1px solid var(--glass-dark-border);box-shadow:var(--glass-hl),0 24px 70px rgba(var(--black-rgb),.28)}
 
 /* ── 7. Пігулки-теги ─────────────────────────────────────────────── */
 
-.ab-treat .tags li{padding:8px 16px;font-size:var(--fs-small);color:var(--white);background:rgba(var(--white-rgb),.1);border:1px solid rgba(var(--white-rgb),.26)}
 
 /* кнопка в хіро: при наведенні — акцентний червоний */
 .btn-pop:hover{background:var(--red);color:var(--white);transform:scale(1.05)}
 
-/* стрілка на кнопках запису — та сама лінія з шевроном, що в хіро */
-.btn .ln{position:relative;flex:none;width:26px;height:1px;background:currentColor;margin-left:4px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.btn .ln::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
-.btn:hover .ln{transform:translateX(6px)}
 /* ховери: світла контурна кнопка заливається темним */
 .btn-line:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
-.rvx-foot .btn{background:rgba(var(--white-rgb),.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(var(--white-rgb),.9);color:var(--ink)}
-.rvx-foot .btn:hover{background:var(--white);border-color:var(--white);color:var(--ink)}
 .btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.rbtn:focus-visible,.slot:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* футер: повітря над «( Розділи )» */
@@ -82,20 +71,21 @@
 @media (hover:hover) and (pointer:fine){
   html.has-cur, html.has-cur *{cursor:none}
   html.has-cur input:not([type=checkbox]):not([type=radio]), html.has-cur textarea{cursor:text}
-  .cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  .cur{position:fixed;inset:0 auto auto 0;padding:0;overflow:visible;z-index:9999;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
     border:1px solid var(--white);background:rgba(var(--white-rgb),.25);box-shadow:0 0 0 1px rgba(var(--black-rgb),.18),0 1px 6px rgba(var(--black-rgb),.25);
     transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .2s;will-change:transform}
   .cur::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--white);transition:background .25s}
   .cur.act{width:16px;height:16px;margin:-8px 0 0 -8px;border-color:var(--red-light);background:rgba(var(--red-light-rgb),.3);box-shadow:none;animation:curPulse 1.6s ease-out infinite}
   .cur.act::before{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red-light)}
+  /* у вікнах тло світле — курсор червоний, щоб його було видно */
+  html.modal-open .cur{border-color:var(--red);background:rgba(var(--red-rgb),.14);box-shadow:none}html.modal-open .cur::before{background:var(--red)}
   .cur.off{opacity:0}
   @keyframes curPulse{0%{box-shadow:0 0 0 0 rgba(var(--white-rgb),.75),0 0 0 0 rgba(var(--red-light-rgb),.35)}100%{box-shadow:0 0 0 20px rgba(var(--white-rgb),0),0 0 0 20px rgba(var(--red-light-rgb),0)}}
 }
 
 /* ── Піраміда догляду (Про клініку) ── */
 .ab-pyr{display:grid;gap:clamp(32px,4vw,80px);align-items:center;}
-.pyr-copy .h-l{margin:16px 0 16px}
-.pyr-copy .muted{max-width:30em;margin:0}
+.pyr-copy .h-l{margin:16px 0 0}
 @media (max-width:900px){
   .ab-pyr{grid-template-columns:1fr}
 }
@@ -113,20 +103,14 @@
 
 /* Про клініку: фон темніший і трохи засклений; панель з текстом — без картки
    варіант 2 (?ab=2): обидві панелі без карток */
-.ab-stage::before{-webkit-backdrop-filter:blur(6px);}
-.ab-main{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-left:0}
-.ab-main h2,.ab-main .ab-lead{text-shadow:0 1px 14px rgba(var(--black-rgb),.3)}
-@media (max-width:900px){.ab-main{padding-inline:0}}
+
 /* піраміда: місце зліва під плашки, що розкриваються, — щоб не наїжджали на текст */
 
 /* Про клініку: спокійніший фон — приглушені квіти, щоб червоним лишалась лише кнопка */
-.ab-stage::before{-webkit-backdrop-filter:blur(8px) saturate(45%);}
+
 
 /* Про клініку: трохи світліше і більше повітря між блоками тексту */
-.ab-stage::before{-webkit-backdrop-filter:blur(8px) saturate(65%);}
-.ab-lead{margin-bottom:clamp(20px,3.6vh,44px)}
-.ab-main .btn{margin-top:clamp(20px,3.6vh,44px)}
-.ab-stage::before{-webkit-backdrop-filter:blur(8px) saturate(80%);}
+
 
 /* піраміда: однаковий відступ під останнім рядком у кожному ярусі */
 
@@ -138,12 +122,12 @@
 /* назви ярусів — як мітки по сайту («Ліцензія», «Діагностика родимок») */
 /* поява: яруси виростають знизу догори, потім підсвічується ярус 1 */
 
-#care-plan .pyr-copy .muted{text-wrap:balance}
+#care-plan .pyr-copy .muted,.ab-docs .sec-head .muted,#equipment .sec-head .muted{max-width:480px}
+@media (max-width:700px){.sec-head .muted{text-wrap:pretty}.sec-head .muted br{display:none}}
+@media (min-width:1401px),(max-width:700px){#care-plan .pyr-copy .muted{text-wrap:pretty}#care-plan .pyr-copy .muted br{display:none}}
 
 /* Про клініку: фон — відео процедури (заставка, поки вантажиться / на телефоні) */
-.ab-stage{background:var(--brown) url(../img/about-poster.jpg) center 40%/cover}
-.ab-video{position:absolute;z-index:-2;object-fit:cover;object-position:center 40%;border-radius:inherit;pointer-events:none}
-.ab-stage::before{background:linear-gradient(180deg,rgba(var(--dark-rgb),.5),rgba(var(--dark-rgb),.66));-webkit-backdrop-filter:blur(3px) saturate(90%);backdrop-filter:blur(3px) saturate(90%)}
+
 
 /* запис: фон — квіти, що були в «Про клініку» */
 .booking::before{background:url(../img/bg-about.jpg) center 40%/cover}
@@ -153,37 +137,38 @@
 @media (prefers-reduced-motion:reduce){#care-plan:not(.cp-in) .pyr-copy{opacity:1;transform:none}}
 
 /* ════ «До і після» — окрема секція ════ */
-#reviews .rvx{margin-top:0}
 .ba-sec{display:block}
 /* шапка в один рядок: заголовок зліва, фільтри-вкладки і стрілки справа */
 .res-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-bottom:var(--space-head)}
 .res-top .h-l{margin:16px 0 0}
 .res-ctrl{display:flex;align-items:center;gap:clamp(20px,3vw,48px)}
 .ba-sec .chips{display:flex;gap:clamp(16px,2vw,32px);flex-wrap:wrap}
-.ba-sec .chip{padding:8px 0;border:0;border-bottom:1px solid transparent;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
-  text-transform:uppercase;color:var(--ink3);transition:color .25s,border-color .25s}
-.ba-sec .chip:hover{color:var(--ink);border-color:transparent}
-.ba-sec .chip.on{background:none;color:var(--ink);border-bottom-color:var(--red)}
-.ba-sec .rail-nav{display:flex;gap:8px}
-.res-foot{display:flex;gap:clamp(20px,3vw,48px);}
-.res-foot .rail-bar{flex:1;}
-.res-foot .btn{flex:none}
-@media (max-width:700px){.res-ctrl{justify-content:space-between}.res-foot{flex-direction:column;}.res-foot .btn{align-self:flex-start}}
+.ba-sec .chip{position:relative;padding:8px 0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  text-transform:uppercase;color:var(--ink3);transition:color .25s}
+.ba-sec .chip:hover{color:var(--ink)}
+.ba-sec .chip.on{background:none;color:var(--ink)}
+@media (max-width:700px){.res-ctrl{justify-content:space-between}}
 
 /* фон — кремовий фон сайту, без картинки */
 html.ba-b .ba-sec{padding-block:calc(var(--space-section) / 2)}
-html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--black-rgb),.02),0 14px 40px rgba(var(--brown-2-rgb),.06)}
+/* біла картка з тонкою рамкою */
+html.ba-b .ba-sec .case{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--white);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ba-sec .case .ba.ba{width:100%;height:auto;aspect-ratio:1;border-radius:0;overflow:hidden;background:var(--cream-200)}
+.ba-sec .ba-v>img{width:100%!important;height:100%!important;object-fit:cover}
+.ba-sec .ba .half{position:absolute;inset:0 50% 0 0;padding:0;border-radius:0;overflow:hidden;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ba-sec .ba .half+.half{inset:0 0 0 50%}
+.ba-sec .ba .half img{position:absolute;top:0;left:50%;width:auto!important;height:101%!important;max-width:none;transform:translateX(-25%)}
+.ba-sec .ba .half+.half img{transform:translateX(-75%)}
+.ba-sec .case .case-cap{padding:16px 18px 20px;min-height:0}
+.ba-sec .case[hidden]{display:none!important}
 
 /* запис: лівий блок вужчий */
 @media (min-width:901px){
   .book-text{max-width:32em}
 }
 /* відео в «Про клініку»: без смуги по краю — трохи більше за секцію й обрізане по її заокругленню */
-.ab-video{inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);border-radius:0;clip-path:inset(8px round var(--r-xl))}
 
-/* «До і після»: картки не тягнуться до найвищої в стрічці; підпис має однакову мінімальну висоту */
 
-.ba-sec .case-cap{min-height:calc(16px * 1.25 + 3px + 13px * 1.5 * 2 + 34px)}
 
 /* ── одна відстань «мітка ( … ) → заголовок» по всьому сайту ── */
 
@@ -191,8 +176,6 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 .booking .eyebrow,.hero-glass .eyebrow,.hero-text .eyebrow{margin-bottom:0}
 :is(.eyebrow,.fc-tag) + :is(h1,h2,.h-xl,.h-l,.h-m){margin-top:var(--space-label)}
 .fc-hd{gap:var(--space-label)}
-.ab-main .eyebrow + h2{margin-top:calc(var(--space-label) - clamp(18px,2.4vh,30px))}
-.rvx-head .eyebrow + h2{margin-top:0}
 .fc-hd{gap:0}
 /* to-top — загальний радіус кнопок */
 .to-top{border-radius:var(--r-btn)}
@@ -206,16 +189,9 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 
 /* заокруглення: кнопки й дрібні елементи — повністю круглі (pill / коло) */
 
-.btn,.head-cta,.hg-link,.chip,.more-btn,.map-open,.field select,.field input{border-radius:var(--r-pill)}
-.head .langs{border-radius:var(--r-pill)}
-.head .langs::before{border-radius:var(--r-pill)}
+.btn,.head-cta,.chip,.more-btn,.map-open,.field select,.field input{border-radius:var(--r-pill)}
 .to-top,.pol-x{border-radius:50%}
 /* трек прокрутки під стрічками — однаковий відступ від карток по всьому сайту */
-
-.rail-bar{margin-top:var(--space-track)}
-.res-foot{margin-top:calc(var(--space-track) - 5px);align-items:flex-start}
-@media (min-width:701px){.res-foot .btn{translate:0 -50%}}
-.res-foot .rail-bar{margin:0}
 /* карта: векторна OpenFreeMap у кольорах сайту */
 .map-gl{z-index:1;transition:opacity .6s ease;pointer-events:none}
 .map.gl-on .map-gl{opacity:1}
@@ -227,10 +203,7 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 @media (prefers-reduced-motion:reduce){.map-pin i{animation:none}}
 .map-attr{position:absolute;left:14px;bottom:10px;z-index:2;font-size:10px;line-height:1.3;color:rgba(var(--brown-2-rgb),.6);pointer-events:none}
 .map-pin span{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:8px 12px;border-radius:var(--r-pill);background:var(--red);color:var(--white);font:500 13px/1 var(--sans);letter-spacing:.02em;box-shadow:0 6px 18px rgba(var(--red-d-rgb),.25)}
-/* «Лікуємо»: картка по висоті вмісту, по центру лівої колонки */
-@media (min-width:901px){.ab-treat{align-self:center}}
 /* «Популярні процедури»: більше повітря над треком */
-.dirs-row + .rail-bar{margin-top:calc(var(--space-track) + clamp(24px,3.4vh,40px))}
 .map .map-gl{position:absolute;inset:0;width:100%;height:100%}
 /* «Не знаєте, що обрати?» — тепла темна картка з фото лікаря */
 .svc.svc-cta{position:relative;isolation:isolate;overflow:hidden;color:var(--white);background:radial-gradient(120% 140% at 0% 100%,var(--brown-2) 0%,rgba(var(--brown-2-rgb),0) 55%),linear-gradient(135deg,var(--brown) 0%,var(--brown-2) 60%,var(--brown-2) 100%)}
@@ -241,12 +214,6 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 .svc-cta:hover .cta-doc{transform:scale(1.04)}
 .svc.svc-cta:hover{filter:none}
 .svc-cta:not(.wide) .cta-doc{-webkit-mask-image:linear-gradient(180deg,var(--black) 0%,var(--black) 30%,transparent 78%);}
-
-/* «Про клініку»: вища секція — більше видно відео; картка «Лікуємо» вужча */
-@media (min-width:901px){
-  .ab-stage{min-height:min(100svh,1000px);padding-block:clamp(72px,12vh,140px);}
-}
-.svc-cta:not(.wide) .cta-more{display:none}
 .svc-cta .cta-txt{position:relative}
 .svc-cta .cta-txt p{margin-top:clamp(8px,1.4vh,16px);max-width:24em;line-height:1.55;color:rgba(var(--white-rgb),.78)}
 .svc-cta.wide .cta-txt h3{max-width:13em}
@@ -254,8 +221,7 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 /* картка-підказка: фото на весь фон + темний градієнт під текст (без маски) */
 .svc-cta .cta-doc,.svc-cta.wide .cta-doc,.svc-cta:not(.wide) .cta-doc{inset:0;right:auto;bottom:auto;width:100%;height:100%;max-width:none;z-index:-2;opacity:1;-webkit-mask-image:none;mask-image:none;object-fit:cover}
 .svc.svc-cta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--dark-rgb),.94) 0%,rgba(var(--dark-rgb),.82) 38%,rgba(var(--dark-rgb),.25) 72%,rgba(var(--dark-rgb),.05) 100%)}
-.svc.svc-cta:not(.wide)::after{background:linear-gradient(180deg,rgba(var(--dark-rgb),.2) 0%,rgba(var(--dark-rgb),.55) 40%,rgba(var(--dark-rgb),.93) 75%)}
-.svc-cta:not(.wide) .cta-txt p{display:none}
+.svc.svc-cta:not(.wide)::after{background:linear-gradient(180deg,rgba(var(--dark-rgb),.45) 0%,rgba(var(--dark-rgb),.72) 40%,rgba(var(--dark-rgb),.93) 78%)}
 /* ===== МОБІЛКА (≤700) ===== */
 @media (max-width:700px){
   /* вкладки послуг — один рядок зі свайпом */
@@ -266,10 +232,6 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
   .res-top{flex-direction:column;align-items:stretch;gap:16px}
   .res-ctrl{width:100%}
   .ba-sec .chips{flex-wrap:nowrap;gap:24px}
-  .ba-sec .rail-nav{display:none}
-  .res-foot{gap:24px}
-  .res-foot .rail-bar{flex:none;width:100%}
-  .res-foot .btn{translate:none}
   /* контакти: емблема не налазить на заголовок */
   
 }
@@ -279,8 +241,6 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 /* без підпису OpenStreetMap на карті (усі версії) */
 .map-attr{display:none}
 .eb-m{display:none}
-.team-bar{display:none}
-@media (max-width:700px){.team-bar{display:block;margin-top:calc(var(--space-track) - 5px)}}
 
 @media (max-width:640px){
   /* хіро: відео ще більше й правіше (ліве крило носа за краєм), голова під меню; усі тексти — ліворуч від обличчя на склі з розмиттям */
@@ -297,36 +257,15 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
   .hero-glass .hero-cta{gap:8px}
   .hero-glass .hero-cta .btn{padding:16px 12px;font-size:15px}
   /* друга кнопка — скло з розмиттям */
-  .hero-glass .hg-link{padding:0 16px;gap:12px;background:rgba(var(--white-rgb),.14);border-color:rgba(var(--white-rgb),.4);-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}
-  .hero-glass .hg-link i,.hero-glass .hg-link:hover i{width:26px}
   /* верхня кнопка — акцентна */
   .hero-glass .btn-pop,.hero-glass .btn-pop:hover{background:var(--red);color:var(--white);border-color:var(--red)}
 }
 @media (max-width:700px){
-  .dirs-row + .rail-bar{margin-top:calc(var(--space-track) - 5px)}
-  /* популярні: Біорепарація (відео) перша, Ботулінотерапія — на її місці */
-  .dirs-row .dir:nth-child(3){order:1}.dirs-row .dir:nth-child(2){order:2}.dirs-row .dir:nth-child(1){order:3}.dirs-row .dir:nth-child(n+4){order:4}
   /* відгуки — свайп убік; фон секції видно, як на комп'ютері */
   #reviews.frost::after{background:linear-gradient(180deg,rgba(var(--cream-50-rgb),.35),rgba(var(--cream-50-rgb),.12) 40%,rgba(var(--cream-50-rgb),.25))}
-  .rvx{background:rgba(var(--white-rgb),.09);-webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%);box-shadow:none;border-color:rgba(var(--white-rgb),.45)}
-  .rvx-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;gap:8px;margin-inline:-16px;padding:0 16px 8px;border-radius:0;background:none;border:0;box-shadow:none;scrollbar-width:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .rvx-grid::-webkit-scrollbar{display:none}
-  .rvx-grid .rvq,.rvx-grid .rvq-more,.rvx-grid .rvq:nth-child(n+5):not(.rvq-more){display:flex;scroll-snap-align:start;border:1px solid rgba(var(--white-rgb),.8)!important;border-radius:22px;background:rgba(var(--white-rgb),.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .rvx-more{display:none}
-  /* прайс: фото вкладки — кадр під сюжет, підпис компактно внизу */
-  .panel .svc.photo{min-height:0;aspect-ratio:4/5}
-  .svc.photo .glass{left:10px;right:10px;bottom:10px;padding:16px 16px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  
-  .svc.photo .glass .btn{margin:0;flex:none}
-  .panel[data-panel=care] .svc.photo img{object-position:50% 22%!important}
-  .panel[data-panel=inj] .svc.photo img{object-position:50% 20%!important}
-  .panel[data-panel=laser] .svc.photo img{object-position:50% 62%!important}
-  .panel[data-panel=derm] .svc.photo img{object-position:50% 24%!important}
-  .panel[data-panel=hair] .svc.photo img{object-position:60% 40%!important}
-  .panel[data-panel=body] .svc.photo img{object-position:40% 60%!important}
   /* картка-підказка: вища, сюжет у середині, текст на затемненні */
   .panel .svc-cta{display:flex;justify-content:space-between}
-  .svc.svc-cta::after,.svc.svc-cta:not(.wide)::after{background:linear-gradient(180deg,rgba(var(--dark-rgb),.85) 0%,rgba(var(--dark-rgb),.35) 34%,rgba(var(--dark-rgb),.1) 55%,rgba(var(--dark-rgb),.75) 100%)}
+  .svc.svc-cta::after,.svc.svc-cta:not(.wide)::after{background:linear-gradient(180deg,rgba(var(--dark-rgb),.45) 0%,rgba(var(--dark-rgb),.74) 36%,rgba(var(--dark-rgb),.92) 80%)}
   .panel[data-panel=inj] .cta-doc{object-position:50% 55%!important}
   .panel[data-panel=laser] .cta-doc{object-position:50% 45%!important}
   .panel[data-panel=derm] .cta-doc{object-position:50% 50%!important}
@@ -341,16 +280,12 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
   /* план догляду: текст одразу, яруси швидше */
   #care-plan:not(.cp-in) .pyr-copy{opacity:1;transform:none}
   /* піраміда: зменшена оригінальна форма з назвами ярусів, пояснення — списком під нею */
-  .ab-lead{margin-top:32px}
-  
-  .res-foot{margin-top:32px}
-  .ab-facts{row-gap:36px}
+
   /* лікарі — відступ зліва при свайпі */
   
   .team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) 8px;scrollbar-width:none}
   .team::-webkit-scrollbar{display:none}
   .team .doc{height:auto;aspect-ratio:3/4;scroll-snap-align:start;transition:opacity .3s}
-  .rvx-grid .rvq{transition:opacity .3s}
   /* запис: вужчий блок з кроками, форма — як була */
   .book-text{padding-inline:8px}
   /* контакти: «Контакти» → заголовок; емблема — під заголовком праворуч, над лінією (масштаб .66: 172px → 114px, тому низ -58px) */
@@ -367,9 +302,6 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 }
 /* меню на телефоні/планшеті: перемикач мови всередині, більше повітря */
 @media (max-width:900px){
-  .head .head-r>.langs{display:none}
-  .head .mnav .langs{display:grid;align-self:flex-start;margin:24px 0 4px}
-  .head .mnav .langs button{padding:8px 16px;font-size:var(--fs-label)}
   .mnav .mnav-tel{padding:16px 0 4px}
   .mnav .btn,.mnav .btn:hover{margin-top:24px;color:var(--white)}
   .mnav{padding-bottom:28px}
@@ -402,14 +334,8 @@ html.ba-b .ba-sec .case{background:var(--white);box-shadow:0 1px 0 rgba(var(--bl
 /* хіро на телефоні: без підзаголовка (перенесено в заголовок «Про клініку») */
 
 /* відгуки: лінія прокрутки над кнопкою (лише телефон) */
-.rvx-bar{display:none}
 @media (max-width:700px){
-  .rvx-bar{display:block;margin-top:calc(var(--space-track) - 5px)}
-  .rvx-bar + .rvx-foot{margin-top:24px}
-  /* до/після: підпис без запасу на другий рядок лікаря — без зайвої порожнечі під карткою */
-  .ba-sec .case-cap{min-height:0;}
-  
-  
+
 }
 @media (max-width:640px){.hero-glass .slogan-m .nw{display:block;white-space:nowrap}}
 
@@ -445,78 +371,47 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   .cpa-rail{left:8px;right:auto;top:10px;bottom:10px;width:1px;height:auto;display:flex;flex-direction:column;justify-content:space-around;background:linear-gradient(180deg,var(--line),var(--red))}
   .cpa-rail i{margin:0 0 0 -4px}
 }
-/* «Про клініку»: акцент в заголовку й повітря над текстом — і на комп’ютері */
 
-@media (min-width:701px){.ab-main .ab-lead{margin-top:clamp(24px,3vh,40px)}}
-
-/* сходинки: реакція на наведення (комп’ютер) */
-@media (hover:hover) and (min-width:701px){
-  .cpa.done .cpa-step{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s,background .45s}
-  .cpa.done .cpa-step:hover{transform:translateY(-10px);box-shadow:0 28px 56px rgba(var(--brown-rgb),.14);border-color:rgba(var(--red-rgb),.35)}
-  .cpa-n,.cpa-ic,.cpa-step em{transition:transform .45s cubic-bezier(.2,.7,.2,1),stroke .35s,background .35s,color .35s}
-  .cpa-step:hover .cpa-n{transform:scale(1.12) translateX(2px)}
-  .cpa-step:hover .cpa-ic{stroke:var(--red)}
-  .cpa-step:hover em{background:var(--red);color:var(--white)}
-  .cpa-rail i{transition:background .35s,transform .35s}
-  .cpa:has(.cpa-step:nth-of-type(1):hover) .cpa-rail i:nth-child(1){background:var(--red);transform:scale(1.5)}
-  .cpa:has(.cpa-step:nth-of-type(2):hover) .cpa-rail i:nth-child(2){background:var(--red);transform:scale(1.5)}
-  .cpa:has(.cpa-step:nth-of-type(3):hover) .cpa-rail i:nth-child(3){background:var(--red);transform:scale(1.5)}
-  .cpa:has(.cpa-step:nth-of-type(4):hover) .cpa-rail i:nth-child(4){background:var(--red);transform:scale(1.5)}
-  .cpa:has(.cpa-step:nth-of-type(5):hover) .cpa-rail i:nth-child(5){background:var(--red);transform:scale(1.5)}
-}
+/* сходинки: по черзі оживають самі, коли їх видно повністю (клас .on ставить JS), і від наведення */
+.cpa.done .cpa-step{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,border-color .5s}
+.cpa-n,.cpa-ic,.cpa-step em,.cpa-rail i{transition:transform .4s cubic-bezier(.2,.7,.2,1),stroke .3s,background .3s,color .3s}
+.cpa-n{transform-origin:0 50%}
+.cpa.done .cpa-step.on{box-shadow:0 28px 56px rgba(var(--brown-rgb),.14);border-color:rgba(var(--red-rgb),.35)}
+.cpa-step.on .cpa-n{transform:scale(1.12)}.cpa-step.on .cpa-ic{stroke:var(--red)}
+.cpa-step.cpa-step.on em{background:var(--red);color:var(--white)}
+.cpa-rail i.on{background:var(--red);transform:scale(1.5)}
+@media (min-width:901px){.cpa.done .cpa-step.on{transform:translateY(-10px)}}
 
 @media (max-width:700px){
   /* каруселі: однакова ширина карток (до/після, відгуки, лікарі) */
-  #results .res-row>*,.rvx-grid .rvq,.rvx-grid .rvq-more,.rvx-grid .rvq:nth-child(n+5):not(.rvq-more),.team .doc{flex:none;width:min(82vw,380px)!important;max-width:none}
-  .ba-sec .res-row,.rvx-grid,.team{scroll-padding-inline:var(--pad)}
+  #results .res-row>*,.team .doc{flex:none;width:min(82vw,380px)!important;max-width:none}
+  .ba-sec .res-row,.team{scroll-padding-inline:var(--pad)}
   /* кроки догляду: більше повітря під заголовком і над кроками */
-  #care-plan .pyr-copy .muted{margin-bottom:12px}
-  
-}
-/* десктоп: «Лікуємо» менш розмита; червоний акцент у «Про клініку» світліший — читається на відео (як у хіро) */
-@media (min-width:701px){.ab-glass.ab-treat{-webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%)}}
-
-@media (max-width:700px){
-  /* лінії під каруселями: йдуть за пальцем без запізнення й не вилітають при пружинці iOS */
-  .rail-bar i,.team-bar i{transition:none;will-change:transform}
-}
-
-@media (max-width:700px){
-  /* план догляду: зверху такий самий відступ, як знизу (112px); більше повітря під заголовком */
-  #care-plan .ab-pyr{margin-top:68px}
-  #care-plan .cpa{margin-top:64px}
-  .ab-main{padding-bottom:48px}
-  /* форма запису: скло розмите одразу (прозорість батька вимикала blur до кінця появи) */
   
 }
 
-@media (min-width:701px){
-  /* план догляду: прибрали зайвий відступ над сходинками */
-  section#care-plan>.ab-pyr{margin-top:40px}
-}
 
 /* план догляду: більше повітря між заголовком «Кроки догляду» і текстом */
-#care-plan .pyr-copy h2{margin-bottom:44px}
-@media (max-width:700px){#care-plan .pyr-copy h2{margin-bottom:32px}}
 
-/* план догляду: на ноутбуках 13–15" сходинкам більше ширини (текст і плашки не вилазять) */
-@media (min-width:901px){
-  #care-plan .ab-pyr{grid-template-columns:minmax(0,clamp(300px,24vw,440px)) minmax(0,1fr);column-gap:clamp(48px,5vw,112px)}
-  #care-plan .pyr-copy{max-width:none}
-}
-@media (min-width:901px) and (max-width:1400px){
-  #care-plan .ab-pyr{grid-template-columns:minmax(0,1fr)}
+/* план догляду: заголовок ліворуч, підзаголовок праворуч (як у «Лікарях»), під ними сходинки — праворуч, у своїй ширині */
+#care-plan .ab-pyr{display:block}
+@media (min-width:901px){.cpa-step{height:calc(344px + var(--i) * 34px)}}
+/* широкий екран: дві колонки — заголовок з підзаголовком ліворуч, вищі сходинки праворуч */
+@media (min-width:1401px){
+  #care-plan .ab-pyr{display:grid;grid-template-columns:clamp(300px,22vw,400px) minmax(0,1fr);gap:clamp(48px,4vw,88px);align-items:start}
+  #care-plan .pyr-copy{display:block;margin:0}
+  #care-plan .pyr-copy .muted{margin-top:28px}
+  #care-plan .cpa{margin-top:var(--space-head)}
+  .cpa-step{height:calc(clamp(370px,24vw,440px) + var(--i) * 40px)}
 }
 .cpa-body>span,.cpa-step b{overflow-wrap:anywhere}
 
 /* популярні процедури: горизонтальний скрол прилиплої секції (≥701px, вмикає JS класом .hx) */
-.dirs.hx .dirs-pin{position:sticky;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);overflow:clip}
-.dirs.hx .dirs-row{overflow:visible;scroll-snap-type:none;will-change:transform}
-.dirs.hx .rail-nav{display:none}
+.dirs.hx .dirs-pin{position:sticky;overflow:clip}
+.dirs.hx .dirs-row{overflow:visible;scroll-snap-type:none;will-change:transform;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 
 /* футер: білі точки літають під лінією над розділами (висоту й відступ задає JS) */
 .footer{position:relative;isolation:isolate}
-.foot-fx{position:absolute;left:0;z-index:-1;display:block;pointer-events:none}
 
 /* запис: фон — відео з квітами поверх картинки (те саме положення й паралакс, затемнення ::after зверху) */
 .book-bg{position:absolute;inset:-180px -20px;z-index:-1;width:calc(100% + 40px);height:calc(100% + 360px);object-fit:cover;object-position:center 40%;transform:translate3d(0,var(--py,0px),0);will-change:transform;pointer-events:none}
@@ -528,47 +423,32 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   .hero-glass .btn-pop,.hero-glass .btn-pop:hover{background:var(--red);color:var(--white);border-color:var(--red)}
 }
 /* вузькі ноутбуки (901–1180): у шапці без телефону, щоб «Записатися» вміщалась (телефон є у футері й меню) */
-@media (min-width:901px) and (max-width:1180px){.head .head-tel,.head .head-div{display:none}}
 /* футер: великий «DERM HUB» на всю ширину контенту на будь-якому екрані (ширина тексту ≈ 4,9 × розмір шрифту) */
 
 /* «Лікуємо»: плашки оживають під курсором — м'яко піднімаються й світлішають */
-.ab-treat .tags li{transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,box-shadow .35s}
-@media (hover:hover) and (pointer:fine){
-  .ab-treat .tags li:hover{transform:translateY(-4px);background:rgba(var(--white-rgb),.22);border-color:rgba(var(--white-rgb),.55);box-shadow:0 10px 24px rgba(var(--black-rgb),.22)}
-}
-@media (prefers-reduced-motion:reduce){.ab-treat .tags li:hover{transform:none}}
+
 /* хіро (усі екрани): «Записатися» — червона головна кнопка */
 .hero-glass .btn-pop{background:var(--red);color:var(--white);border-color:var(--red)}
 .hero-glass .btn-pop:hover{background:var(--red-d,var(--red-d));color:var(--white);border-color:var(--red-d,var(--red-d))}
 /* хіро (планшет і десктоп): кнопки звичайного розміру, «Записатися» тієї ж ширини, що й «Послуги та ціни» */
 @media (min-width:641px){
   .hero-glass .hero-cta{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;grid-auto-rows:1fr;width:max-content;max-width:none;align-self:flex-start;justify-self:start}
-  .hero-glass .hero-cta>.btn,.hero-glass .hero-cta>.hg-link{justify-content:center;text-align:center}
+  .hero-glass .hero-cta>.btn{justify-content:center;text-align:center}
 }
 @media (min-width:641px) and (max-width:1180px){.hero-glass .hero-cta{grid-auto-flow:row}}
 /* кнопки: два стандарти висоти — основні 54px, малі (у картках, на карті, у футері) 46px */
-#about .btn{min-height:54px;box-sizing:border-box;display:inline-flex;align-items:center}
+#about .btn.btn{min-height:var(--pill-h)}
 .more-btn,.map-open{min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
-@media (max-width:640px){.hero-glass .hg-link{min-height:54px}}
-/* «Лікуємо» на ноутбуках (901–1400): ширша панель і компактніші плашки — по 2–3 в рядок, секція не розтягується */
-@media (min-width:901px) and (max-width:1400px){
-  
-  .ab-treat .tags{gap:8px}
-  .ab-treat .tags li{padding:8px 12px;font-size:13px}
-}
 
 /* Контакти: заголовок угорі картки, на рівні верху емблеми */
 @media (min-width:641px){.fc-title{align-items:flex-start}}
 
 /* Єдина сітка (≥641): контент повноширинних секцій — по краю сітки (--pad), внутрішній відступ карток однаковий */
 @media (min-width:641px){
-  .ab-stage{padding-inline:var(--pad)}
   .foot-card{padding:clamp(28px,3.4vw,56px)}
 }
 
 /* Тумблер мов у шапці — компактніший */
-.head .langs{padding:2px}
-.head .langs button{padding:4px 8px;}
 /* 13": надзаголовок Hero вміщується на склі */
 @media (min-width:901px) and (max-width:1100px){.hero-glass .eyebrow{letter-spacing:var(--ls-label)}}
 /* шапка над Hero: найщільніший крок, щоб меню стояло правіше за край скла (13") */
@@ -588,20 +468,16 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   /* популярні процедури: картка = 3 колонки, 4 в ряд по сітці */
   .dirs-row>.dir{width:calc(3 * var(--col) + 2 * var(--gut))}
   /* поділи секцій по колонках */
-  .ab-stage,.foot-main,.book-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
-  .ab-stage>.ab-main,.foot-main>.foot-card{grid-column:1 / span 8}
-  .ab-stage>.ab-treat,.foot-main>.map{grid-column:9 / -1}
+  .foot-main,.book-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+  .foot-main>.foot-card{grid-column:1 / span 8}
+  .foot-main>.map{grid-column:9 / -1}
   .book-grid>.book-text{grid-column:1 / span 5}
   .book-grid>.book-stage{grid-column:7 / -1}
 }
 
 @media (min-width:901px) and (max-width:1400px){
-  .ab-stage>.ab-main,.foot-main>.foot-card{grid-column:1 / span 7}
-  .ab-stage>.ab-treat,.foot-main>.map{grid-column:8 / -1}
-}
-@media (min-width:901px){
-  .ab-stage>.ab-main{justify-self:start;margin-inline:0}
-  .ab-stage>.ab-treat{justify-self:stretch;max-width:none;margin-inline:0}
+  .foot-main>.foot-card{grid-column:1 / span 7}
+  .foot-main>.map{grid-column:8 / -1}
 }
 
 /* Hero на телефоні: той самий заголовок і підзаголовок, що й на комп'ютері (замість DERM HUB і слогана) */
@@ -681,8 +557,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 /* лічильник і плашки — матове «рідке» скло: сильне розмиття, фон під склом приглушений, світлий відблиск по краю */
 @media (min-width:901px){
   .hero-frame .hg-body .hg-zone,.hero-frame .co .lb{
-    
-    
+
     -webkit-backdrop-filter:blur(24px) saturate(150%) brightness(.56);
     }
   
@@ -695,8 +570,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     }
   .hero-frame .co .lb span{opacity:1;}
-  
-  
+
   
   
   .hero-frame.zones-wait .co.placed .pt{transition:opacity .35s}
@@ -742,75 +616,69 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:640px){.hero-frame .hero-glass .lead{max-width:90vw!important;text-wrap:pretty}}
 /* системна асоціація: червона крапка (як точка на обличчі в Hero) — надзаголовки секцій і активна вкладка */
 .eyebrow:not(.hero-glass .eyebrow):not(.hero-text .eyebrow)::before,
-.tab[aria-selected="true"]::before,.tab.on::before,.tab.active::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:.2em}
 .fc-tag::before,.b-k::before,.fb-h::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:.2em}
 /* підзаголовок Hero (короткий): кожне речення з нового рядка скрізь */
 .hero-glass .lead .br-d{display:inline}
 /* Урок 11 — тотожність: прибрати випадкові «майже однакові» відмінності */
 /* заголовки секцій — один розмір (як .h-l); «Записатися на візит» лишається більшим навмисно */
-.dirs-head .h-m,.ab-glass .h-m,.fc-hd h2{line-height:1.02;letter-spacing:var(--ls-head)}
-@media (max-width:640px){.dirs-head .h-m,.ab-glass .h-m,.fc-hd h2{font-size:clamp(34px,10vw,44px)}}
+.dirs-head .h-m,.fc-hd h2{line-height:1.02;letter-spacing:var(--ls-head)}
+@media (max-width:640px){.dirs-head .h-m,.fc-hd h2{font-size:clamp(34px,10vw,44px)}}
 /* кнопки — два рівні: основна 54px, мала 46px */
-.ab-glass .btn:not(.btn-sm),.form .btn:not(.btn-sm){min-height:54px;height:54px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}
+.form .btn:not(.btn-sm){min-height:54px;height:54px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}
 /* підписи — 12px скрізь */
 
 /* скруглення — 40 великі картки, 28 внутрішні, 999 кнопки/плашки */
-.rvx,.ab-stage{border-radius:40px}
+
 .cpa-step{border-radius:28px}
 /* текст — 15px у картках, 17px вступні абзаци */
 
 /* Про клініку: без білої лінії над фактами, більше повітря */
-.ab-glass .ab-facts{border-top:0;padding-top:0;margin-top:clamp(28px,5vh,56px)}
+
 /* Контакти: «у Борисполі» не розривати */
 .fc-hd h2 .it{white-space:nowrap}
 
 /* ===== Урок 12 · Типографіка: шкала 12 / 14 / 16 / 18 / 24 / 32 / 64, ваги Montserrat 300/400/500, Playfair 400 ===== */
 /* 12 · мітки великими літерами, трекінг 12% */
-.eyebrow,.eyebrow .eb-d,.grid10 .tag,#equipment .tag,.hero-cta .hg-link,article.svc .cat,.svc-cta .cat,.fc-list dt,
-.ba .b1,.ba .b2,.head .navline a,.res-ctrl .chip,.cpa-body b,.cpa-body em{font-size:var(--fs-label);letter-spacing:var(--ls-label)}
+.eyebrow,.eyebrow .eb-d,.grid10 .tag,#equipment .tag,article.svc .cat,.svc-cta .cat,.fc-list dt,.ba .b1,.ba .b2,.head .navline a,.res-ctrl .chip,.cpa-body b,.cpa-body em{font-size:var(--fs-label);letter-spacing:var(--ls-label)}
 .cpa-body b,.cpa-body em{font-weight:var(--fw-medium)}
 .head .head-tel{letter-spacing:var(--ls-label)}
-.head .langs button{font-size:var(--fs-label);font-weight:var(--fw-medium);letter-spacing:.08em}
 .emblem .word{font-weight:var(--fw-medium)}
 /* 14 · дрібний текст: ціни, підписи, списки */
-.lb span,.lb em.pr,.dir-cap small,.foot .more-btn,.case-cap small,.rvq figcaption small,.foot .price small{font-size:var(--fs-small)}
+.lb span,.lb em.pr,.dir-cap small,.foot .more-btn,.case-cap small,.foot .price small{font-size:var(--fs-small)}
 /* 16 · основний текст */
-article.svc p,.svc-cta .cta-txt p,.tile .cap p,#services p,#equipment .cap p,.sec-head p.muted,.slots .slot,.rvx-grid .rvq blockquote,.lb b,.book-text .steps li{font-size:var(--fs-body)}
-.btn:not(.btn-sm),.ab-glass .btn:not(.btn-sm),.form .btn:not(.btn-sm){font-size:var(--fs-body)}
+article.svc p,.svc-cta .cta-txt p,.tile .cap p,#services p,#equipment .cap p,.sec-head p.muted,.slots .slot,.lb b,.book-text .steps li{font-size:var(--fs-body)}
+.btn:not(.btn-sm),.form .btn:not(.btn-sm){font-size:var(--fs-body)}
 /* 18 · вступні абзаци */
-.hero-glass .lead,.pyr-copy p.muted,.ab-glass .ab-lead,.fc-list dd,.plate b,.svc.photo .glass b{font-size:var(--fs-lead)}
+.hero-glass .lead,.fc-list dd,.plate b{font-size:var(--fs-lead)}
 /* 24 · заголовки карток */
-article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-size:var(--fs-h4)}
+article.svc h3,.svc-cta .cta-txt h3,article.svc .foot .price{font-size:var(--fs-h4)}
 /* 32 · підзаголовки */
-@media (min-width:641px){.grid10 .tile h3,#services .tabs .tab,.cpa .cpa-n{font-size:var(--fs-h3)}}
+@media (min-width:641px){.grid10 .tile h3,.cpa .cpa-n{font-size:var(--fs-h3)}}
 /* 64 · заголовки розділів (лише десктоп/планшет) */
 @media (min-width:641px){
-  h2.h-l,h2.h-m,.dirs-head .h-m,.ab-glass .h-m,.fc-hd h2,.book-text h2{font-size:var(--fs-h2)}
+  h2.h-l,h2.h-m,.dirs-head .h-m,.fc-hd h2,.book-text h2{font-size:var(--fs-h2)}
 }
 /* Hero: курсив тієї ж ваги, що й інші */
 
 /* Контраст неактивних вкладок ≥ 4.5:1 */
 #services .tabs .tab:not(.on){color:var(--ink3)}
 /* Урок 12 · доведення */
-.ab-facts .b-k,.ab-glass .b-k,.fc-title .fc-tag,.foot-bottom .fb-h{font-size:var(--fs-label);letter-spacing:var(--ls-label)}
+.fc-title .fc-tag,.foot-bottom .fb-h{font-size:var(--fs-label);letter-spacing:var(--ls-label)}
 .co .lb span,.cpa-step .cpa-body span,.doc .plate span,.steps li span,.foot-bottom .fb-legal span,.fb-legal .fb-legal-r a{font-size:var(--fs-small)}
 .co .lb b,#bookForm p.alt,.foot-bottom .fb-col a,.foot-bottom .fb-col span:not(.fb-h){font-size:var(--fs-body)}
 .doc .plate b{font-size:var(--fs-lead)}
 .emblem.red .word{font-weight:var(--fw-medium)}
 
 /* Урок 12 · контраст: підписи на фото-картках — темніше скло, щоб білий текст читався на світлих фото */
-.dir-cap.glass,.svc.photo .glass{background:var(--glass-photo-cap);border-color:rgba(var(--white-rgb),.22)}
+/* чисте скло: без рамки, блиску зверху й тіней; завжди два рядки */
+.dir-cap.glass{border:0;box-shadow:none;text-shadow:none;background:rgba(var(--dark-rgb),.42);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.dir-cap :is(b,small){white-space:nowrap}
+@media (min-width:901px) and (max-width:1060px){.dir-cap.glass{padding:14px}.dir-cap b{font-size:15px}}
 /* мітки частоти в «Плані догляду» — той самий червоний, темніший відтінок для тексту на рожевому */
 .cpa-step em{color:var(--red-d)}
-.cpa-step:hover em{color:var(--white)}
-.dir-cap small,.svc.photo .glass small{opacity:1}
+.dir-cap small{opacity:1}
 /* Про клініку: фірмовий червоний + м'яке затемнення під заголовком (без меж, розмите по краях) */
-.ab-main h2 .it{color:var(--red)}
-.ab-glass.ab-main{isolation:isolate}
-.ab-glass.ab-main::after{content:"";position:absolute;inset:-14% -10% -10% -12%;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 60% 58% at 42% 48%,rgba(var(--black-rgb),.6),rgba(var(--black-rgb),.34) 55%,rgba(var(--black-rgb),0) 100%);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  -webkit-mask-image:radial-gradient(ellipse 60% 58% at 42% 48%,var(--black) 35%,transparent 100%);mask-image:radial-gradient(ellipse 60% 58% at 42% 48%,var(--black) 35%,transparent 100%)}
+
 /* «До і після»: картки в стрічці однакової висоти — підпис тягнеться до найвищого */
 .ba-sec .res-row{align-items:stretch}
 .ba-sec .res-row .case{display:flex;flex-direction:column}
@@ -832,7 +700,6 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 @media (max-width:640px){
   /* меню: більше повітря зверху, під пунктами і над кнопкою */
   .mnav{padding-top:20px}
-  .head .mnav .langs{margin-top:36px}
   .mnav .btn,.mnav .btn:hover{margin-top:36px}
   /* «Популярні процедури»: картки такої ж ширини, як «До і після» та відгуки */
   .dirs .dir{width:82vw;flex:none}
@@ -851,10 +718,6 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 /* Обладнання: текстові картки — по лівому краю, як і фото-картки */
 .tile{align-items:flex-start;text-align:left}
 /* Відгуки: заголовок під міткою, по лівому краю (як в інших секціях) */
-.rvx-head{grid-template-columns:1fr;gap:0}
-.rvx-head h2{text-align:left}
-.rvx-head .eyebrow{margin-top:0}
-.rvx-head .eyebrow + h2{margin-top:var(--space-label)}
 /* Форма запису: «або напишіть у Telegram» — по лівому краю */
 .form .alt{text-align:left}
 /* «+» у картках — на шкалі */
@@ -864,21 +727,9 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   /* розмір хіро — нижче, у блоці «Хіро: заголовок у 1.3 раза більший» */
 }
 
-/* «До і після»: лінія й кнопка Instagram — на такій самій відстані від карток, як лінія в «Популярних процедурах» */
-@media (min-width:701px){
-  .res-foot{margin-top:calc(var(--space-track) + clamp(24px,3.4vh,40px))}
-}
-
-/* «Про клініку» на телефоні: відео — окрема картка з полями (як картки «Обладнання»), фон секції — розмита сфера, як була під «Лікуємо» */
-@media (max-width:700px){
-  .ab-stage{overflow:hidden;background:var(--dark);padding-top:calc((100vw - var(--pad) * 2) * .75 + var(--pad) + 32px)}
-  .ab-video{z-index:0;inset:var(--pad) var(--pad) auto;width:calc(100% - var(--pad) * 2);height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%;clip-path:none;border-radius:var(--r-m)}
-  .ab-stage::before{inset:-30px;border-radius:0;background:linear-gradient(160deg,rgba(var(--dark-rgb),.45),rgba(var(--dark-rgb),.66)),url(../img/bg-sphere.jpg) 40% 50%/cover;filter:blur(3px) saturate(115%);-webkit-mask-image:none;mask-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-}
-
 /* Урок 14 · Ритм: однаковий верхній відступ у картках «Відгуки» і «Контакти» */
-@media (min-width:901px){.rvx,.foot-card{padding:64px}}
-@media (max-width:640px){.rvx{padding:32px 16px}.foot-card{padding:32px 24px}}
+@media (min-width:901px){.foot-card{padding:64px}}
+@media (max-width:640px){.foot-card{padding:32px 24px}}
 
 /* Хіро на планшеті (641–900): як на комп'ютері — ліва половина розмите скло на всю висоту, права відкрита; без окремої плашки */
 @media (min-width:641px) and (max-width:900px){
@@ -888,10 +739,6 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
 }
 
 /* Відгуки (комп'ютер): скло без рамки, трохи прозоріше; кнопки — на такій самій відстані від карток, як кнопка в «До і після» */
-@media (min-width:901px){
-  .rvx{border:0;background:linear-gradient(160deg,rgba(var(--white-rgb),.3),rgba(var(--white-rgb),.12));-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0 40px rgba(var(--white-rgb),.14),0 30px 80px rgba(var(--brown-2-rgb),.12)}
-  .rvx-foot{margin-top:calc(var(--space-track) + clamp(24px,3.4vh,40px) - 24px)}
-}
 
 /* Хіро (комп'ютер): без великого DERM HUB — кнопки й лічильник зон унизу, відступ знизу = бічному */
 @media (min-width:901px){.hero-glass{padding-bottom:var(--hp)}}
@@ -905,9 +752,7 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   .hero-frame .hero-glass .lead{color:rgba(var(--white-rgb),.7)}
 }
 
-
 /* Відгуки: скло без рамки на всіх ширинах */
-.rvx{border:0}
 
 /* Форма запису: «Послуга» і «Лікар» такої ж висоти, як «Ім'я» і «Телефон», зі своєю стрілкою */
 .field select{-webkit-appearance:none;appearance:none;line-height:34px;padding-top:12px;padding-bottom:12px;padding-right:48px;
@@ -929,7 +774,6 @@ article.svc h3,.svc-cta .cta-txt h3,.ab-facts b,article.svc .foot .price{font-si
   .fc-list{margin-top:16px}
 }
 /* Популярні процедури (телефон): лінія під картками на тій самій відстані, що в «До і після» (36px) */
-@media (max-width:640px){.dirs .rail-bar{margin-top:calc(var(--space-track) + 4px)}}
 /* Хіро (комп'ютер): підзаголовок вужчий — коротші рядки, текст стовпчиком */
 @media (min-width:901px){.hero-frame .hg-body .lead{max-width:22em!important}}
 
@@ -944,15 +788,12 @@ img.v-cover{pointer-events:none}
   /* Хіро: «Лікування акне, розацеа, / пігментації та волосся.»; підзаголовок на рядок вище */
   .hero-frame .hero-glass .lead{margin-bottom:24px}
   /* Про клініку: над відео — відступ секції, від відео до «Про клініку» — 48px; повітря між білою й червоною частинами заголовка; друге речення — новим абзацом */
-  .ab-stage{padding-top:calc((100vw - var(--pad) * 2) * .75 + var(--space-section) + 24px)}
-  .ab-video{inset:var(--space-section) var(--pad) auto}
-  .ab-main h2 .it{display:block;margin-top:12px}
-  .ab-p2{display:block;margin-top:12px}
+
   /* Лікарі: стрічка на всю ширину екрана (була вужча на 36px і обрізала сусідню картку), проміжок як в інших стрічках */
   .team{width:auto;gap:16px}
 }
 /* Телефон: великі блоки з тим самим радіусом, що й решта (28px) — «Про клініку», скло відгуків, підкладка й форма запису */
-@media (max-width:640px){.ab-stage,.rvx,.book-stage,#bookForm.form{border-radius:var(--r-l)}}
+@media (max-width:640px){.book-stage,#bookForm.form{border-radius:var(--r-l)}}
 
 /* ===== Урок «Типографіка»: трекінг і інтерліньяж за правилами =====
    великі заголовки −5%, середні −3%, курсив Playfair −3%; капс-мітки +12%; звичайний текст 0 */
@@ -992,8 +833,6 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 .dd-btn:hover,.dd.open .dd-btn{border-color:rgba(var(--white-rgb),.45);background:rgba(var(--white-rgb),.1)}
 .dd-btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dd-btn i{flex:none;width:12px;height:12px;border-right:1.6px solid rgba(var(--white-rgb),.8);border-bottom:1.6px solid rgba(var(--white-rgb),.8);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
-.dd.open .dd-btn i{transform:translateY(3px) rotate(-135deg)}
 .dd-list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;max-height:320px;overflow:auto;
   background:rgba(var(--dark-rgb),.96);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
   border:1px solid rgba(var(--white-rgb),.16);border-radius:var(--r-m);box-shadow:0 24px 60px rgba(var(--black-rgb),.35);
@@ -1024,11 +863,7 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 }
 @media (min-width:641px) and (max-width:900px){ .hero-frame .hero-glass h1{font-size:min(calc((52vw - 2 * var(--pad)) / 6.3),64px)} }   /* «Косметологія,» на всю ширину скла, з невеликим запасом */
 @media (max-width:640px){ .hero-frame .hero-glass h1{font-size:clamp(40px,13.6vw,62px);--lh-hero:.755;--ls-hero:-.05em}
-  .hero-frame .hero-glass h1 .it{display:block;margin-top:var(--hero-it-up);line-height:.8;--hero-it-up:0em} }   /* на телефоні ті самі ~1px: менший кегель — інші числа */
-
-/* «Про клініку» на телефоні: відео стоїть окремо над текстом, затемнення під текстом не потрібне.
-   Воно заходило на відео (inset -14%), а на iPhone маска з backdrop-filter не працює — був сірий прямокутник */
-@media (max-width:640px){.ab-glass.ab-main::after{content:none}}
+  .hero-frame .hero-glass h1 .it{display:block;margin-top:var(--hero-it-up);line-height:.8;--hero-it-up:0em} }
 
 /* Хіро (комп'ютер і планшет): більше повітря — заголовок великий і щільний, тож під ним відступ у частках його кегля; надзаголовок нижче від шапки */
 @media (min-width:641px){
@@ -1060,17 +895,8 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
   .hero-frame .hg-body .hg-num{width:34px;height:34px;font-size:16px}
   .hero-frame .hg-body .hg-zone b{font-size:11px}
 }
-/* Шапка над хіро: якщо меню не вміщується праворуч від скла навіть ущільнене — бургер, як на планшеті */
-.head.nav-burger .navline,.head.nav-burger .langs:not(.mnav .langs),.head.nav-burger .head-tel,.head.nav-burger .head-div{display:none}
-.head.nav-burger .burger{display:block}
-.head.nav-burger .mnav{position:absolute;right:16px;top:calc(100% + 8px);width:min(360px,calc(100vw - 32px));flex-direction:column;border-radius:28px;background:rgba(var(--cream-50-rgb),.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:8px 24px 28px;box-shadow:0 24px 60px rgba(var(--black-rgb),.18)}
-.head.nav-burger.open .mnav{display:flex}
-.head.nav-burger .mnav a{padding:16px 0;border-bottom:1px solid var(--line);font-size:20px;font-weight:var(--fw-light);text-decoration:none;color:var(--ink)}
-.head.nav-burger .mnav .mnav-tel{border:0;font-size:var(--fs-body);font-weight:var(--fw-regular)}
-.head.nav-burger .mnav .btn{justify-content:center;font-weight:var(--fw-medium);border:0;margin-top:24px;color:var(--white)}
-.head.nav-burger .mnav .langs{display:grid;align-self:flex-start;margin:24px 0 4px}
-/* Хіро: «яку ведуть» сіре, «лікарі» червоне */
-.hero-frame .hero-glass h1 .it .it-g{color:rgba(var(--white-rgb),.6);text-shadow:none}
+/* Хіро: «яку ведуть» — курсив, білий трохи прозоріший за «Косметологія» */
+.hero-frame .hero-glass h1 .it .it-g{color:rgba(var(--white-rgb),.82);text-shadow:none;font-weight:var(--fw-regular)}
 
 /* Форма-заявка: вибір кількох процедур, до кожної — спеціаліст */
 .pick-l small{margin-left:6px;font-size:inherit;opacity:.7}
@@ -1090,8 +916,7 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 .picked-x{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(var(--white-rgb),.08);color:var(--white);font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .picked-x:hover{background:rgba(var(--white-rgb),.18)}
 .slots.two{grid-template-columns:repeat(2,1fr)}
-#when{grid-template-columns:repeat(3,1fr)}
-#when .slot,.slots.two .slot{white-space:nowrap}
+.slots.two .slot{white-space:nowrap}
 .form-err{margin:0;color:var(--white);font-size:var(--fs-body)}
 .form-err::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--red)}
 @media (max-width:640px){
@@ -1107,3 +932,307 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
   html::-webkit-scrollbar-thumb{min-height:56px;border:4px solid transparent;border-radius:var(--r-pill);background:rgba(var(--brown-2-rgb),.5) padding-box}
   html::-webkit-scrollbar-thumb:hover,html::-webkit-scrollbar-thumb:active{background-color:var(--red)}
 }
+
+/* Шапка: лого з телефоном зліва, меню (і «Записатися» після хіро) справа. Висота і лого однакові на першому екрані й при прокрутці */
+.head,.head.glass,.head.solid,.head.open{height:60px}
+.brand,.brand .emblem{width:40px;height:40px}
+.head.glass .brand,.head.solid .brand{transform:none}
+/* Вертикальна риска: одна на весь сайт (колір і висота — токени --vline, --vline-h) */
+.head-tel::before,.tile .rule{width:1px;height:var(--vline-h);background:var(--vline)}
+.head-tel{position:relative;padding-left:16px;line-height:var(--vline-h)}
+.head-tel::before{content:"";position:absolute;left:0;top:0}
+.head:not(.solid,.open){--vline:var(--vline-on-dark)}
+@media (min-width:901px){
+  .head:not(.solid) .head-r{display:none}
+  .head.nav-t1 .navline{gap:14px}.head.nav-t1 .navline a{letter-spacing:.03em}
+  .head.nav-t2 .navline{gap:12px}.head.nav-t2 .navline a{font-size:11px;letter-spacing:.02em}
+}
+@media (min-width:901px) and (max-width:1120px){.head.solid .navline{gap:12px}.head.solid .navline a{font-size:11px;letter-spacing:.02em}}
+@media (max-width:640px){.brand,.brand .emblem,.head.solid .brand,.head.solid .brand .emblem,.head.open .brand,.head.open .brand .emblem{width:36px!important;height:36px!important}}
+/* Картки лікарів: ім'я і підпис на одній висоті в усіх плашках */
+.doc .plate{align-items:flex-start}.doc .plate .plus{align-self:center}
+@media (min-width:901px) and (max-width:1400px){
+  .doc .plate b{font-size:15px;white-space:nowrap}
+  .doc .plate .plus{position:absolute;right:0;top:-52px}
+}
+/* Форма: де з'явиться спеціаліст; посилання без підкреслень — виділені насиченістю */
+.spec-p{display:flex;align-items:center;min-height:52px;margin:0;padding:0 24px;box-sizing:border-box;border:1px dashed rgba(var(--white-rgb),.24);border-radius:var(--r-pill);font-size:var(--fs-body);color:rgba(var(--white-rgb),.6)}
+.spec[hidden]{display:none}
+#bookForm .agree a,#bookForm .alt a,.policy a{text-decoration:none;font-weight:var(--fw-medium);transition:color .2s}
+#bookForm p.alt{font-size:var(--fs-small)}
+#bookForm .agree a,#bookForm .alt a{color:var(--white)}
+#bookForm .agree a:hover,#bookForm .alt a:hover{color:var(--red-light)}.policy a:hover{color:var(--red)}
+/* Команда: місце під наступного спеціаліста */
+.doc-soon{background:var(--cream)}
+.doc-soon::after{display:none}
+.doc-soon .emblem{position:absolute;left:50%;top:calc(50% - 60px);transform:translate(-50%,-50%)}
+
+/* ── Стрілка: одна на весь сайт. Форма — токен --arrow у tokens.css, напрямок — .arw-l / .arw-u / .arw-d ── */
+.arw,.dd-btn i{flex:none;display:block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.arw-l{transform:rotate(180deg)}.arw-u{transform:rotate(-90deg)}.arw-d{transform:rotate(90deg)}
+.dd-btn i{transform:rotate(90deg);transition:transform .25s}.dd.open .dd-btn i{transform:rotate(-90deg)}
+.rbtn{display:inline-grid;place-items:center;padding:0}
+.map-open .arw{width:18px;height:18px}
+
+/* ── Кнопка зі стрілкою .btn-arrow: пігулка з колом; при наведенні стрілка виїжджає праворуч, а зліва заїжджає нова.
+   Кольори: --bf кнопка, --bs контур, --bc текст, --cf коло, --cs контур кола, --ca стрілка ── */
+.btn.btn-arrow.btn-arrow.btn-arrow{--dh:var(--pill-h);--bf:transparent;--bs:transparent;--bc:var(--white);--cf:var(--white);--cs:transparent;--ca:var(--red);position:relative;
+  justify-content:center;gap:0;height:auto;min-height:var(--dh);padding:4px calc(var(--dh) + 12px) 4px 24px;background:var(--bf);border:1px solid var(--bs);border-radius:var(--dh);color:var(--bc);filter:none;text-align:center}
+.btn.btn-arrow.btn-arrow.btn-arrow:is(.btn-sm){--dh:var(--pill-h-s);padding:3px calc(var(--dh) + 8px) 3px 18px}
+.btn-arrow .arw{position:absolute;right:4px;top:50%;margin-top:calc(5px - var(--dh) / 2);overflow:hidden;width:calc(var(--dh) - 10px);height:calc(var(--dh) - 10px);box-sizing:border-box;border-radius:50%;border:1px solid var(--cs);background:var(--cf);-webkit-mask:none;mask:none;transition:background .3s,border-color .3s}
+.btn-arrow .arw::before,.btn-arrow .arw::after{content:"";position:absolute;inset:0;background:var(--ca);-webkit-mask:var(--arrow) center/20px no-repeat;mask:var(--arrow) center/20px no-repeat;transition:transform .3s cubic-bezier(.5,0,.2,1),background .3s}
+.btn-sm.btn-arrow .arw::before,.btn-sm.btn-arrow .arw::after{-webkit-mask-size:18px;mask-size:18px}
+.btn-arrow .arw::after{transform:translateX(-100%)}
+:is(.btn-arrow,.svc-cta):hover .arw::before,.btn-arrow:focus-visible .arw::before{transform:translateX(100%)}
+:is(.btn-arrow,.svc-cta):hover .arw::after,.btn-arrow:focus-visible .arw::after{transform:none}
+html .btn.btn-arrow.btn-arrow.btn-arrow:is(.btn-red,.btn-pop){--bf:var(--red)}
+html .btn.btn-arrow.btn-arrow.btn-arrow:is(.btn-red,.btn-pop):hover,.svc-cta:hover .btn.btn-arrow.btn-arrow.btn-arrow{--bf:var(--red-d)}
+html .btn.btn-arrow.btn-arrow.btn-arrow.btn-white:not(.btn-pop){--bf:var(--white);--bc:var(--ink);--cf:var(--red);--ca:var(--white)}
+html .btn.btn-arrow.btn-arrow.btn-arrow.btn-line{--bs:rgba(var(--ink-rgb),.35);--bc:var(--ink);--cf:transparent;--cs:rgba(var(--ink-rgb),.35);--ca:var(--ink)}
+html .btn.btn-arrow.btn-arrow.btn-arrow.btn-ghost{--bs:rgba(var(--white-rgb),.5);--cf:transparent;--cs:rgba(var(--white-rgb),.5);--ca:var(--white)}
+html .btn.btn-arrow.btn-arrow.btn-arrow:is(.btn-line,.btn-ghost):hover{--cf:var(--red);--cs:var(--red);--ca:var(--white)}
+html .btn.btn-arrow.btn-arrow.btn-arrow.head-cta{--bf:rgba(var(--white-rgb),.2)}
+html .head:is(.solid,.open) .btn.btn-arrow.btn-arrow.btn-arrow.head-cta{--bf:var(--red)}html .head .btn.btn-arrow.btn-arrow.btn-arrow.head-cta:hover{--bf:var(--red-d)}
+@media (max-width:640px){.btn.btn-arrow.btn-arrow.btn-arrow:not(.btn-sm){padding-left:20px;padding-right:calc(var(--dh) + 8px)}}
+/* кнопки на всю ширину: напис рівно посередині кнопки */
+html #bookForm .btn.btn-arrow.btn-arrow.btn-arrow,html .mnav .btn.btn-arrow.btn-arrow.btn-arrow{padding-inline:calc(var(--dh) + 8px)}
+@media (max-width:640px){html :is(.hero-cta,.foot-card,.d-foot) .btn.btn-arrow.btn-arrow.btn-arrow{padding-inline:var(--dh)}}
+
+/* Усі кнопки при наведенні трохи піднімаються */
+@media (hover:hover){
+  :is(.btn,.more-btn,.rbtn,.plus,.to-top.on){transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,border-color .25s,opacity .25s!important}
+  :is(.btn,.more-btn,.rbtn,.plus,.to-top.on):hover,.svc-cta:hover .btn{transform:translateY(-1.5px)!important}
+}
+
+/* Написи на кнопках — як меню й лічильник: капс, 12px, +12% */
+html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.map .map-open.map-open,.dd-done.dd-done{font-size:var(--fs-label);font-weight:var(--fw-medium);letter-spacing:var(--ls-label);text-transform:uppercase;line-height:1.35}
+
+/* Лічильник: назва і крапки по центру вільного місця */
+.hero-frame .hg-body .hg-zone.hg-zone{min-height:var(--pill-h);padding-block:4px}
+.hero-frame .hg-body .hg-zone .hg-num.hg-num{width:calc(var(--pill-h) - 10px);height:calc(var(--pill-h) - 10px);font-size:16px}
+.hero-frame .hg-dots{margin-top:6px}
+.hero-frame .hg-body .hg-zone>div{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* Плашки точок: завжди два рядки — назва і процедура */
+@media (min-width:901px){
+  .hero-frame .co .lb{width:max-content;white-space:nowrap;padding:8px 22px 10px}
+  .hero-frame .co .lb b{font-size:15px;line-height:1.3}.hero-frame .co .lb span{font-size:13px;line-height:1.3}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .hero-frame .co .lb{padding:6px 16px 8px}
+  .hero-frame .co .lb b{font-size:13px}.hero-frame .co .lb span{font-size:12px}
+}
+
+
+/* Скло хіро: розмиття трохи щільніше, світлість та сама */
+@media (min-width:901px){.hero-frame .hero-glass{-webkit-backdrop-filter:blur(40px) saturate(130%);backdrop-filter:blur(40px) saturate(130%)}}
+@media (min-width:641px) and (max-width:900px){.hero-frame .hero-glass{-webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%)}}
+
+/* Каруселі: замість смужки — стрілки */
+.ba-sec .rail-nav{display:flex;gap:8px}
+.rail-nav .rbtn{width:var(--pill-h);height:var(--pill-h)}
+.rail-nav-m{display:none}
+@media (max-width:700px){
+  .rail-nav-m{display:flex;justify-content:flex-end;margin-top:20px}
+  .rail-nav .rbtn{width:44px;height:44px}
+}
+
+
+/* Послуги: напрями — капс і тонке підкреслення, як фільтри «До і після»; де не вміщаються — рядок гортається стрілками або свайпом */
+#services .tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:clamp(20px,2.2vw,36px);overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1) 28px;padding:0 var(--pad);position:relative;overscroll-behavior-x:contain}
+#services .tabs::-webkit-scrollbar{display:none}
+#services .tabs .tab{flex:none;font-size:var(--fs-label);font-weight:var(--fw-regular);letter-spacing:var(--ls-label);line-height:1.4;text-transform:uppercase;color:var(--ink3);transition:color .25s}
+#services .tabs .tab span{display:inline-block;position:relative;padding:8px 0}
+:is(#services .tabs .tab span,.ba-sec .chip)::after{content:"";position:absolute;left:var(--ul-in);right:calc(var(--ul-in) + var(--ls-label));bottom:0;border-bottom:1px solid var(--red);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+:is(#services .tabs .tab.on span,.ba-sec .chip.on)::after{transform:none}
+#services .tabs .tab:hover{color:var(--ink)}
+#services .tabs .tab.on{color:var(--ink)}
+#services .tabs .tab.on::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--red);vertical-align:middle;position:relative;top:-1px}
+#services .sec-head{flex-wrap:nowrap;gap:16px;margin-bottom:32px}
+.tabs-nav{flex:none}.tabs-nav.off{display:none}
+#services .sec-head h2 .it{white-space:nowrap}
+.svc-cta .btn.btn.btn{white-space:nowrap}
+@media (min-width:901px) and (max-width:1000px){html .svc-cta:not(.wide) .btn.btn.btn.btn.btn{letter-spacing:.04em;padding-left:16px}}
+/* Картки послуг: 3 в ряд; планшет — 2; телефон — 1 */
+@media (min-width:901px){#svcPanels .panel.on{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(clamp(280px,36vh,360px),auto)}#svcPanels .svc-detail:not(.on){display:none}}
+@media (min-width:701px) and (max-width:900px){#svcPanels .panel .svc-cta{display:flex;grid-column:span var(--fc2,1)}}
+
+/* Вузьке вікно комп'ютера: 3 картки в ряд замість 4, меню — не на склі хіро */
+@media (min-width:901px) and (max-width:1300px){
+  .dirs-row>.dir{width:calc(4 * var(--col) + 3 * var(--gut))}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}.team .doc:nth-child(4){display:none}
+}
+@media (min-width:901px) and (max-width:1060px){
+  .head .navline.navline{gap:12px}.head .navline.navline a{font-size:11px;letter-spacing:.02em}
+  .fc-list dd{font-size:15px}
+}
+
+@media (min-width:901px) and (max-width:950px){.head .navline.navline.navline{gap:9px}.head .navline.navline.navline a{letter-spacing:0}}
+
+/* Обладнання: широкі плитки */
+@media (min-width:641px){#equipment .tile-w{grid-column:span 2}}
+
+/* Хіро: підзаголовок трохи біліший */
+.hero-frame .hero-glass .lead{color:rgba(var(--white-rgb),.84)!important}
+
+/* Розгорнутий прайс на телефоні: таблиця вміщається в екран */
+.svc-detail{min-width:0;scroll-margin-top:84px}
+@media (max-width:640px){
+  .d-matrix th{white-space:normal;letter-spacing:.04em;padding-left:10px;vertical-align:bottom}
+  .d-matrix td{padding-left:10px;font-size:14px}
+  .d-foot .btn.btn{min-width:0;max-width:100%}.d-what{display:none}
+}
+
+/* Заморожена шапка: меню рівно по центру */
+@media (min-width:901px){
+  .head.solid{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+  .head.solid .navline{margin:0}.head.solid .head-r{justify-self:end}
+}
+
+/* Розгорнутий прайс: опис зліва, фото або відео процедури справа */
+.d-about.has-photo{grid-template-columns:minmax(0,1fr) clamp(240px,27vw,420px);align-items:start}
+.d-about .d-media{order:2;display:block;width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-m);background:var(--cream-200)}
+.d-about .d-media.ba-full{aspect-ratio:auto;max-width:260px;justify-self:end}
+@media (max-width:700px){.d-about.has-photo{grid-template-columns:minmax(0,1fr)}.d-about .d-media{order:0}.d-about .d-media.ba-full{order:0;max-width:220px;justify-self:start}}
+
+/* Телефон: прайс картки відкривається вікном знизу */
+.svc-modal{--r-win:var(--r-l);--x-in:10px;width:calc(100vw - 8px);max-width:none;height:calc(100dvh - 8px);max-height:none;margin:auto;padding:0;border:0;border-radius:var(--r-win);background:var(--cream);color:var(--ink);overflow:hidden}
+.svc-modal[open]{display:flex;flex-direction:column;animation:sheet .35s cubic-bezier(.2,.7,.2,1)}
+.svc-modal::backdrop{background:rgba(var(--dark-rgb),.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sm-bar{flex:none;display:flex;align-items:center;justify-content:space-between;height:calc(44px + 2 * var(--x-in));padding:0 var(--x-in) 0 var(--pad);border-bottom:1px solid var(--line)}.sm-bar .cat{font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink3)}
+.svc-modal .pol-x{background:var(--white)}
+/* низ вікна: текст м'яко тане, а смуга прокрутки закінчується до заокруглення */
+.svc-modal::after{content:"";position:absolute;left:0;right:16px;bottom:0;height:36px;pointer-events:none;background:linear-gradient(180deg,transparent,var(--cream))}
+.svc-modal .d-head .cat{display:none}
+.svc-modal .svc-detail{display:block;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:0;animation:none;padding:24px var(--pad) calc(32px + env(safe-area-inset-bottom))}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.svc-modal[open]{animation:none}}
+
+/* Стрічки (від 701 пікселя) стоять рівно в сітці: видно тільки цілі картки, за поля нічого не виходить */
+@media (min-width:701px){
+  .dirs-row.rail,.res-row.rail{gap:var(--gut);margin-inline:0;padding-inline:0;scroll-padding-inline:0}
+  .res-row.rail>.case{width:calc((100% - 3 * var(--gut)) / 4)}
+}
+@media (min-width:901px) and (max-width:1300px){.res-row.rail>.case{width:calc((100% - 2 * var(--gut)) / 3)}}
+@media (min-width:701px) and (max-width:900px){.res-row.rail>.case,.dirs-row.rail>.dir{width:calc((100% - var(--gut)) / 2)}}
+
+/* Вікна: прокрутка в кольорах сайту */
+:is(.svc-modal .svc-detail,.policy *)::-webkit-scrollbar{width:14px}
+:is(.svc-modal .svc-detail,.policy *)::-webkit-scrollbar-track{background:transparent;margin-block:8px var(--r-win,var(--r-l))}
+:is(.svc-modal .svc-detail,.policy *)::-webkit-scrollbar-button{display:none;height:0}
+:is(.svc-modal .svc-detail,.policy *)::-webkit-scrollbar-thumb{min-height:56px;border:4px solid transparent;border-radius:var(--r-pill);background:rgba(var(--brown-2-rgb),.5) padding-box}
+:is(.svc-modal .svc-detail,.policy *)::-webkit-scrollbar-thumb:is(:hover,:active){background-color:var(--red)}
+@supports not selector(::-webkit-scrollbar){.svc-modal .svc-detail,.policy *{scrollbar-width:thin;scrollbar-color:rgba(var(--brown-2-rgb),.5) transparent}}
+
+/* Обладнання: картка відкриває вікно з поясненням */
+#equipment .tile{cursor:pointer}
+.tile-go{position:absolute;right:16px;top:16px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--white);color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.tile-go::after{content:"";position:absolute;inset:-900px}
+.tile:hover .tile-go{background:var(--red);color:var(--white)}
+.tile-go:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.eq-t h3{font-weight:var(--fw-light);font-size:clamp(28px,2.6vw,40px);letter-spacing:var(--ls-head);line-height:1.08}
+.eq-t h4{margin:28px 0 8px;font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;font-weight:var(--fw-medium);color:var(--ink3)}
+.eq-t p{line-height:1.6;color:var(--ink2)}
+.eq-ph{display:block;width:100%;object-fit:cover;border-radius:var(--r-m);aspect-ratio:4/3;background:var(--cream-200)}
+.eq-row{display:flex;align-items:center;gap:16px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:color .2s}
+.eq-row b{margin-left:auto;font-weight:var(--fw-medium);white-space:nowrap}.eq-row .arw{flex:none}
+.eq-row:hover{color:var(--red)}
+.eq-t .btn{margin-top:28px}
+@media (max-width:700px){video.eq-ph{aspect-ratio:9/16;width:min(240px,70%);margin-inline:auto}.eq-t{margin-top:24px}.eq-t .btn{width:100%}}
+@media (min-width:701px){
+  .svc-modal.eq .svc-detail{padding:0}
+  .svc-modal{--r-win:var(--r-xl);--x-in:16px}
+  .eq-g{display:grid;grid-template-columns:clamp(240px,27vw,520px) minmax(0,900px);justify-content:center;gap:clamp(32px,5vw,88px);align-items:start;padding:clamp(32px,4vw,56px) var(--pad)}
+  .eq-ph{position:sticky;top:clamp(32px,4vw,56px);aspect-ratio:4/5;border-radius:var(--r-l)}
+  /* Reels: вертикальне відео 9:16, завжди вміщається у вікно */
+  video.eq-ph{aspect-ratio:9/16;max-height:calc(100dvh - 220px);width:auto;max-width:100%;margin-inline:auto}
+}
+/* контакти: Telegram, Viber та Instagram в один рядок */
+@media (min-width:901px){.fc-list{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}}
+@media (min-width:901px) and (max-width:1040px){.ba-sec .case .case-cap{padding-inline:14px}.case-cap b{font-size:15px;letter-spacing:-.01em}.case-cap small{letter-spacing:-.02em}}
+
+/* ВІДГУКИ: мозаїка по сітці. Колонка = 3 колонки сітки; 4 в ряд від 1301px, 3 на 901–1300; на планшеті (по 2) і телефоні — стрічка.
+   Картки по колонках розкладає js/redesign.js; кожна картка своєї висоти, низ колонок нерівний */
+.rw{display:flex;align-items:flex-start;gap:var(--gut)}
+.rw-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--gut)}
+.rw-c,.rw-v{position:relative;margin:0;border-radius:var(--r-l);overflow:hidden}
+.rw-c{display:flex;flex-direction:column;padding:24px;background:var(--white);transition:background .3s}
+.rw-c blockquote{margin:0;font-size:var(--fs-body);line-height:1.55;color:var(--ink)}
+.rw-c.long:not(.open) blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.rw-more{display:none;align-self:flex-start;margin:4px 0 -8px;padding:8px 0;border:0;background:none;font:inherit;font-size:var(--fs-small);color:var(--ink3);cursor:pointer;transition:color .2s}
+.rw-c.long .rw-more{display:block}
+.rw-more:hover{color:var(--red)}
+.rw-c figcaption{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px}
+.rw-s{display:flex;gap:3px;margin:0 0 14px}
+.rw-s i{width:13px;height:13px;background:var(--star);-webkit-mask:var(--star-i) center/contain no-repeat;mask:var(--star-i) center/contain no-repeat}
+.rw-c figcaption img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 6%}
+.rw figcaption b{display:block;font-weight:var(--fw-medium);font-size:var(--fs-small)}
+.rw-c figcaption small{font-size:var(--fs-small);color:var(--ink2)}
+.rw-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}
+.rw-open:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+.rw-v{aspect-ratio:4/5;background:var(--brown);color:var(--white)}
+.rw-v.tall{aspect-ratio:5/8}.rw-v.mid{aspect-ratio:5/7}
+.rw-v>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rw-v::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(var(--dark-rgb),.78))}
+.rw-v figcaption{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}
+.rw-v figcaption b{font-size:var(--fs-body)}.rw-v figcaption small{font-size:var(--fs-small);color:rgba(var(--white-rgb),.82)}
+.rw-v .rw-open{z-index:2}
+.rw-play{position:absolute;left:50%;top:50%;z-index:1;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(var(--dark-rgb),.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,transform .25s}
+.rw-play::before{content:"";position:absolute;left:26px;top:21px;border-left:17px solid var(--white);border-block:11px solid transparent}
+@media (hover:hover){.rw-v:hover>img{transform:scale(1.04)}.rw-v:hover .rw-play{background:var(--red);transform:scale(1.06)}}
+@media (min-width:901px) and (max-width:1040px){.rw-c{padding:20px}.rw-c figcaption{gap:10px}.rw-c figcaption small{font-size:13px;letter-spacing:-.02em}}
+@media (min-width:701px) and (max-width:900px){.rw>figure{flex:none;width:calc((100% - var(--gut)) / 2);scroll-snap-align:start}#reviews .rail-nav-m{display:flex;justify-content:flex-end;margin-top:20px}}
+@media (max-width:900px){
+  .rw{align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scrollbar-width:none}
+  .rw::-webkit-scrollbar{display:none}
+  .rw .rw-v{aspect-ratio:4/5}
+  .rw-c.long:not(.open) blockquote{-webkit-line-clamp:7}
+}
+@media (max-width:700px){
+  .rw{gap:12px}
+  .rw>figure{flex:none;width:min(78vw,340px);scroll-snap-align:start}
+}
+
+/* Вікно відеовідгуку: вертикальне відео поверх розмитої сторінки; закривається кліком повз нього */
+.reel{width:fit-content;height:fit-content;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
+.reel::backdrop{background:rgba(var(--cream-50-rgb),.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.reel video{display:block;height:min(80dvh,760px,calc((100vw - 72px) * 16 / 9));aspect-ratio:9/16;object-fit:cover;border-radius:var(--r-m);background:var(--dark);box-shadow:0 30px 90px rgba(var(--dark-rgb),.28)}
+
+/* фон відгуків: розмір рахує js/redesign.js, щоб картинка не стрибала, коли картка розкривається */
+#reviews::before{background-position:center top;background-size:var(--bgw,cover) auto}
+
+/* ПРО КЛІНІКУ: відео із заголовком і фактами, під ним три картки зі зсувом */
+.abt-v{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,72px);min-height:clamp(560px,43vw,840px);padding:clamp(28px,3.2vw,60px);border-radius:var(--r-xl);background:var(--dark);color:var(--white)}
+.ab-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:0 100%;pointer-events:none}   /* збільшено, щоб сховати водяний знак угорі праворуч */
+.abt-v::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--dark-rgb),.8),rgba(var(--dark-rgb),.55) 48%,rgba(var(--dark-rgb),.08) 82%),linear-gradient(0deg,rgba(var(--dark-rgb),.72),transparent 46%)}
+.abt-v h2{max-width:13em;margin:16px 0 0;color:var(--white);text-wrap:balance}
+.abt-l{max-width:35em;margin:24px 0 0;font-size:var(--fs-lead);line-height:1.55;color:rgba(var(--white-rgb),.9)}
+.abt-b{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.abt-f{display:flex;margin:0;padding:0;list-style:none}
+.abt-f li+li{margin-left:clamp(18px,2vw,36px);padding-left:clamp(18px,2vw,36px);border-left:1px solid var(--vline-on-dark)}
+.abt-f b{display:block;font-weight:var(--fw-regular);font-size:var(--fs-h4);letter-spacing:-.01em;line-height:1.25}
+.abt-f small{display:block;margin-top:6px;font-size:var(--fs-small);color:rgba(var(--white-rgb),.78)}
+.abt-v .btn{flex:none}
+.abt-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);align-items:start;margin-top:clamp(32px,4vw,72px)}
+.abt-c img{display:block;width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;border-radius:var(--r-l)}
+.abt-c>div{padding:28px 24px 0 0}
+.abt-c h3{margin:0 0 12px;font-weight:var(--fw-light);font-size:clamp(24px,2.05vw,38px);letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.abt-c p{max-width:25em;margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}
+@media (min-width:901px){.abt-c.up{display:flex;flex-direction:column-reverse}.abt-c.up>div{padding:0 24px 32px 0}}
+@media (max-width:900px){
+  .abt-v{min-height:0;padding:28px 22px}
+  .ab-video{object-position:62% 50%}
+  .abt-v::after{background:linear-gradient(0deg,rgba(var(--dark-rgb),.88),rgba(var(--dark-rgb),.6))}
+  .abt-b{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:700px){
+  .abt-v{border-radius:var(--r-l)}
+  .abt-l{font-size:var(--fs-body)}
+  .abt-f{flex-direction:column;width:100%}
+  .abt-f li{padding-block:12px;border-top:1px solid var(--vline-on-dark)}
+  .abt-f li+li{margin-left:0;padding-left:0;border-left:0}
+  .abt-g{grid-template-columns:1fr;row-gap:36px}
+  .abt-c img{aspect-ratio:1/.8}
+  .abt-c>div{padding:18px 0 0}
+}
+@media (min-width:701px) and (max-width:1120px){.abt-f b{font-size:18px;white-space:nowrap}.abt-f li+li{margin-left:14px;padding-left:14px}}

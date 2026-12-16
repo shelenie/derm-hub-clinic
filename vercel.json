@@ -1,4 +1,5 @@
 {
+  "redirects": [{ "source": "/en.html", "destination": "/", "permanent": true }],
   "headers": [
     {
       "source": "/(.*)",

@@ -232,10 +232,11 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
   const fit = () => P.querySelectorAll('.panel').forEach(panel => {
     const rows = [...panel.querySelectorAll('article.svc')], cta = panel.querySelector('.svc-cta'), wide = innerWidth > 900 && panel.classList.contains('on');
     if (!wide) return;
-    // фото завжди на два рядки — від лінії до лінії; ширина — трохи менша за висоту (не квадрат); лівий край — на лінії 4-ї колонки, як і кнопка «Залишити заявку»
+    // фото на два рядки (до 1440 — на півтора); ширина — трохи менша за висоту (не квадрат); лівий край — на лінії 4-ї колонки, як і кнопка «Залишити заявку»
     rows.forEach((r, i) => { const ph = r.querySelector('.svc-ph'); if (!ph) return;
       const h = r.offsetHeight, n = rows[i + 1], up = !n && rows[i - 1], o = up || n;   // останній рядок — фото вгору, щоб не закривати «Залишити заявку»
-      const H = o ? h + o.offsetHeight : 2 * h, g = parseFloat(getComputedStyle(r).columnGap) || 0, col = (r.clientWidth - 11 * g) / 12;
+      const k = innerWidth < 1440 ? .5 : 1, H = o ? h + k * o.offsetHeight : (1 + k) * h,   // до 1440 — на півтора рядка (вужче фото на два рядки надто видовжене)
+        g = parseFloat(getComputedStyle(r).columnGap) || 0, col = (r.clientWidth - 11 * g) / 12;
       const room = 3 * col + 2 * g - 40, w = Math.min(Math.round(H * .85), Math.round(room - 48));
       Object.assign(ph.style, { height: Math.round(H) + 'px', width: w + 'px', left: Math.round(9 * (col + g)) + 'px', top: up ? Math.round(h - H) + 'px' : '' });
       ph.style.setProperty('--rh', Math.round(up ? H - h : h) + 'px'); });
@@ -292,6 +293,9 @@ const pickText = () => {
   const sp = document.querySelector('#specHint .spec-p'); sp.replaceChildren(); sp.classList.toggle('on', !!prefer);
   if (prefer) { const x = el('button', 'picked-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Прибрати лікаря: ' + PEOPLE[prefer]); x.onclick = () => { prefer = ''; pickText(); }; sp.append(el('span', '', PEOPLE[prefer]), x); }
   else sp.textContent = 'Спершу оберіть процедуру';
+  // обрано лікаря — у списку лише ті процедури, які він проводить (і «Інше»); заголовки груп без процедур ховаємо
+  boxes.forEach(b => { b.closest('.dd-opt').hidden = !!prefer && b.value !== OTHER && !whoOf[b.value].includes(prefer); });
+  pickList.querySelectorAll('.dd-h').forEach(h => { let n = h.nextElementSibling, any = false; while (n && n.classList.contains('dd-opt')) { if (!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
   document.getElementById('visitMode').hidden = n < 2;
   document.getElementById('specHint').hidden = n > 0;
 };
@@ -352,7 +356,7 @@ function placeCallouts() {
   cos.forEach(c => {
     const x = ox + c.dataset.px * k, y = oy + c.dataset.py * k;
     c.style.left = x + 'px'; c.style.top = y + 'px'; const lb = c.querySelector('.lb'), wp = document.querySelector('.wrap'), gp = wp ? parseFloat(getComputedStyle(wp).paddingLeft) : 48, lim = lb ? f.width - gp - 12 - lb.offsetWidth : end; const cw = Math.max(Math.min(end, lim) - x, 40); c.style.width = cw + 'px'; if (lb) { const ov = x + cw + 12 + lb.offsetWidth - (f.width - gp); lb.style.marginLeft = ov > 0 ? -ov + 'px' : ''; }   // підпис не вилазить за правий край (вузькі ноутбуки)
-    c.classList.add('placed');
+    c.classList.add('placed'); c.classList.toggle('out', x > f.width - 16 || x < 16);   // точка за краєм кадру (вузький екран) — зону пропускаємо
   });
   // точки, через які проходить лінія зони, — щоб ховати їх, поки ця зона активна
   cos.forEach(c => { const x = parseFloat(c.style.left), y = parseFloat(c.style.top), w = parseFloat(c.style.width); c._over = cos.filter(o => o !== c && Math.abs(parseFloat(o.style.top) - y) < 16 && parseFloat(o.style.left) > x + 8 && parseFloat(o.style.left) < x + w + 8); });
@@ -362,6 +366,7 @@ if (heroImg) { if (isSeq) { placeCallouts(); } else { heroImg.complete ? placeCa
 const hgNum = document.querySelector('.hg-num'), hgName = document.querySelector('.hg-name'), hgDots = [...document.querySelectorAll('.hg-dots i')];
 let k = 0;
 const tick = () => {
+  for (let n = 0; n < cos.length && cos[k].classList.contains('out'); n++) k = (k + 1) % cos.length;
   cos.forEach((c, j) => c.classList.toggle('on', j === k));
   const hid = (cos[k] && cos[k]._over) || []; cos.forEach(c => c.classList.toggle('dim', hid.includes(c)));
   if (hgNum) { hgNum.textContent = String(k + 1).padStart(2, '0'); hgName.textContent = cos[k].querySelector('b').textContent; hgDots.forEach((d, j) => d.classList.toggle('on', j === k)); }
@@ -569,7 +574,7 @@ if (isSeq) {
 
 // поява карток: кожна секція — свій ефект; ті, що з'являються разом, — по черзі
 {
-  const groups = [['.dirs .dir', 'appear'], ['#results .ba', 'slide'], ['#reviews .rw', 'fade'], ['#equipment .tile', 'blur'], ['#about .abt-cols > div', 'fade'], ['#bookForm, .foot-card, .foot-main .map', 'fade']];
+  const groups = [['.dirs .dir', 'appear'], ['#results .ba', 'slide'], ['#reviews .rw', 'fade'], ['#equipment .tile', 'blur'], ['#about .ab3-t > *', 'fade'], ['#about .ab3-f li', 'fade'], ['#about .ab3-cols > div', 'fade'], ['#bookForm, .foot-card, .foot-main .map', 'fade']];
   const aio = new IntersectionObserver(es => {
     es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
       .forEach((e, n) => { e.target.style.setProperty('--ad', Math.min(n, 7) * 110 + 'ms'); e.target.classList.add('anim-in'); aio.unobserve(e.target);
@@ -651,8 +656,10 @@ if (isSeq) {
 // Як на сайті Velmar (перевірено на iPhone): джерело підставляє скрипт, muted ще й властивістю, load() + play(),
 // повтор на canplay, у режимі енергозбереження — запуск на перший дотик (touchend/click), доки не заграє
 { const v = document.querySelector('video.hero-mob');
-  if (v && (innerWidth <= 900 || document.documentElement.classList.contains('noseq'))) {
-    const land = innerWidth > 640 && (innerWidth > innerHeight * .85 || innerWidth > 900);   // планшет горизонтально або майже квадратне вікно — горизонтальне відео (обличчя праворуч, велике)
+  let mode = '';   // яке відео стоїть: land / mob; при зміні ширини (поворот, DevTools) — перепідставляємо
+  const setup = () => { if (!v || !(innerWidth <= 900 || document.documentElement.classList.contains('noseq'))) return;
+    const land = innerWidth > 640, m = land ? 'land' : 'mob'; if (m === mode) return; const first = !mode; mode = m;
+    v.querySelectorAll('source').forEach(x => x.remove());   // планшет (і вертикально, і горизонтально) — горизонтальне відео, як кадри на комп'ютері (обличчя праворуч, велике)
     const src = land ? 'img/hero-face.mp4' : innerWidth <= 640 ? 'img/hero-mob.mp4' : 'img/hero-mob-hd.mp4';
     v.classList.toggle('land', land); v.poster = land ? 'img/hero-poster.jpg' : 'img/hero-mob-poster.jpg';
     const s = document.createElement('source'); s.src = innerWidth <= 640 ? src + '#t=0.8' : src; s.type = 'video/mp4'; v.appendChild(s);   // телефон: старт з 0,8 с фрагментом у src, без окремої перемотки
@@ -660,11 +667,13 @@ if (isSeq) {
     v.addEventListener('canplay', () => { if (v.paused && !v.ended && !v.dataset.held) v.play().catch(() => {}); }, { once: true });
     v.preload = 'auto'; v.load();
     v.play().catch(() => {});
+    if (!first) return;
     const kick = () => { if (v.paused && !v.ended && !v.dataset.held) v.play().catch(() => {}); };
     const unkick = () => { document.removeEventListener('touchend', kick); document.removeEventListener('click', kick); };
     document.addEventListener('touchend', kick, { passive: true }); document.addEventListener('click', kick);
     v.addEventListener('playing', unkick, { once: true });
-  }
+  };
+  setup(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(setup, 150); });
 }
 
 // паралакс нижче відгуків: фон запису повільніший за текст, DERM HUB виїжджає знизу
@@ -1015,10 +1024,12 @@ function dimRail(r, minO) {
     let top = (head ? head.getBoundingClientRect().bottom : f.top) + 10, bot;
     if (desk) { const z = zone && zone.getBoundingClientRect(); bot = z && z.height ? z.top - 16 : f.bottom - 140; }
     else { const t = firstText(); bot = t && t.getBoundingClientRect().height ? t.getBoundingClientRect().top - 16 : f.bottom - 200; }
-    const lx = desk ? Math.min(Math.max(f.left + (window.__heroLaneX || (f.width - pad - w)), px + 24), f.right - 12 - w) : f.left + pad;
+    let lx = desk ? Math.min(Math.max(f.left + (window.__heroLaneX || (f.width - pad - w)), px + 24), f.right - 12 - w) : f.left + pad;
+    const flip = desk && lx < px + 24;   // праворуч від точки плашка не вміщується — розкриваємо її ліворуч, на обличчя
+    if (flip) lx = px - 24 - w;
     const ly = Math.max(top, Math.min(py - h / 2, bot - h));
-    // лінія — завжди в середину лівого краю плашки (з зазором 6px)
-    const dx = lx - 6 - px, dy = ly + h / 2 - py, len = Math.max(0, Math.hypot(dx, dy));
+    // лінія — в середину ближчого краю плашки (з зазором 6px)
+    const dx = (flip ? lx + w + 6 : lx - 6) - px, dy = ly + h / 2 - py, len = Math.max(0, Math.hypot(dx, dy));
     lb.style.marginLeft = ''; lb.style.left = (lx - px) + 'px'; lb.style.top = (ly - py) + 'px';
     c.style.setProperty('--len', len.toFixed(1) + 'px'); c.style.setProperty('--ang', Math.atan2(dy, dx).toFixed(4) + 'rad');
   };
@@ -1099,3 +1110,23 @@ document.addEventListener('click', e => {
 });
 pickText();
 
+
+// Відгуки: стрілки гортання — у рядку заголовка, як у «До і після» (на комп'ютері вони сховані)
+{ const n = document.querySelector('#reviews .rail-nav-m'), h = document.querySelector('#reviews .sec-head'); if (n && h) h.append(n); }
+
+// Прайс (комп'ютер і планшет): усі рядки й смуга «Підкажемо процедуру» — однакової висоти, по найвищому рядку з усіх вкладок
+{ const box = document.getElementById('svcPanels');
+  if (box) { const eq = () => {
+      box.style.removeProperty('--row-h'); if (innerWidth <= 640) return;
+      const ps = [...box.querySelectorAll('.panel')], was = ps.map(p => p.classList.contains('on')); let m = 0;
+      ps.forEach(p => { p.classList.add('on'); p.querySelectorAll('article.svc:not(.svc-cta), .svc-cta').forEach(a => { m = Math.max(m, a.offsetHeight); }); });
+      ps.forEach((p, i) => p.classList.toggle('on', was[i]));
+      box.style.setProperty('--row-h', m + 'px'); };
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(eq, 150); });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(eq); eq(); } }
+
+// Контакти: «Відкрити карту» на карті — такої самої ширини, як «Записатися» і «Маршрут» у картці
+{ const src = document.querySelector('.foot-card .btns .btn'), dst = document.querySelector('.map-open .btn');
+  if (src && dst) { const sync = () => { dst.style.width = ''; dst.style.width = src.getBoundingClientRect().width + 'px'; };
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(sync, 150); });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(sync); sync(); } }

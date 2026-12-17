@@ -917,10 +917,13 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 .field .dd-opt input:checked,.form .agree input:checked{border-color:var(--red);background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7'/%3E%3C/svg%3E") center/100%}
 .dd-done{position:sticky;bottom:0;display:block;width:calc(100% + 16px);margin:var(--sp-xs) calc(var(--sp-xs) * -1) 0;padding:var(--sp-m);border:0;border-top:1px solid rgba(var(--white-rgb),.14);background:rgb(var(--dark-rgb));color:var(--white);font:inherit;font-size:var(--fs-body);cursor:pointer}
 .picked{list-style:none;margin:0;padding:0}
-.picked>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 36px;gap:var(--sp-s);align-items:center;padding:var(--sp-s) 0;border-bottom:1px solid rgba(var(--white-rgb),.14)}
+.picked>li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--f-gap);align-items:center;padding:var(--sp-s) 0;border-bottom:1px solid rgba(var(--white-rgb),.14)}
 .picked>li>b{font-weight:var(--fw-medium);font-size:var(--fs-body);line-height:1.35;color:var(--white)}
-.picked .dd-btn,.picked>li>select{padding-block:var(--sp-2xs);font-size:var(--fs-small)}
-.picked-n{font-size:var(--fs-small);line-height:1.4}
+.picked .dd-btn,.picked>li>select{padding-inline:var(--sp-m);font-size:var(--fs-small)}
+.picked>li>b{grid-column:1;grid-row:1}
+.picked>li>:nth-child(2){grid-column:2;grid-row:1;width:calc(100% - 36px - var(--sp-s))}   /* вибір лікаря — з лінії другої колонки, як «Телефон» і «У різні дні»; × у кінці рядка */
+.picked>li>.picked-x{grid-column:2;grid-row:1;justify-self:end}
+.picked-n{font-size:var(--fs-small);line-height:1.4;padding-inline:var(--sp-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* текст у рядку, з тим самим відступом, що й у виборі лікаря */
 .picked-x{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(var(--white-rgb),.08);color:var(--white);font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .picked-x:hover{background:rgba(var(--white-rgb),.18)}
 .slots.two{grid-template-columns:repeat(2,1fr)}
@@ -929,7 +932,8 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 .form-err::before{content:"";display:inline-block;width:8px;height:8px;margin-right:var(--sp-s);border-radius:50%;background:var(--red)}
 @media (max-width:640px){
   .picked>li{grid-template-columns:minmax(0,1fr) 36px;gap:var(--sp-xs) var(--sp-s)}
-  .picked>li>:nth-child(2){grid-column:1 / -1;grid-row:2}
+  .picked>li>:nth-child(2){grid-column:1 / -1;grid-row:2;width:auto}
+  .picked>li>.picked-x{grid-column:2;grid-row:1}
 }
 
 /* прокрутка сторінки у стилі сайту (комп'ютер): тонка, під курсором — червона. На телефоні лишається системна */
@@ -1513,10 +1517,27 @@ html.v-pyr #care-plan .pyr-copy .muted{margin-top:var(--sp-l)}
 
 
 /* напис DERM HUB у футері — той самий Playfair, але тонший (300); шрифт завантажується тільки для цих літер */
-[data-theme] .bigword{font-family:'Playfair',var(--serif);font-weight:300;letter-spacing:-.02em;--bw-y:1.35}   /* --bw-y — у скільки разів витягнути літери вгору */
+[data-theme] .bigword{font-family:'Playfair',var(--serif);font-weight:300;letter-spacing:0;word-spacing:.3em;--bw-y:1.3}   /* --bw-y — у скільки разів витягнути літери вгору */
 
 /* «ПРО КЛІНІКУ»: фото-смуга — секція з власним фоном, як «Відгуки» чи «Заявка»:
    до краю фото — половина відступу секції, від краю фото до вмісту — ще половина */
 #about{padding-top:0}
 @media (min-width:901px){.abt-band{padding-block:var(--space-inner)}}
 .ab-docs{margin-top:var(--space-inner)}
+
+/* Кнопка «Відкрити карту» — по лініях кнопок картки «Контакти» (відступ картки + 1px рамки).
+   Поруч (≥901): низ кнопки на одній лінії з «Записатися»/«Маршрут». Одне під одним (≤900): лівий край і низ — як у кнопок картки */
+@media (min-width:901px){ .map-open{bottom:calc(var(--sp-3xl) + 1px)} }
+@media (max-width:900px){ .map-open{left:calc(var(--sp-xl) + 1px);right:auto;bottom:calc(var(--sp-xl) + 1px);justify-content:flex-start} }
+@media (max-width:640px){ .map-open{left:calc(var(--sp-l) + 1px)} }
+@media (max-width:900px){ .foot-bottom{border-top:0;padding-top:0;margin-top:var(--space-section)} }   /* без лінії між «Контактами» і футером, як на комп'ютері */
+
+/* Форма запису: дві рівні колонки з одним проміжком (--f-gap) для всіх рядків; усі поля й перемикачі — стандартної висоти кнопки (--pill-h) */
+#bookForm{--f-gap:var(--sp-m)}
+#bookForm .row,#bookForm .slots.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-gap)}
+#bookForm .dd-btn,#bookForm .field input:not([type=checkbox]):not([type=radio]),#bookForm .field select,#bookForm .slot,#bookForm .spec-p{height:var(--pill-h);min-height:0;padding-block:0;box-sizing:border-box;line-height:1.2}
+@media (max-width:640px){#bookForm .row{grid-template-columns:1fr}}
+#bookForm .spec-p.on{justify-content:space-between;padding-right:var(--sp-2xs);border-style:solid;color:var(--white)}   /* обраний лікар з хрестиком */
+/* Контакти: від списку до кнопок — завжди --space-head (48; на телефоні 32), на всіх ширинах */
+.foot-card{--fc-gap:clamp(var(--sp-l),3vh,var(--sp-xl));row-gap:var(--fc-gap)}
+html .foot-card .btns{margin-top:calc(var(--space-head) - var(--fc-gap))}

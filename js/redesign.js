@@ -287,7 +287,11 @@ pickDone.onclick = () => { pickOpen(false); pickBtn.focus(); };
 pick.onkeydown = e => { if (e.key === 'Escape') { pickOpen(false); pickBtn.focus(); } };
 const pickText = () => {
   const n = picked.children.length;
-  pickBtn.firstChild.textContent = n ? 'Додати ще' : prefer ? 'Оберіть процедури · ' + PEOPLE[prefer] : 'Оберіть процедури';
+  pickBtn.firstChild.textContent = n ? 'Додати ще' : 'Оберіть процедури';
+  // лікар, обраний через «+» у картці: видно в полі «Спеціаліст», прибирається хрестиком
+  const sp = document.querySelector('#specHint .spec-p'); sp.replaceChildren(); sp.classList.toggle('on', !!prefer);
+  if (prefer) { const x = el('button', 'picked-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Прибрати лікаря: ' + PEOPLE[prefer]); x.onclick = () => { prefer = ''; pickText(); }; sp.append(el('span', '', PEOPLE[prefer]), x); }
+  else sp.textContent = 'Спершу оберіть процедуру';
   document.getElementById('visitMode').hidden = n < 2;
   document.getElementById('specHint').hidden = n > 0;
 };
@@ -924,18 +928,19 @@ function dimRail(r, minO) {
   const w = document.querySelector('.footer .bigword'); if (!w) return;
   const cx = document.createElement('canvas').getContext('2d'); if (!('letterSpacing' in cx)) return;
   const txt = w.textContent.trim();
-  const ink = () => { const cs = getComputedStyle(w); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; cx.letterSpacing = cs.letterSpacing; cx.wordSpacing = cs.wordSpacing; const m = cx.measureText(txt); return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, fs: parseFloat(cs.fontSize), up: m.actualBoundingBoxAscent, dn: m.actualBoundingBoxDescent }; };
+  const ink = () => { const cs = getComputedStyle(w); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; const px = v => v === 'normal' ? '0px' : v; cx.letterSpacing = px(cs.letterSpacing); cx.wordSpacing = px(cs.wordSpacing); const m = cx.measureText(txt); return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, fs: parseFloat(cs.fontSize), up: m.actualBoundingBoxAscent, dn: m.actualBoundingBoxDescent }; };
   const fit = () => {
     w.style.fontSize = ''; w.style.left = ''; w.style.position = 'relative'; w.style.marginTop = w.style.marginBottom = ''; w.style.scale = ''; w.style.translate = 'none';   // міряємо без паралаксу
-    const W = w.parentElement.clientWidth - parseFloat(getComputedStyle(w.parentElement).paddingLeft) - parseFloat(getComputedStyle(w.parentElement).paddingRight);
+    const edge = getComputedStyle(w).getPropertyValue('--bw-edge').trim() === '1';   // 1 — слово на всю ширину вікна, від краю до краю
+    const W = edge ? document.documentElement.clientWidth : w.parentElement.clientWidth - parseFloat(getComputedStyle(w.parentElement).paddingLeft) - parseFloat(getComputedStyle(w.parentElement).paddingRight);
     for (let i = 0; i < 3; i++) { const k = ink(); w.style.fontSize = (k.fs * W / (k.r - k.l)) + 'px'; }
     const g = document.createRange(); g.selectNodeContents(w); const t = g.getBoundingClientRect(), k = ink();
-    const cs = getComputedStyle(w.parentElement); const cl = w.parentElement.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
+    const cs = getComputedStyle(w.parentElement); const cl = edge ? 0 : w.parentElement.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
     w.style.left = (cl - (t.left + k.l)) + 'px';
     // низ літер — рівно по низу футера (тобто по низу вікна, коли сторінку догорнуто)
     const pb = document.createElement('i'); pb.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; w.append(pb);
     const base = pb.getBoundingClientRect().top; pb.remove();
-    const cs2 = getComputedStyle(w), top = w.getBoundingClientRect().top, gap = w.closest('.footer').getBoundingClientRect().bottom - base - k.fs * .012;   // .012em — запас на круглі літери, що трохи заходять під базову лінію
+    const cs2 = getComputedStyle(w), top = w.getBoundingClientRect().top, gap = w.closest('.footer').getBoundingClientRect().bottom - base;   // базова лінія = низ футера: літери стоять на краю вікна без зазору
     w.style.marginBottom = (parseFloat(cs2.marginBottom) - gap) + 'px';
     // --bw-y: витягнути літери вгору (1 — без змін). Від рядка над написом до верху літер — завжди --sp-3xl
     const y = parseFloat(cs2.getPropertyValue('--bw-y')) || 1;

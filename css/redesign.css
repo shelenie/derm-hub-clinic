@@ -353,9 +353,6 @@ h1,h2,h3,p{margin:0}
 .rail.drag *{pointer-events:none}
 .rail>*{scroll-snap-align:start;flex:none}
 .rail-nav{display:flex;gap:8px}
-.rbtn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(var(--white-rgb),.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:inherit;font-size:var(--fs-lead);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,opacity .2s,border-color .2s}
-.rbtn:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.rbtn:disabled{opacity:.3;pointer-events:none}
 
 /* 2-а секція */
 .dirs{padding-block:clamp(88px,12vh,140px) 0}
@@ -568,7 +565,7 @@ html{scroll-padding-top:96px}
 
 /* v12: хіро на весь екран без білих полів; шапка прилипає до верху, скло одразу з початком прокрутки */
 .hero{padding:0}
-.hero-frame{max-height:none;border-radius:0 0 32px 32px}
+.hero-frame{max-height:none;border-radius:0 0 var(--r-l) var(--r-l)}
 .head,.head.solid,.head.open{top:0;left:0;right:0;border-radius:0;border:0;border-bottom:1px solid transparent;padding-inline:var(--hp);box-shadow:none}
 .head.glass{-webkit-backdrop-filter:blur(22px) saturate(140%);}
 .head.solid,.head.open{-webkit-backdrop-filter:blur(22px) saturate(140%);}
@@ -576,12 +573,12 @@ html{scroll-padding-top:96px}
 @media (max-width:900px){
   .head,.head.solid,.head.open{padding-inline:16px}
   
-  .hero-frame{height:max(100svh,600px);border-radius:0 0 28px 28px}
+  .hero-frame{height:max(100svh,600px);border-radius:0 0 var(--r-l) var(--r-l)}
   .mnav{left:8px;right:8px}
 }
 @media (max-width:640px){
   
-  .hero-frame{border-radius:0 0 22px 22px}
+  .hero-frame{border-radius:0 0 var(--r-l) var(--r-l)}
 }
 
 /* v13: UA/EN — один тумблер з повзунком */

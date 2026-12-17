@@ -1,6 +1,56 @@
 // тестові режими для діагностики: ?seq=0 — хіро без покадрової анімації, ?glass=0 — без ефекту розмитого скла
 const QS = new URLSearchParams(location.search);
 
+// КРОКИ ДОГЛЯДУ пірамідою, як у референсі: у кожному поверсі назва й короткий опис, номер активного кроку розгортається в плашку з частотою.
+// Будується зі сходинок у розмітці (вони ж — запасний варіант без JS і за ?steps=stairs)
+(() => {
+  if (QS.get('steps') === 'stairs') return;
+  const sec = document.getElementById('care-plan'), ab = sec && sec.querySelector('.ab-pyr'), cpa = ab && ab.querySelector('.cpa'); if (!cpa) return;
+  document.documentElement.classList.add('v-pyr');
+  const D = [...cpa.querySelectorAll('.cpa-step')].map(s => ({ n: s.querySelector('.cpa-n').textContent, ic: s.querySelector('.cpa-ic').outerHTML, b: s.querySelector('b').textContent, d: s.querySelector('.cpa-body > span').textContent, f: s.querySelector('em').textContent }));
+  const N = D.length, W = 1000, H = 800, G = 8;
+  const geo = k => { const t = H * (N - 1 - k) / N + (k < N - 1 ? G / 2 : 0), b = H * (N - k) / N - (k ? G / 2 : 0), m = (t + b) / 2; return { t, b, m }; };
+  const pts = (y, w) => [W / 2 - w / 2, y, W / 2 + w / 2, y];
+  const svg = D.map((_, k) => { const { t, b } = geo(k), wt = t / H * W, wb = b / H * W, [x1, , x2] = pts(t, wt), [x3, , x4] = pts(b, wb);
+    return `<polygon class="pyr-p" data-k="${k}" points="${x3},${b} ${x1},${t} ${x2},${t} ${x4},${b}" vector-effect="non-scaling-stroke"/>`; }).join('');
+  const tiers = D.map((s, k) => { const { t, b, m } = geo(k); return `<button type="button" class="pyr-t${k === N - 1 ? ' top' : ''}" data-k="${k}" style="--k:${k};top:${t / H * 100}%;height:${(b - t) / H * 100}%;--w:${m / H}" aria-label="${s.n}. ${s.b}: ${s.d}. ${s.f}">${s.ic}<b>${s.b}</b>${k === N - 1 ? '' : `<span class="pyr-d">${s.d}</span>`}</button>`; }).join('');
+  const badges = D.map((s, k) => { const { m } = geo(k), r = k % 2, x = 50 + (r ? 1 : -1) * m / H * 50;
+    const sp = s.f.search(/[:,]/), f1 = sp > 0 ? s.f.slice(0, sp) : s.f, f2 = sp > 0 ? s.f.slice(sp) : '';   // «Щодня: ранок і вечір» можна розділити на дві плашки
+    return `<i class="pyr-b ${r ? 'r' : 'l'}" data-k="${k}" data-x="${x}" style="--k:${k};--x:${x}%;top:${m / H * 100}%" aria-hidden="true"><span class="pb-n">${+s.n}</span><span class="pb-f"><span><span class="f1">${f1}</span><span class="f2">${f2}</span></span></span></i>` +
+      (f2 ? `<i class="pyr-b2 ${r ? 'l' : 'r'}" data-k="${k}" style="--k:${k};--x:${100 - x}%;top:${m / H * 100}%" aria-hidden="true"><span class="pb-f"><span><span class="ft">${f2.replace(/^[:,]\s*/, '')}</span></span></span></i>` : ''); }).join('');
+  const pyr = document.createElement('div'); pyr.className = 'pyr';
+  pyr.innerHTML = `<div class="pyr-fig"><svg class="pyr-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>${tiers}${badges}</div>`;
+  ab.append(pyr);
+  const fig = pyr.firstChild;
+  // на комп'ютері вершина піраміди стоїть на рівні заголовка «Кроки догляду»
+  const h2 = sec.querySelector('.h-l'), copy = sec.querySelector('.pyr-copy');
+  const align = () => { if (innerWidth < 901 || !h2) { pyr.style.paddingTop = ''; return; }
+    const cs = getComputedStyle(h2), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.1;
+    pyr.style.paddingTop = Math.max(0, h2.getBoundingClientRect().top - copy.getBoundingClientRect().top + (lh - fs) / 2 + fs * .12).toFixed(1) + 'px'; };
+  // плашка з частотою розгортається назовні, до краю екрана. Не влазить — ділимо її на дві (з номером і навпроти, на тому самому рівні);
+  // не влазять і вони (телефон) — плашка розгортається всередину, поверх краю поверху
+  const side = () => { const L = 14, R = document.documentElement.clientWidth - 14, f = fig.getBoundingClientRect();
+    fig.querySelectorAll('.pyr-b').forEach(b => { const x = f.left + f.width * b.dataset.x / 100, half = b.offsetHeight / 2, r = b.classList.contains('r');
+      const room = r ? R - x - half : x - half - L, room2 = r ? (f.right - (x - f.left)) - half - L : R - (f.right - (x - f.left)) - half;
+      const full = b.querySelector('.f1').offsetWidth + b.querySelector('.f2').offsetWidth + 28, m = fig.querySelector(`.pyr-b2[data-k="${b.dataset.k}"]`);
+      const p1 = b.querySelector('.f1').offsetWidth + 28, p2 = m ? m.querySelector('.ft').offsetWidth + 36 : 1e9;
+      const split = full > room && p1 <= room && p2 <= room2;
+      b.classList.toggle('split', split); m && m.classList.toggle('split', split); b.classList.toggle('flip', full > room && !split); }); };
+  const lay = () => { align(); side(); };
+  lay(); addEventListener('resize', lay); document.fonts && document.fonts.ready.then(lay);
+  let cur = -1, timer = 0, hold = false;
+  const set = k => { if (k === cur) return; cur = k; fig.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('on', +e.dataset.k === k)); };
+  const auto = () => { clearTimeout(timer); if (!hold) timer = setTimeout(() => { set((cur + 1) % N); auto(); }, 2800); };
+  fig.querySelectorAll('.pyr-t').forEach(t => { const k = +t.dataset.k;
+    t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; clearTimeout(timer); set(k); } });
+    t.addEventListener('click', () => { hold = true; clearTimeout(timer); set(k); }); t.addEventListener('focus', () => { hold = true; clearTimeout(timer); set(k); }); });
+  fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hold = false; auto(); } });
+  set(0);
+  const go = () => { sec.classList.add('cp-in'); fig.classList.add('in'); setTimeout(() => { fig.classList.add('done'); side(); }, 1600); auto(); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { sec.classList.add('cp-in'); fig.classList.add('in', 'done'); return; }
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(go, 200); o.disconnect(); } }), { threshold: .3 }).observe(fig);
+})();
+
 // ціни не розриваються: «від 1 900 грн» / «from UAH 1 900» — пробіли всередині ціни стають нерозривними (і в тексті, який з'являється пізніше)
 (() => {
   const NB = '\u00A0', fix = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(^|[\s(])(від|from|UAH|грн) (?=\d)/g, '$1$2' + NB).replace(/(\d) (?=(грн|UAH)\b)/g, '$1' + NB);
@@ -93,7 +143,7 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
     }
     const ab = c.about;
     const media = !ab ? '' : ab.video ? `<video class="d-media" src="${ab.video}" poster="${ab.photo}" muted loop autoplay playsinline aria-hidden="true"></video>` :
-      ab.photo ? `<img class="d-media${ab.photo.includes('/ba-') ? ' ba-full' : ''}" src="${ab.photo}" alt=""${ab.pos ? ` style="object-position:${ab.pos}"` : ''}>` : '';
+      (ab.photo || c.ph) ? `<img class="d-media${(ab.photo || '').includes('/ba-') ? ' ba-full' : ''}" src="${ab.photo || c.ph}" alt=""${ab.pos ? ` style="object-position:${ab.pos}"` : ''}>` : '';
     const about = ab ? `<div class="d-about${media ? ' has-photo' : ''}">${media}<div class="d-about-t"><p>${esc(ab.text)}</p>` +
       (ab.list ? `${ab.title ? `<h4>${esc(ab.title)}</h4>` : ''}<ul class="d-list">${ab.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
       (ab.foot ? `<p class="d-about-f">${esc(ab.foot)}</p>` : '') + `</div></div>` : '';
@@ -105,14 +155,14 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
   tabsEl.innerHTML = PRICES.map((t, i) =>
     `<button type="button" role="tab" class="tab${i ? '' : ' on'}" data-tab="${t.id}" aria-selected="${!i}"><span>${esc(t.tab)}</span></button>`).join('');
   panelsEl.innerHTML = PRICES.map((t, i) => {
-    const rest = (3 - t.cards.length % 3) % 3;   // ряди по 3 картки; підказка займає рівно те, що лишилось
+    const rest = (3 - t.cards.length % 3) % 3 || 3;   // ряди по 3 картки; підказка займає рівно те, що лишилось
+    const nb = s => s.replace(/(^|\s)([зЗвВуУіІйЙаАоОїЇ]|та)\s/g, '$1$2\u00a0');
     const cards = t.cards.map((c, j) => {
       const lo = c.first || span(c).lo;
-      return `<article class="svc" data-i="${j}"><div><span class="cat">${esc(c.cat)}</span><h3>${esc(c.title).replace('Внутрішньовог', 'Внутрішньо&shy;вог')}</h3><p>${esc(c.short)}</p></div>` +
-        `<div class="foot"><span class="price"><small>${FROM}</small>${fmt(lo)}&nbsp;${c.cur || CUR}</span><span class="acts"><button type="button" class="more-btn">Весь прайс</button>` +
-        `<a class="plus" href="#booking" data-svc="${esc(c.title)}" aria-label="Записатися: ${esc(c.title)}">+</a></span></div></article>`;
+      return `<article class="svc" data-i="${j}" role="button" tabindex="0" aria-expanded="false"><div><span class="cat">${esc(c.cat)}</span><h3>${nb(esc(c.title)).replace('Внутрішньовог', 'Внутрішньо&shy;вог')}</h3><p>${nb(esc(c.short))}</p></div>` +
+        `<div class="foot"><span class="price"><small>${FROM}</small>${fmt(lo)}&nbsp;${c.cur || CUR}</span><span class="svc-x" aria-hidden="true"></span></div>${(c.ph || c.about && c.about.photo) ? `<span class="svc-ph" aria-hidden="true"><img src="${c.ph || c.about.photo}" alt="" loading="lazy" decoding="async"${!c.ph && c.about.pos ? ` style="object-position:${c.about.pos}"` : ''}></span>` : ''}</article>`;
     }).join('');
-    const filler = !rest ? '' : `<a class="svc svc-cta${rest > 1 ? ' wide' : ''}" style="--fc:${rest};--fc2:${t.cards.length % 2 ? 1 : 2}" href="#booking" data-svc="Інше — підкаже адміністратор"><img class="cta-doc" src="img/cta-${t.cta || t.id}.webp" style="object-position:${({care:'50% 12%',inj:'50% 30%',laser:'30% 35%',derm:'70% 50%',hair:'50% 50%',body:'50% 50%'})[t.cta || t.id] || '50% 50%'}" alt="" loading="lazy" decoding="async"><span class="cat">Не знаєте, що обрати?</span><div class="cta-txt"><h3>Підкажемо процедуру</h3><p>Назву процедури знати не обов’язково. Залиште номер: передзвонимо, розпитаємо й порадимо, з чого почати.</p></div><span class="btn btn-red btn-arrow">Залишити заявку<i class="arw" aria-hidden="true"></i></span></a>`;
+    const filler = !rest ? '' : `<a class="svc svc-cta${rest > 1 ? ' wide' : ''}" style="--fc:${rest};--fc2:${t.cards.length % 2 ? 1 : 2}" href="#booking" data-svc="Інше — підкаже адміністратор"><img class="cta-doc" src="img/cta-${t.cta || t.id}.webp" style="object-position:${({care:'50% 12%',inj:'50% 30%',laser:'30% 35%',derm:'70% 50%',hair:'50% 50%',body:'50% 50%'})[t.cta || t.id] || '50% 50%'}" alt="" loading="lazy" decoding="async"><span class="cat">Не знаєте, що обрати?</span><div class="cta-txt"><h3>Підкажемо процедуру</h3><p>Назву процедури знати не обов’язково. Залиште номер: передзвонимо й порадимо, з чого почати.</p></div><span class="btn btn-red btn-arrow">Залишити заявку<i class="arw" aria-hidden="true"></i></span></a>`;
     return `<div class="panel${i ? '' : ' on'}" data-panel="${t.id}">` +
       cards + filler + `<div class="svc-detail" aria-live="polite"></div></div>`;
   }).join('');
@@ -139,7 +189,7 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
       openModal(`<div class="eq-g">${q.video ? `<video class="eq-ph" src="${q.video}" poster="${src}" autoplay muted loop playsinline controls></video>` : `<img class="eq-ph" src="${src}" alt=""${at}>`}<div class="eq-t"><h3>${esc(q.title || name)}</h3>` +
         q.parts.map(([h, t]) => `<h4>${esc(h)}</h4><p>${esc(t)}</p>`).join('') +
         (list ? `<h4>${esc(q.listTitle || 'Для чого')}</h4><ul class="d-list">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
-        '<h4>Ціни</h4>' + q.svc.map(s => { const c = find(s).c; return `<button type="button" class="eq-row" data-price="${esc(s)}"><span>${esc(s)}</span><b>${FROM} ${fmt(c.first || span(c).lo)}&nbsp;${c.cur || CUR}</b><i class="arw" aria-hidden="true"></i></button>`; }).join('') +
+        '<h4>Ціни</h4>' + q.svc.map(s => { const c = find(s).c; return `<button type="button" class="eq-row" data-price="${esc(s)}"><span>${esc(s)}</span><b>${FROM} ${fmt(c.first || span(c).lo)}&nbsp;${c.cur || CUR}</b><small class="eq-all">усі ціни</small><i class="arw" aria-hidden="true"></i></button>`; }).join('') +
         `<a class="btn btn-red btn-arrow" href="#booking" data-svc="${esc(q.svc[0])}"><span>Записатися</span><i class="arw" aria-hidden="true"></i></a></div></div>`, tile.querySelector('.tag').textContent, q.title || name, true);
     });
   });
@@ -149,24 +199,48 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
     if (!phone) modal.close();
     document.querySelector(`.tab[data-tab="${f.t.id}"]`).click();
     const card = panelsEl.querySelector(`.panel[data-panel="${f.t.id}"] .svc[data-i="${f.i}"]`);
-    if (phone || !card.classList.contains('open')) card.querySelector('.more-btn').click();
+    if (phone || !card.classList.contains('open')) card.click();
+    if (phone) return;
+    // вікно, закриваючись, повертає фокус на плитку обладнання й прокручує до неї — тому самі ведемо до послуги й підсвічуємо її
+    requestAnimationFrame(() => { card.focus({ preventScroll: true });
+      scrollTo({ top: card.getBoundingClientRect().top + scrollY - Math.min(140, innerHeight * .16), behavior: 'smooth' });
+      card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 2400); });
   });
+  // рядок прайсу — як питання в FAQ: клік по всьому рядку розгортає прайс одразу під ним, повторний клік згортає
+  panelsEl.addEventListener('keydown', e => { const c = e.target.closest('article.svc'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); c.click(); } });
   panelsEl.addEventListener('click', e => {
-    const opened = !e.target.closest('a') && e.target.closest('.svc.open');
-    const b = e.target.closest('.more-btn') || (opened && opened.querySelector('.more-btn')); if (!b) return;
-    const card = b.closest('.svc'), panel = b.closest('.panel'), box = panel.querySelector('.svc-detail');
+    const card = e.target.closest('article.svc'); if (!card) return;
+    const panel = card.closest('.panel'), box = panel.querySelector('.svc-detail');
     const data = PRICES.find(t => t.id === panel.dataset.panel).cards[+card.dataset.i];
     if (innerWidth <= 700 && modal.showModal) {   // телефон: окреме вікно, щоб не губити місце на сторінці
       openModal(detail(data), data.cat, data.title, false); return;
     }
-    const wasOpen = card.classList.contains('open');
-    panel.querySelectorAll('.svc.open').forEach(c => { c.classList.remove('open'); c.querySelector('.more-btn').textContent = 'Весь прайс'; });
-    if (wasOpen) { box.classList.remove('on'); return; }
-    card.classList.add('open'); b.textContent = 'Згорнути';
-    box.innerHTML = detail(data);
-    box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
-    setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: box.offsetHeight > innerHeight - 100 ? 'start' : 'nearest' }), 60);
+    const wasOpen = card.classList.contains('open'), y0 = card.getBoundingClientRect().top;
+    panel.querySelectorAll('.svc.open').forEach(c => { c.classList.remove('open'); c.setAttribute('aria-expanded', 'false'); });
+    box.classList.remove('on');
+    if (!wasOpen) {
+      card.classList.add('open'); card.setAttribute('aria-expanded', 'true');
+      card.after(box); box.innerHTML = detail(data); void box.offsetWidth; box.classList.add('on');
+    }
+    scrollBy(0, card.getBoundingClientRect().top - y0);   // рядок лишається там, де по ньому клікнули, навіть коли вище згорнувся інший
   });
+})();
+
+// прайс: фото при наведенні рівно на два рядки — центр на нижній лінії рядка; під останнім рядком лишаємо для нього місце
+(() => {
+  const P = document.getElementById('svcPanels'); if (!P || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const fit = () => P.querySelectorAll('.panel').forEach(panel => {
+    const rows = [...panel.querySelectorAll('article.svc')], cta = panel.querySelector('.svc-cta'), wide = innerWidth > 900 && panel.classList.contains('on');
+    if (!wide) return;
+    const big = innerWidth >= 1366;
+    rows.forEach((r, i) => { const ph = r.querySelector('.svc-ph'); if (!ph) return;
+      const h = r.offsetHeight, n = rows[i + 1], up = !n && rows[i - 1], o = up || n, t = o && o.querySelector('.price'), R = r.getBoundingClientRect();   // останній рядок — фото вгору, щоб не закривати «Залишити заявку»
+      const H = !o ? 2 * h : big || !t ? h + o.offsetHeight : up ? R.bottom - t.getBoundingClientRect().top : t.getBoundingClientRect().bottom - R.top;
+      ph.style.height = Math.round(H) + 'px'; ph.style.top = up ? Math.round(h - H) + 'px' : ''; ph.style.setProperty('--rh', Math.round(up ? H - h : h) + 'px'); });
+  });
+  fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  P.addEventListener('pointerenter', fit); P.addEventListener('click', () => requestAnimationFrame(fit));
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => requestAnimationFrame(fit)));
 })();
 
 // вкладки послуг
@@ -174,7 +248,19 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   const row = b.parentElement; if (row.scrollWidth > row.clientWidth + 4) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
   document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === b.dataset.tab));
+  tabsNav();
 });
+// стрілки біля напрямів перемикають сам напрям: підкреслення й крапка переходять на сусідній
+function tabsNav() {
+  const n = document.querySelector('.tabs-nav'), tabs = [...document.querySelectorAll('.tab')]; if (!n || !tabs.length) return;
+  const i = tabs.findIndex(x => x.classList.contains('on')), [prev, next] = n.querySelectorAll('.rbtn');
+  prev.disabled = i < 1; next.disabled = i >= tabs.length - 1; navRing(n, (i + 1) / tabs.length);
+  if (!n._on) { n._on = 1; prev.onclick = () => { const k = tabs.findIndex(x => x.classList.contains('on')); if (k > 0) tabs[k - 1].click(); }; next.onclick = () => { const k = tabs.findIndex(x => x.classList.contains('on')); if (k < tabs.length - 1) tabs[k + 1].click(); }; }
+}
+tabsNav();
+{ const row = document.getElementById('svcTabs');
+  if (row) { const f = () => { row.classList.toggle('fl', row.scrollLeft > 4); row.classList.toggle('fr', row.scrollLeft < row.scrollWidth - row.clientWidth - 4); };
+    row.addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f(); } }
 
 // ФОРМА-ЗАЯВКА: кілька процедур, до кожної — свій бажаний спеціаліст; точний час узгоджує адміністратор.
 // Хто що виконує — поле who у js/prices.js
@@ -213,11 +299,11 @@ const setPick = (v, on) => {
     li.append(el('b', '', v));
     if (whoOf[v].length) {
       const s = el('select'); s.setAttribute('aria-label', 'Спеціаліст: ' + v);
-      s.add(new Option('Підбере адміністратор', ''));
+      s.add(new Option('Порадить адміністратор', ''));
       whoOf[v].forEach(p => s.add(new Option(PEOPLE[p], p)));
       if (whoOf[v].includes(prefer)) s.value = prefer;
       li.append(s); makeDD(s);
-    } else li.append(el('span', 'picked-n', 'Підбере адміністратор'));
+    } else li.append(el('span', 'picked-n', 'Порадить адміністратор'));
     li.append(x); picked.append(li);
   }
   pickText();
@@ -332,6 +418,13 @@ document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', 
   const t = document.querySelector('.tab[data-tab="' + a.dataset.go + '"]'); if (t) t.click();
 }));
 
+// стрілки гортання: тонке коло, на «Далі» коло заповнюється — скільки вже прогорнуто (p від 0 до 1)
+function navRing(nav, p) {
+  if (!nav) return;
+  if (!nav._bar) { [...nav.querySelectorAll('.rbtn')].forEach((b, i) => b.insertAdjacentHTML('afterbegin', `<svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23.25"/>${i ? '<circle class="bar" cx="24" cy="24" r="23.25" pathLength="1"/>' : ''}</svg>`)); nav._bar = nav.querySelector('.bar'); }
+  if (nav._bar) nav._bar.style.strokeDashoffset = 1 - Math.min(1, Math.max(0, p));
+}
+
 // каруселі: стрілки, перетягування мишею
 document.querySelectorAll('.rail-wrap').forEach(w => {
   const r = w.querySelector('.rail'), prev = w.querySelector('[data-prev]'), next = w.querySelector('[data-next]');
@@ -341,6 +434,7 @@ document.querySelectorAll('.rail-wrap').forEach(w => {
     // картки, що виходять за правий край, м'яко тануть (сильніше — що далі за край)
     const rr = r.getBoundingClientRect().right, fade = Math.min(Math.max(innerWidth * .09, 70), 200);
     dimRail(r, r.closest('.dirs') ? 1 : .35);
+    if (!w._go) navRing(w.querySelector('.rail-nav'), r.scrollWidth > r.clientWidth ? (r.scrollLeft + r.clientWidth) / r.scrollWidth : 1);
   };
   const step = () => Math.max(r.clientWidth * .75, 280);
   const go = d => w._go ? w._go(d) : r.scrollBy({ left: d * step() });
@@ -462,7 +556,7 @@ if (isSeq) {
 
 // поява карток: кожна секція — свій ефект; ті, що з'являються разом, — по черзі
 {
-  const groups = [['.dirs .dir', 'appear'], ['#results .ba', 'slide'], ['#reviews .rw', 'fade'], ['#equipment .tile', 'blur'], ['#about .abt-c', 'fade'], ['#bookForm, .foot-card, .foot-main .map', 'fade']];
+  const groups = [['.dirs .dir', 'appear'], ['#results .ba', 'slide'], ['#reviews .rw', 'fade'], ['#equipment .tile', 'blur'], ['#about .abt-cols > div', 'fade'], ['#bookForm, .foot-card, .foot-main .map', 'fade']];
   const aio = new IntersectionObserver(es => {
     es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
       .forEach((e, n) => { e.target.style.setProperty('--ad', Math.min(n, 7) * 110 + 'ms'); e.target.classList.add('anim-in'); aio.unobserve(e.target);
@@ -484,23 +578,28 @@ if (isSeq) {
         const cols = Array.from({ length: n }, () => ({ h: 0, ids: [], ends: [] })), vy = []; let s = 0;
         items.map((_, i) => [rnd(), i]).sort((a, b) => a[0] - b[0]).forEach(([, i]) => {
           const v = isV(items[i]), c = cols.reduce((a, b) => b.h < a.h ? b : a);
-          if (v) vy.push([cols.indexOf(c), c.h, c.h + H[i]]);
+          if (v) vy.push([cols.indexOf(c), c.h, c.h + H[i], c.ids.length]);
           c.ids.push(i); c.h += H[i] + gap; c.ends.push(c.h);
         });
         const hs = cols.map(c => c.h); s += Math.abs(Math.max(...hs) - Math.min(...hs) - 60) * 2;
         cols.forEach((c, x) => { if (x) c.ends.forEach(e => cols[x - 1].ends.forEach(q => { const z = Math.abs(e - q); if (z < 44) s += 44 - z; })); });
         vy.forEach((a, x) => vy.slice(x + 1).forEach(b => { const far = Math.max(a[1], b[1]) - Math.min(a[2], b[2]), dx = Math.abs(a[0] - b[0]);
-          if (dx < 2 && far < 120) s += 300 + (120 - far);   // у сусідніх колонках відео не стоять поруч
+          if (dx < 2 && far < 40) s += 300 + (40 - far);   // у сусідніх колонках відео не стоять впритул
           if (Math.abs(a[1] - b[1]) < 100) s += 60; }));
+        const vt = vy.map(v => v[1]).sort((a, b) => a - b);   // одне відео на самому верху, друге — нижче, після картки з текстом
+        s += Math.max(0, (vt[0] || 0) - 10) * 4 + Math.max(0, 180 - (vt[1] || 999)) * 4 + Math.max(0, (vt[1] || 0) - 480) * 3;
+        const mid = n === 4 ? [1, 2] : [1];   // колонки, над якими стоїть кнопка «Показати всі відгуки» (низ згорнутого блоку — 820px)
+        vy.forEach(v => { const o = Math.min(v[2], 830) - Math.max(v[1], 600); if (mid.includes(v[0]) && o > 0) s += 500 + o * 4; });
+        if (n === 4 && vy.length > 2) { const l = vy.reduce((a, b) => b[1] > a[1] ? b : a); s += (l[0] !== 3 ? 400 : 0) + (l[3] !== 2 ? 300 : 0) + (vy.reduce((x, y) => y[1] < x[1] ? y : x)[0] !== 2 ? 400 : 0); }   // третє відео — у четвертій колонці, третім
         if (isV(items[cols[0].ids[0]])) s += 60;
         if (!top || s < top.s) top = { s, cols: cols.map(c => c.ids) };
       }
       return top.cols;
     };
-    const sec = box.closest('section'), bg = () => sec.style.setProperty('--bgw', Math.ceil(Math.max(sec.offsetWidth, (sec.offsetHeight + 320) * 1.3389)) + 'px');   // пропорції img/bg-reviews.jpg + запас на розкриті картки
+    const sec = box.closest('section');
     const lay = () => {
-      const n = innerWidth <= 900 ? 1 : innerWidth <= 1300 ? 3 : 4;
-      if (n === now) { if (!box.querySelector('.open')) bg(); return; }
+      const n = innerWidth <= 900 ? 1 : innerWidth < 1120 ? 3 : 4;   // 4 колонки від 1120px
+      if (n === now) return;
       now = n; box.classList.remove('set');
       const cols = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'rw-col' }));
       if (n === 1) box.replaceChildren(...items); else { box.replaceChildren(...cols); cols[0].append(...items); }
@@ -508,12 +607,16 @@ if (isSeq) {
       items.forEach(it => { const q = it.querySelector('blockquote'); if (!q) return; const o = it.matches('.open');
         it.classList.remove('long'); it.classList.toggle('long', o || q.offsetHeight > parseFloat(getComputedStyle(q).lineHeight) * (n > 1 ? 6.5 : 9.5)); });
       if (n > 1) { best(n, parseFloat(getComputedStyle(cols[0]).rowGap) || 16).forEach((ids, c) => cols[c].append(...ids.map(i => items[i]))); box.classList.add('set'); }
-      bg();
     };
     lay(); addEventListener('resize', lay); document.fonts.ready.then(() => { now = 0; lay(); });
     // «Читати далі» розкриває текст у самій картці
     box.addEventListener('click', e => { const b = e.target.closest('.rw-more'); if (!b) return;
       const o = b.closest('.rw-c').classList.toggle('open'); b.textContent = o ? 'Згорнути' : 'Читати далі'; b.setAttribute('aria-expanded', o); });
+    // уся секція: спершу видно приблизно екран відгуків, решта під білим розмиттям
+    const all = sec.querySelector('.rw-all button');
+    if (all) all.onclick = () => { const o = sec.classList.toggle('all'); all.setAttribute('aria-expanded', o);
+      all.firstChild.textContent = o ? 'Згорнути відгуки' : 'Показати всі відгуки'; all.querySelector('.arw').className = 'arw ' + (o ? 'arw-u' : 'arw-d');
+      if (!o) sec.scrollIntoView({ behavior: 'smooth' }); };
   }
 }
 
@@ -576,13 +679,22 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
     const lift = () => { if (cur.matches(':popover-open')) cur.hidePopover(); cur.showPopover(); }; lift();
     new MutationObserver(m => { if (m.some(x => x.target.open)) lift(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
   }
-  const HOT = 'a,button,select,label,summary,[role=button],.co .pt,.tab,.slot';
+  const HOT = 'a,button,select,label,summary,[role=button],.co .pt,.tab,.slot,#svcPanels .svc';
   const TXT = 'input:not([type=checkbox]):not([type=radio]),textarea';
+  let hot = null, inv = false;   // на червоних кнопках курсор білий, інакше зливається
+  // зовнішнє коло доганяє точку: точка завжди під мишею, коло підтягується з легкою затримкою й центрується на ній
+  let mx = 0, my = 0, rx = null, ry = 0, raf = 0;
+  const tick = () => { rx += (mx - rx) * .2; ry += (my - ry) * .2;
+    if (Math.abs(mx - rx) < .15 && Math.abs(my - ry) < .15) { rx = mx; ry = my; raf = 0; } else raf = requestAnimationFrame(tick);
+    cur.style.transform = `translate(${rx}px,${ry}px)`; cur.style.setProperty('--dx', (mx - rx).toFixed(1) + 'px'); cur.style.setProperty('--dy', (my - ry).toFixed(1) + 'px'); };
   addEventListener('pointermove', e => {
-    cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    mx = e.clientX; my = e.clientY; if (rx === null) { rx = mx; ry = my; } if (!raf) raf = requestAnimationFrame(tick);
     const t = e.target.closest ? e.target : null;
     cur.classList.toggle('off', !!(t && t.closest(TXT)));
-    cur.classList.toggle('act', !!(t && t.closest(HOT)));
+    const h = t && t.closest(HOT);
+    if (h !== hot) { hot = h; const c = h && getComputedStyle(h).backgroundColor.match(/[\d.]+/g); inv = !!(c && +c[0] > 150 && +c[1] < 90 && +c[2] < 90 && (c[3] === undefined || +c[3] > .5)); }
+    cur.classList.toggle('inv', inv);
+    cur.classList.toggle('act', !!h); cur.classList.toggle('nav', !!(t && t.closest('.rbtn')));   // над стрілками гортання курсор стає маленькою червоною крапкою
   }, { passive: true });
   document.addEventListener('pointerleave', () => cur.classList.add('off'));
   document.addEventListener('pointerenter', () => cur.classList.remove('off'));
@@ -668,9 +780,9 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
 });
 
 // стрілки до рядків, що гортаються: напрями послуг; лікарі й відгуки на телефоні
-document.querySelectorAll('.rail-nav[data-rail]').forEach(n => {
+document.querySelectorAll('.rail-nav[data-rail]:not(.tabs-nav)').forEach(n => {
   const r = document.querySelector(n.dataset.rail), [prev, next] = n.children; if (!r) return;
-  const upd = () => { if (n.matches('.tabs-nav')) n.classList.toggle('off', r.scrollWidth <= r.clientWidth + 4); prev.disabled = r.scrollLeft < 4; next.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 4; };
+  const upd = () => { n.classList.toggle('none', r.scrollWidth <= r.clientWidth + 4); prev.disabled = r.scrollLeft < 4; next.disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 4; navRing(n, r.scrollWidth > r.clientWidth ? (r.scrollLeft + r.clientWidth) / r.scrollWidth : 1); };
   prev.onclick = () => r.scrollBy({ left: -r.clientWidth * .8, behavior: 'smooth' }); next.onclick = () => r.scrollBy({ left: r.clientWidth * .8, behavior: 'smooth' });
   r.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); addEventListener('load', upd); upd();
 });
@@ -769,7 +881,7 @@ function dimRail(r, minO) {
       const card = row.children[1].offsetLeft - row.children[0].offsetLeft, max = Math.round(dist / card);   // їде цілими картками — вони завжди стоять у сітці
       const n = Math.min(max, Math.max(0, Math.round((top - stage.getBoundingClientRect().top - hold) / card)));
       row.style.transform = 'translate3d(' + (n === max ? -dist : -n * card) + 'px,0,0)';
-      prev.disabled = n < 1; next.disabled = n >= max;
+      prev.disabled = n < 1; next.disabled = n >= max; navRing(next.parentElement, (n + 1) / (max + 1));
     };
     // стрілка прокручує сторінку рівно на одну картку: ряд їде разом зі скролом
     const go = d => {

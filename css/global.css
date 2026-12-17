@@ -75,12 +75,20 @@
     border:1px solid var(--white);background:rgba(var(--white-rgb),.25);box-shadow:0 0 0 1px rgba(var(--black-rgb),.18),0 1px 6px rgba(var(--black-rgb),.25);
     transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .2s;will-change:transform}
   .cur::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--white);transition:background .25s}
-  .cur.act{width:16px;height:16px;margin:-8px 0 0 -8px;border-color:var(--red-light);background:rgba(var(--red-light-rgb),.3);box-shadow:none;animation:curPulse 1.6s ease-out infinite}
-  .cur.act::before{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red-light)}
+  /* над кнопками й посиланнями — як активна точка на обличчі: червона, хвиля від неї розходиться й тане (без білого контуру) */
+  .cur::before{transition:background .25s,width .25s,height .25s,margin .25s,opacity .2s}
+  .cur.act{width:18px;height:18px;margin:-9px 0 0 -9px;border-color:transparent;background:rgba(var(--red-light-rgb),.32);box-shadow:none;animation:curPulse 1.6s ease-out infinite}
+  .cur.act::before{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red)}
+  /* над стрілками гортання — лише маленька червона крапка: кнопка сама реагує колом */
+  .cur.nav.nav{width:8px;height:8px;margin:-4px 0 0 -4px;border-color:var(--red);background:var(--red);box-shadow:0 0 0 1px rgba(var(--white-rgb),.5)}
+  .cur.act.inv{background:rgba(var(--white-rgb),.3);animation-name:curPulseW}.cur.act.inv::before{background:var(--white)}
+  .cur.nav.nav::before{opacity:0}.cur.nav.nav{animation:none}
   /* у вікнах тло світле — курсор червоний, щоб його було видно */
   html.modal-open .cur{border-color:var(--red);background:rgba(var(--red-rgb),.14);box-shadow:none}html.modal-open .cur::before{background:var(--red)}
   .cur.off{opacity:0}
-  @keyframes curPulse{0%{box-shadow:0 0 0 0 rgba(var(--white-rgb),.75),0 0 0 0 rgba(var(--red-light-rgb),.35)}100%{box-shadow:0 0 0 20px rgba(var(--white-rgb),0),0 0 0 20px rgba(var(--red-light-rgb),0)}}
+  .cur::before{translate:var(--dx,0) var(--dy,0)}
+  @keyframes curPulseW{0%{box-shadow:0 0 0 0 rgba(var(--white-rgb),.6)}100%{box-shadow:0 0 0 16px rgba(var(--white-rgb),0)}}
+  @keyframes curPulse{0%{box-shadow:0 0 0 0 rgba(var(--red-light-rgb),.5)}100%{box-shadow:0 0 0 16px rgba(var(--red-light-rgb),0)}}
 }
 
 /* ── Піраміда догляду (Про клініку) ── */
@@ -971,7 +979,6 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 .arw,.dd-btn i{flex:none;display:block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
 .arw-l{transform:rotate(180deg)}.arw-u{transform:rotate(-90deg)}.arw-d{transform:rotate(90deg)}
 .dd-btn i{transform:rotate(90deg);transition:transform .25s}.dd.open .dd-btn i{transform:rotate(-90deg)}
-.rbtn{display:inline-grid;place-items:center;padding:0}
 .map-open .arw{width:18px;height:18px}
 
 /* ── Кнопка зі стрілкою .btn-arrow: пігулка з колом; при наведенні стрілка виїжджає праворуч, а зліва заїжджає нова.
@@ -1000,8 +1007,8 @@ html #bookForm .btn.btn-arrow.btn-arrow.btn-arrow,html .mnav .btn.btn-arrow.btn-
 
 /* Усі кнопки при наведенні трохи піднімаються */
 @media (hover:hover){
-  :is(.btn,.more-btn,.rbtn,.plus,.to-top.on){transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,border-color .25s,opacity .25s!important}
-  :is(.btn,.more-btn,.rbtn,.plus,.to-top.on):hover,.svc-cta:hover .btn{transform:translateY(-1.5px)!important}
+  :is(.btn,.more-btn,.plus,.to-top.on){transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,border-color .25s,opacity .25s!important}
+  :is(.btn,.more-btn,.plus,.to-top.on):hover,.svc-cta:hover .btn{transform:translateY(-1.5px)!important}
 }
 
 /* Написи на кнопках — як меню й лічильник: капс, 12px, +12% */
@@ -1030,11 +1037,9 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.map .map-open.map-op
 
 /* Каруселі: замість смужки — стрілки */
 .ba-sec .rail-nav{display:flex;gap:8px}
-.rail-nav .rbtn{width:var(--pill-h);height:var(--pill-h)}
 .rail-nav-m{display:none}
 @media (max-width:700px){
   .rail-nav-m{display:flex;justify-content:flex-end;margin-top:20px}
-  .rail-nav .rbtn{width:44px;height:44px}
 }
 
 
@@ -1058,9 +1063,8 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.map .map-open.map-op
 @media (min-width:701px) and (max-width:900px){#svcPanels .panel .svc-cta{display:flex;grid-column:span var(--fc2,1)}}
 
 /* Вузьке вікно комп'ютера: 3 картки в ряд замість 4, меню — не на склі хіро */
-@media (min-width:901px) and (max-width:1300px){
+@media (min-width:901px) and (max-width:1119px){
   .dirs-row>.dir{width:calc(4 * var(--col) + 3 * var(--gut))}
-  .team{grid-template-columns:repeat(3,minmax(0,1fr))}.team .doc:nth-child(4){display:none}
 }
 @media (min-width:901px) and (max-width:1060px){
   .head .navline.navline{gap:12px}.head .navline.navline a{font-size:11px;letter-spacing:.02em}
@@ -1113,7 +1117,7 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.map .map-open.map-op
   .dirs-row.rail,.res-row.rail{gap:var(--gut);margin-inline:0;padding-inline:0;scroll-padding-inline:0}
   .res-row.rail>.case{width:calc((100% - 3 * var(--gut)) / 4)}
 }
-@media (min-width:901px) and (max-width:1300px){.res-row.rail>.case{width:calc((100% - 2 * var(--gut)) / 3)}}
+@media (min-width:901px) and (max-width:1119px){.res-row.rail>.case{width:calc((100% - 2 * var(--gut)) / 3)}}
 @media (min-width:701px) and (max-width:900px){.res-row.rail>.case,.dirs-row.rail>.dir{width:calc((100% - var(--gut)) / 2)}}
 
 /* Вікна: прокрутка в кольорах сайту */
@@ -1151,7 +1155,7 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.map .map-open.map-op
 @media (min-width:901px){.fc-list{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}}
 @media (min-width:901px) and (max-width:1040px){.ba-sec .case .case-cap{padding-inline:14px}.case-cap b{font-size:15px;letter-spacing:-.01em}.case-cap small{letter-spacing:-.02em}}
 
-/* ВІДГУКИ: мозаїка по сітці. Колонка = 3 колонки сітки; 4 в ряд від 1301px, 3 на 901–1300; на планшеті (по 2) і телефоні — стрічка.
+/* ВІДГУКИ: мозаїка по сітці. Колонка = 3 колонки сітки; 4 в ряд від 1120px, 3 на 901–1119; на планшеті (по 2) і телефоні — стрічка.
    Картки по колонках розкладає js/redesign.js; кожна картка своєї висоти, низ колонок нерівний */
 .rw{display:flex;align-items:flex-start;gap:var(--gut)}
 .rw-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--gut)}
@@ -1201,38 +1205,276 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.map .map-open.map-op
 /* фон відгуків: розмір рахує js/redesign.js, щоб картинка не стрибала, коли картка розкривається */
 #reviews::before{background-position:center top;background-size:var(--bgw,cover) auto}
 
-/* ПРО КЛІНІКУ: відео із заголовком і фактами, під ним три картки зі зсувом */
-.abt-v{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(32px,4vw,72px);min-height:clamp(560px,43vw,840px);padding:clamp(28px,3.2vw,60px);border-radius:var(--r-xl);background:var(--dark);color:var(--white)}
-.ab-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:0 100%;pointer-events:none}   /* збільшено, щоб сховати водяний знак угорі праворуч */
-.abt-v::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--dark-rgb),.8),rgba(var(--dark-rgb),.55) 48%,rgba(var(--dark-rgb),.08) 82%),linear-gradient(0deg,rgba(var(--dark-rgb),.72),transparent 46%)}
-.abt-v h2{max-width:13em;margin:16px 0 0;color:var(--white);text-wrap:balance}
-.abt-l{max-width:35em;margin:24px 0 0;font-size:var(--fs-lead);line-height:1.55;color:rgba(var(--white-rgb),.9)}
-.abt-b{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.abt-f{display:flex;margin:0;padding:0;list-style:none}
-.abt-f li+li{margin-left:clamp(18px,2vw,36px);padding-left:clamp(18px,2vw,36px);border-left:1px solid var(--vline-on-dark)}
-.abt-f b{display:block;font-weight:var(--fw-regular);font-size:var(--fs-h4);letter-spacing:-.01em;line-height:1.25}
-.abt-f small{display:block;margin-top:6px;font-size:var(--fs-small);color:rgba(var(--white-rgb),.78)}
-.abt-v .btn{flex:none}
-.abt-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);align-items:start;margin-top:clamp(32px,4vw,72px)}
-.abt-c img{display:block;width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;border-radius:var(--r-l)}
-.abt-c>div{padding:28px 24px 0 0}
-.abt-c h3{margin:0 0 12px;font-weight:var(--fw-light);font-size:clamp(24px,2.05vw,38px);letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
-.abt-c p{max-width:25em;margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}
-@media (min-width:901px){.abt-c.up{display:flex;flex-direction:column-reverse}.abt-c.up>div{padding:0 24px 32px 0}}
+/* ═════ СТИЛЬ 2 (17.12.2026): менше карток і заливок, малі кути, тонкі лінії, скло — акцентом ═════ */
+
+/* Стрілки гортання: тонке коло, при наведенні трохи більшає й темнішає; на «Далі» коло-прогрес */
+.rbtn{position:relative;display:inline-grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:none;font:inherit;color:var(--ink2);cursor:pointer;transition:scale .6s cubic-bezier(.19,1,.22,1),color .35s}
+.rbtn:hover{scale:1.1;color:var(--ink)}
+.rbtn .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;rotate:-90deg;fill:none;stroke:rgba(var(--ink-rgb),.14);transition:stroke .35s;pointer-events:none}
+.rbtn:hover .ring{stroke:rgba(var(--ink-rgb),.42)}
+.rbtn .ring .bar{stroke:var(--red);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.76,0,.24,1)}
+.rbtn .arw{width:18px;height:18px;transition:translate .5s cubic-bezier(.19,1,.22,1)}
+.rbtn:hover .arw:not(.arw-l){translate:3px 0}.rbtn:hover .arw-l{translate:-3px 0}
+.rbtn:disabled{pointer-events:none}
+.rbtn:disabled .arw{opacity:.3}.rbtn:disabled .ring{stroke:rgba(var(--ink-rgb),.08)}   /* у кінці гасне лише стрілка, червоне коло лишається яскравим */
+.rail-nav.none{display:none}   /* усе вміщується — гортати нічого */
+.tabs-nav.off{display:flex!important}
+@media (max-width:900px){.rail-nav .rbtn{width:48px;height:48px}}
+
+/* ПОСЛУГИ І ЦІНИ: прайс рядками на тонких лініях */
+#svcPanels .panel.on{display:block;border-top:1px solid var(--line)}
+#svcPanels article.svc:not(.svc-cta){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;min-height:0;height:auto;padding:28px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;transition:background .3s}
+#svcPanels article.svc:not(.svc-cta)>div:first-child{grid-column:1/8;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);align-items:baseline}
+#svcPanels article.svc:not(.svc-cta) .cat{display:none}
+#svcPanels article.svc:not(.svc-cta) h3{margin:0;font-size:var(--fs-h4);font-weight:var(--fw-light);letter-spacing:-.02em}
+#svcPanels article.svc:not(.svc-cta) p{margin:0;font-size:var(--fs-small);color:var(--ink2)}
+#svcPanels article.svc:not(.svc-cta) .foot{grid-column:8/13;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin:0;padding:0}
+#svcPanels article.svc:not(.svc-cta) .price{font-weight:var(--fw-light)}
+#svcPanels .svc-cta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;min-height:0;height:auto;margin-top:40px;padding:36px 40px;border-radius:var(--r-l);overflow:hidden}
+#svcPanels .svc-cta .cat{grid-column:1/-1}
+#svcPanels .svc-cta .cta-txt{grid-column:1/9;display:flex;gap:var(--gut);align-items:baseline}
+#svcPanels .svc-cta .cta-txt h3{flex:none;margin:0}
+#svcPanels .svc-cta .cta-txt p{margin:0;max-width:34em}
+#svcPanels .svc-cta .btn{grid-column:10/13;justify-self:end;align-self:center;margin:0}
 @media (max-width:900px){
-  .abt-v{min-height:0;padding:28px 22px}
+  #svcPanels article.svc:not(.svc-cta){grid-template-columns:minmax(0,1fr) auto;row-gap:12px;padding:22px 0}
+  #svcPanels article.svc:not(.svc-cta)>div:first-child{grid-column:1/-1;grid-template-columns:1fr;row-gap:6px}
+  #svcPanels article.svc:not(.svc-cta) .foot{grid-column:1/-1}
+  #svcPanels .svc-cta{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:28px 22px}
+  #svcPanels .svc-cta .cta-txt{flex-direction:column;gap:8px}
+}
+
+/* ВІДГУКИ: спокійний теплий фон на всю ширину, скляні картки, згортання */
+#reviews.rw-sec{background:var(--cream);margin-inline:0;max-width:none;padding-inline:var(--pad);border-radius:0}
+#reviews .rw-c{background:rgba(var(--white-rgb),.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(var(--ink-rgb),.07);box-shadow:none;border-radius:var(--r-l)}
+#reviews .rw-v{border-radius:var(--r-l)}
+.rw-all{display:none}
+@media (min-width:901px){
+  #reviews:not(.all) .rw{position:relative;max-height:820px;overflow:hidden}
+  #reviews:not(.all) .rw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(180deg,rgba(var(--cream-rgb),0),var(--cream) 82%);pointer-events:none}
+  .rw-all{display:flex;justify-content:center;position:relative;z-index:2;margin-top:-56px}
+  #reviews.all .rw-all{margin-top:48px}
+}
+
+/* ДО І ПІСЛЯ: без рамки, підпис під фото */
+#results .case{border:0;box-shadow:none;background:none}
+#results .case .ba.ba{border-radius:var(--r-m)}
+
+/* ОБЛАДНАННЯ: курсив лише в заголовках секцій */
+#equipment .tile h3 .it{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit}
+
+/* ЛІКАРІ: видовжені портрети; карток може бути 5–6 — гортаються стрілками біля заголовка */
+.sh-side{display:flex;align-items:flex-end;gap:clamp(24px,3vw,48px)}
+.rail-nav-d{flex:none}
+@media (min-width:901px){
+  .team{display:flex;gap:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .team::-webkit-scrollbar{display:none}
+  .team .doc{flex:none;width:calc((100% - 3 * var(--gut)) / 4);height:auto;aspect-ratio:3/4;scroll-snap-align:start}
+}
+@media (min-width:901px) and (max-width:1300px){.team .doc{width:calc((100% - 2 * var(--gut)) / 3)}}
+@media (max-width:900px){.rail-nav-d{display:none!important}}
+
+#svcPanels article.svc:not(.svc-cta){cursor:pointer;outline:none}
+#svcPanels article.svc:not(.svc-cta) h3{transition:color .3s}
+#svcPanels article.svc:not(.svc-cta):is(:hover,:focus-visible,.open) h3{color:var(--red)}
+#svcPanels .svc.svc.open,#svcPanels .svc.svc.open:hover{background:none;color:inherit;border-bottom-color:transparent}
+#svcPanels .svc.svc.open p{color:var(--ink2)}#svcPanels .svc.svc.open .price small{color:var(--ink3)}
+.svc-x{position:relative;flex:none;justify-self:end;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;transition:background .3s,border-color .3s,rotate .5s cubic-bezier(.19,1,.22,1)}
+.svc-x::before,.svc-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;margin:-.5px 0 0 -6px;background:var(--ink);transition:background .3s}
+.svc-x::after{rotate:90deg}
+#svcPanels article.svc:is(:hover,:focus-visible) .svc-x{border-color:var(--ink);background:var(--ink)}
+#svcPanels article.svc.open .svc-x{rotate:45deg;border-color:var(--red);background:var(--red)}
+#svcPanels article.svc:is(:hover,:focus-visible,.open) .svc-x::before,#svcPanels article.svc:is(:hover,:focus-visible,.open) .svc-x::after{background:var(--white)}
+/* розгорнутий прайс — просто під рядком, без заливки; назва й ціна вже є в самому рядку */
+#svcPanels .svc-detail{grid-column:auto;background:none;border-radius:0;padding:0 0 clamp(32px,3vw,48px);border-bottom:1px solid var(--line)}
+#svcPanels .svc-detail .d-head{display:none}
+/* відкрита послуга виділена: рядок і прайс під ним на одному теплому тлі, що трохи виходить за краї; текст лишається на своїх місцях */
+#svcPanels article.svc.open,#svcPanels .svc-detail.on{position:relative;isolation:isolate}
+#svcPanels article.svc.open::before,#svcPanels .svc-detail.on::before{content:"";position:absolute;inset:0 calc(var(--gut) * -1.6);z-index:-1;background:var(--cream);pointer-events:none}
+#svcPanels article.svc.open::before{top:-1px;border-radius:var(--r-l) var(--r-l) 0 0}
+#svcPanels .svc-detail.on::before{border-radius:0 0 var(--r-l) var(--r-l)}
+#svcPanels .svc-detail.on{display:flow-root;border-bottom-color:transparent}
+/* вкладки напрямів — у межах контейнера; край, за яким є ще вкладки, м'яко згасає */
+@media (min-width:901px){
+  #services .tabs{margin-inline:0;padding-inline:0}
+  #services .tabs.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+  #services .tabs.fr{-webkit-mask-image:linear-gradient(270deg,transparent,#000 56px);mask-image:linear-gradient(270deg,transparent,#000 56px)}
+  #services .tabs.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+}
+
+/* ПРО КЛІНІКУ: відео на всю ширину, текст на склі, факти й три пункти на тонких лініях */
+.abt{margin-inline:calc(var(--pad) * -1)}
+.abt-band{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:clamp(600px,46vw,860px);color:var(--white);background:var(--dark)}
+.ab-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:52% 70%;pointer-events:none}   /* збільшено, щоб сховати водяні знаки на краях кадру */
+.abt-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(var(--dark-rgb),.6),transparent 42%)}
+.abt-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:clamp(48px,5vw,88px) var(--pad) 0}
+.abt-glass{grid-column:1/8;padding:clamp(28px,2.6vw,48px);border-radius:var(--r-l);background:rgba(var(--dark-rgb),.34);-webkit-backdrop-filter:blur(26px) saturate(120%);backdrop-filter:blur(26px) saturate(120%);border:1px solid rgba(var(--white-rgb),.16)}
+.abt-glass .eyebrow{color:var(--label-c-on-dark)}
+.abt-glass h2{margin:16px 0 0;color:var(--white);text-wrap:balance}
+.abt-l{max-width:32em;margin:24px 0 32px;font-size:var(--fs-lead);line-height:1.55;color:rgba(var(--white-rgb),.9)}
+.abt-f{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin:0;padding:0 var(--pad) 40px;list-style:none}
+.abt-f li{grid-column:span 4;padding-top:20px;border-top:1px solid rgba(var(--white-rgb),.45)}
+.abt-f b{display:block;font-weight:var(--fw-regular);font-size:var(--fs-h4)}
+.abt-f small{display:block;margin-top:6px;font-size:var(--fs-small);color:rgba(var(--white-rgb),.8)}
+.abt-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:clamp(48px,4vw,72px) var(--pad) 0}
+.abt-cols>div{grid-column:span 4;padding-top:24px;border-top:1px solid var(--line)}
+.abt-cols h3{margin:0 0 12px;font-weight:var(--fw-light);font-size:var(--fs-h4);letter-spacing:-.02em}
+.abt-cols p{margin:0;max-width:26em;line-height:1.6;color:var(--ink2)}
+@media (min-width:1101px){
+  .abt-band{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;padding:clamp(48px,5vw,88px) var(--pad)}
+  .abt-in{display:contents}
+  .abt-glass{grid-column:1/8;align-self:start}
+  .abt-f{grid-column:9/13;display:flex;flex-direction:column;padding:0}
+  .abt-f li{padding:20px 0}.abt-f li:last-child{border-bottom:1px solid rgba(var(--white-rgb),.45)}
+  .abt-band::after{background:linear-gradient(270deg,rgba(var(--dark-rgb),.55),transparent 50%),linear-gradient(0deg,rgba(var(--dark-rgb),.35),transparent 40%)}
+}
+@media (max-width:1100px){.abt-glass{grid-column:1/10}}
+@media (max-width:700px){
+  .abt-band{min-height:0;gap:32px}
   .ab-video{object-position:62% 50%}
-  .abt-v::after{background:linear-gradient(0deg,rgba(var(--dark-rgb),.88),rgba(var(--dark-rgb),.6))}
-  .abt-b{flex-direction:column;align-items:flex-start}
+  .abt-band::after{background:linear-gradient(0deg,rgba(var(--dark-rgb),.7),rgba(var(--dark-rgb),.25))}
+  .abt-in{padding-top:var(--pad)}.abt-glass{grid-column:1/-1;padding:24px 20px}
+  .abt-l{font-size:var(--fs-body)}
+  .abt-f{grid-template-columns:1fr;row-gap:14px}.abt-f li{grid-column:auto;padding-top:14px}
+  .abt-cols{grid-template-columns:1fr;row-gap:32px}.abt-cols>div{grid-column:auto}
+}
+
+/* КРОКИ ДОГЛЯДУ: «драбина» лишається, кути — як у всьому сайті, цифри без курсиву */
+.cpa-step{border-radius:var(--r-m)}
+.cpa-n{font-style:normal}
+@media (min-width:701px){.cpa-step em{border-radius:var(--r-s)}}
+
+/* ЗАЯВКА: та сама система кутів — форма 16, поля 10, списки 8, галочки 4; кнопки лишаються таблетками */
+.book-stage,.book-stage .form,#bookForm.form{border-radius:var(--r-xl)}
+.field select,.field input,.dd-btn,.spec-p,.picked select{border-radius:var(--r-m)}
+.dd-list{border-radius:var(--r-l)}
+.dd-list li,.dd-opt{border-radius:var(--r-s)}
+.field .dd-opt input,.form .agree input{border-radius:4px}
+
+/* ХІРО: надзаголовок тихіший і дрібніший, щоб не сперечався із заголовком */
+:is(.hero-text,.hero-glass) .eyebrow,:is(.hero-text,.hero-glass) .eyebrow :is(.eb-d,.eb-m){font-size:11px;letter-spacing:.1em}
+:is(.hero-text,.hero-glass) .eyebrow{opacity:.78}
+
+/* ОБЛАДНАННЯ: текстові плитки — біле тло й тонка лінія замість бежевої заливки */
+#equipment .tile:not(.photo){background:var(--white);border:1px solid var(--line);box-shadow:none}
+
+/* КРОКИ ДОГЛЯДУ пірамідою, як у референсі (сходинки .cpa — запасний варіант, ?steps=stairs) */
+html.v-pyr #care-plan .cpa{display:none}
+html.v-pyr #care-plan .ab-pyr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start}
+html.v-pyr #care-plan .pyr-copy{grid-column:1/6;display:block;margin:0}
+html.v-pyr #care-plan .pyr-copy .muted{margin-top:24px}
+.pyr{grid-column:6/13;display:flex;flex-direction:column;padding:0 clamp(16px,2vw,32px)}
+.pyr-fig{position:relative;width:100%;aspect-ratio:5/4;container-type:inline-size}
+.pyr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pyr-p{fill:#fbf9f7;stroke:rgba(var(--ink-rgb),.13);stroke-width:1;transform-box:fill-box;transform-origin:50% 50%;transition:fill .5s,stroke .5s,transform .8s cubic-bezier(.19,1,.22,1),opacity .9s}
+.pyr-p.on{fill:rgba(var(--red-rgb),.05);stroke:var(--red);transform:scaleX(1.05)}
+.pyr-t{position:absolute;left:50%;width:calc(var(--w) * 76%);translate:-50% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,.8cqi,6px);padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:center;cursor:pointer;outline:none;transition:opacity .9s,transform .9s cubic-bezier(.19,1,.22,1)}
+.pyr-t.top{justify-content:flex-end;padding-bottom:clamp(8px,2cqi,16px)}
+.pyr-t svg{flex:none;width:clamp(16px,3.2cqi,26px);height:auto;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;color:var(--ink3);transition:color .4s}
+.pyr-t b{font-weight:var(--fw-medium);font-size:clamp(9px,1.6cqi,13px);letter-spacing:.1em;text-transform:uppercase;line-height:1.3;transition:color .4s}
+.pyr-d{font-size:clamp(10px,1.75cqi,14px);line-height:1.35;color:var(--ink2);text-wrap:balance}
+.pyr-t.on svg{color:var(--red)}.pyr-t.on b{color:var(--red-d)}
+/* номер кроку; в активному розгортається в плашку з частотою */
+.pyr-b{--bs:clamp(30px,6cqi,44px);position:absolute;z-index:2;display:flex;align-items:center;height:var(--bs);translate:0 -50%;border-radius:999px;background:var(--white);border:1px solid var(--line);box-shadow:0 4px 14px rgba(var(--ink-rgb),.06);color:var(--red);font-style:normal;pointer-events:none;transition:background .35s,border-color .35s,color .35s,box-shadow .35s,opacity .9s,scale .9s cubic-bezier(.19,1,.22,1)}
+.pyr-b.r:not(.flip),.pyr-b.l.flip{left:var(--x);margin-left:calc(var(--bs) / -2)}
+.pyr-b.l:not(.flip),.pyr-b.r.flip{right:calc(100% - var(--x));margin-right:calc(var(--bs) / -2);flex-direction:row-reverse}
+.pb-n{flex:none;display:grid;place-items:center;width:calc(var(--bs) - 2px);font-size:clamp(12px,2cqi,15px)}
+.pb-f{display:block;max-width:0;overflow:hidden;transition:max-width .55s cubic-bezier(.19,1,.22,1)}
+.pb-f>span{display:block;padding:0 18px 0 2px;white-space:nowrap;font-size:clamp(10px,1.5cqi,12px);letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .25s}
+.pyr-b.l:not(.flip) .pb-f>span,.pyr-b.r.flip .pb-f>span{padding:0 2px 0 18px}
+.pyr-b.on{background:var(--red);border-color:var(--red);color:var(--white);box-shadow:0 10px 22px -10px rgba(var(--red-rgb),.55)}
+.pyr-b.split .f2{display:none}
+/* друга половина плашки — навпроти, на тому самому рівні */
+.pyr-b2{--bs:clamp(30px,6cqi,44px);position:absolute;z-index:2;display:flex;height:var(--bs);translate:0 -50%;border-radius:999px;background:var(--red);color:var(--white);font-style:normal;pointer-events:none;opacity:0;box-shadow:0 10px 22px -10px rgba(var(--red-rgb),.55);transition:opacity .3s}
+.pyr-b2.r{left:var(--x);margin-left:calc(var(--bs) / -2)}.pyr-b2.l{right:calc(100% - var(--x));margin-right:calc(var(--bs) / -2)}
+.pyr-b2 .pb-f>span{padding:0 14px;align-self:center}.pyr-b2 .pb-f{display:flex;align-items:center}
+.pyr-b2.split.on{opacity:1}.pyr-b2.split.on .pb-f{max-width:24em}.pyr-b2.split.on .pb-f>span{opacity:1;transition-delay:.15s}
+.pyr-b.on .pb-f{max-width:24em}.pyr-b.on .pb-f>span{opacity:1;transition-delay:.15s}
+/* поява: поверхи «складаються» знизу вгору */
+.pyr-fig:not(.in) .pyr-p,.pyr-fig:not(.in) .pyr-t{opacity:0;transform:translateY(24px)}
+.pyr-fig:not(.in) .pyr-b{opacity:0;scale:.4}
+.pyr-fig.in:not(.done) :is(.pyr-p,.pyr-t,.pyr-b){transition-delay:calc(var(--k,0) * 120ms)}
+.pyr-p[data-k="1"]{--k:1}.pyr-p[data-k="2"]{--k:2}.pyr-p[data-k="3"]{--k:3}.pyr-p[data-k="4"]{--k:4}
+@media (max-width:900px){
+  html.v-pyr #care-plan .ab-pyr{display:flex;flex-direction:column;align-items:stretch}
+  .pyr{order:2;margin-top:32px;padding:0!important}
+  .pyr-fig{max-width:min(540px,calc(100% - 270px));margin-inline:auto}
+  .pyr-p.on{transform:scaleX(1.03)}
+  .pyr-t.top{padding-bottom:8px}
 }
 @media (max-width:700px){
-  .abt-v{border-radius:var(--r-l)}
-  .abt-l{font-size:var(--fs-body)}
-  .abt-f{flex-direction:column;width:100%}
-  .abt-f li{padding-block:12px;border-top:1px solid var(--vline-on-dark)}
-  .abt-f li+li{margin-left:0;padding-left:0;border-left:0}
-  .abt-g{grid-template-columns:1fr;row-gap:36px}
-  .abt-c img{aspect-ratio:1/.8}
-  .abt-c>div{padding:18px 0 0}
+  .pyr-t.top b{display:none}
+  .pyr-fig{aspect-ratio:1/1}
+  .pyr-t{width:calc(var(--w) * 84%)}
+  .pyr-t:not(.top) svg,.pyr-t[data-k="3"] .pyr-d{display:none}
 }
-@media (min-width:701px) and (max-width:1120px){.abt-f b{font-size:18px;white-space:nowrap}.abt-f li+li{margin-left:14px;padding-left:14px}}
+
+/* ПРАЙС: наведення як у референсі — інші рядки сіріють, назва трохи зсувається, фото процедури розкривається від нижньої лінії рядка вгору й униз рівно на два рядки (розміри рахує скрипт) */
+.svc-ph{display:none}
+@media (min-width:901px){
+  #svcPanels article.svc:not(.svc-cta)>div:first-child{grid-column:1/7;grid-template-columns:repeat(6,minmax(0,1fr))}
+  #svcPanels article.svc:not(.svc-cta) h3{grid-column:1/4;padding-right:24px;font-size:clamp(20px,1.7vw,30px)}
+  #svcPanels article.svc:not(.svc-cta) p{grid-column:4/7}
+  /* 4 рівні колонки по 3 колонки сітки: назва · опис · ціна · фото і «+» */
+  #svcPanels article.svc:not(.svc-cta) .foot{grid-column:7/13;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gut)}
+  #svcPanels article.svc:not(.svc-cta) .price{grid-column:1/4}
+  #svcPanels article.svc:not(.svc-cta) .svc-x{grid-column:6/7;justify-self:end}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:901px){
+  #svcPanels article.svc:not(.svc-cta){position:relative}
+  #svcPanels .svc-ph{display:block;position:absolute;z-index:3;top:0;left:calc((100% - 11 * var(--gut)) / 12 * 9 + 9 * var(--gut));width:calc((100% - 11 * var(--gut)) / 4 + var(--gut) - 40px);height:200%;overflow:hidden;pointer-events:none;border-radius:var(--r-s);
+    clip-path:inset(var(--rh,50%) 0 calc(100% - var(--rh,50%)) 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+  #svcPanels .svc-ph img{display:block;width:100%;height:100%;object-fit:cover;scale:1.15;transition:scale 1s cubic-bezier(.2,.7,.2,1)}
+  #svcPanels article.svc:hover:not(.open) .svc-ph{clip-path:inset(0 0 0 0)}
+  #svcPanels article.svc:hover:not(.open) .svc-ph img{scale:1}
+  #svcPanels article.svc:not(.svc-cta) :is(p,.price){transition:color .3s}
+  #svcPanels .panel.on:has(article.svc:not(.svc-cta):hover) article.svc:not(.svc-cta):not(:hover):not(.open) :is(h3,p,.price){color:var(--ink3)}
+  #svcPanels article.svc:not(.svc-cta) h3{transition:color .3s,translate .45s cubic-bezier(.2,.7,.2,1)}
+  #svcPanels article.svc:not(.svc-cta):not(.open):hover h3{translate:8px 0}
+}
+/* послуга, до якої перейшли з вікна апарата, на мить підсвічується */
+#svcPanels article.svc.flash::before{animation:svcFlash 2.2s ease-out}
+@keyframes svcFlash{0%,35%{background:rgba(var(--red-rgb),.1)}100%{background:var(--cream)}}
+.eq-row .eq-all{flex:none;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);transition:color .2s}
+.eq-row:hover .eq-all{color:var(--red)}
+
+/* ЛІКАРІ на планшеті: по 2 картки, решта гортається стрілками */
+@media (min-width:701px) and (max-width:900px){
+  .team{display:flex;gap:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:0;padding:0}
+  .team::-webkit-scrollbar{display:none}
+  .team .doc{flex:none;width:calc((100% - var(--gut)) / 2)!important;height:auto;aspect-ratio:3/4;scroll-snap-align:start}
+  .team ~ .rail-nav-m{display:flex;justify-content:flex-end;margin-top:20px}
+}
+
+/* ЛІКАРІ на 13": заголовок, підзаголовок і стрілки в один рядок, стрілки — біля правого краю */
+@media (min-width:901px){.ab-docs .sec-head{flex-wrap:nowrap}.ab-docs .sh-side,.ab-docs .sh-side .muted{min-width:0}}
+
+/* стрілки над горизонтальною стрічкою: обрізання блоку відступає на 24px, щоб коло стрілки при наведенні було цілим */
+.dirs.hx .dirs-pin{overflow-clip-margin:24px}
+/* ці 24px запасу не мають показувати картки за краями контейнера: там білі смужки, а стрілки — над ними */
+.dirs.hx .dirs-pin::before,.dirs.hx .dirs-pin::after{content:"";position:absolute;top:0;bottom:0;z-index:3;width:24px;background:var(--white);pointer-events:none}
+.dirs.hx .dirs-pin::before{left:-24px}.dirs.hx .dirs-pin::after{right:-24px}
+.dirs.hx .dirs-pin .rail-nav{position:relative;z-index:4}
+
+/* ПРАЙС: «Не знаєте, що обрати?» — останній рядок прайсу в тих самих колонках, на кремовій смузі, з пульсуючою крапкою */
+@media (min-width:901px){
+  #svcPanels .panel .svc-cta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;margin-top:0;padding:32px 0;border-radius:0;background:none;color:var(--ink);overflow:visible;min-height:0;box-shadow:none}
+  #svcPanels .svc-cta::after,#svcPanels .svc-cta .cta-doc,#svcPanels .svc-cta .cat{display:none}
+  #svcPanels .svc-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);border-radius:var(--r-l);pointer-events:none}
+  #svcPanels .svc-cta .cta-txt{grid-column:1/10;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut);align-items:center}
+  #svcPanels .svc-cta .cta-txt h3{grid-column:1/4;position:relative;margin:0;padding-left:34px;max-width:none;font-size:clamp(20px,1.7vw,30px);font-weight:var(--fw-light);letter-spacing:-.02em;color:var(--red)}
+  #svcPanels .svc-cta .cta-txt h3::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--red)}
+  #svcPanels .svc-cta .cta-txt p{grid-column:4/10;margin:0;max-width:none;font-size:var(--fs-small);color:var(--ink2)}
+  #svcPanels .svc-cta .btn{grid-column:10/13;justify-self:end;align-self:center;margin:0 24px 0 0}
+}
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  #svcPanels .svc-cta .cta-txt h3::before{animation:ctaDot 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+  @keyframes ctaDot{0%{box-shadow:0 0 0 0 rgba(var(--red-rgb),.45)}70%,100%{box-shadow:0 0 0 8px rgba(var(--red-rgb),0)}}
+}
+
+/* ВІДГУКИ: картка з текстом трохи піднімається при наведенні */
+@media (hover:hover) and (pointer:fine){
+  #reviews .rw-c{transition:translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+  #reviews .rw-c:hover{translate:0 -4px;box-shadow:0 18px 36px -24px rgba(var(--ink-rgb),.35)}
+  #reviews:not(.all) .rw{padding-top:8px;margin-top:-8px}   /* щоб верхні картки не обрізало, коли вони піднімаються */
+}

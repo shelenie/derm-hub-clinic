@@ -68,7 +68,7 @@
   --label-fs:var(--fs-label); --label-ls:.16em; --label-c:var(--ink3); --label-c-on-dark:rgba(var(--white-rgb),.72);
 
   /* ── Кути ──────────────────────────────────────────────────────── */
-  --r-xl:52px; --r-l:40px; --r-m:28px; --r-s:20px;
+  --r-xl:16px; --r-l:12px; --r-m:10px; --r-s:8px;
   --r-pill:999px; --r-btn:var(--r-pill); --r-btn-sm:var(--r-pill);
 
   /* ── Сітка і шапка ─────────────────────────────────────────────── */
@@ -102,5 +102,5 @@
 }
 /* Телефон */
 @media (max-width:640px){
-  :root{--pad:18px;--space-section:96px;--space-head:32px;--space-track:32px;--r-xl:32px;--r-l:28px;--r-m:24px}
+  :root{--pad:18px;--space-section:96px;--space-head:32px;--space-track:32px;--r-xl:14px;--r-l:12px;--r-m:10px}
 }

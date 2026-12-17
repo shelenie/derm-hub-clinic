@@ -427,6 +427,17 @@ function navRing(nav, p) {
   if (nav._bar) nav._bar.style.strokeDashoffset = 1 - Math.min(1, Math.max(0, p));
 }
 
+// перетягування мишею — одне для всіх горизонтальних рядків (на дотик працює нативний скрол)
+function dragScroll(r) {
+  let x0 = 0, s0 = 0, down = false, moved = false;
+  r.classList.add('can-drag');
+  r.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; x0 = e.clientX; s0 = r.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); } if (moved) r.scrollLeft = s0 - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => r.classList.remove('drag'), 0); });
+  r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  r.addEventListener('dragstart', e => e.preventDefault());
+}
+
 // каруселі: стрілки, перетягування мишею
 document.querySelectorAll('.rail-wrap').forEach(w => {
   const r = w.querySelector('.rail'), prev = w.querySelector('[data-prev]'), next = w.querySelector('[data-next]');
@@ -448,14 +459,10 @@ document.querySelectorAll('.rail-wrap').forEach(w => {
   if (window.ResizeObserver) { const ro = new ResizeObserver(upd); ro.observe(r); [...r.children].forEach(ch => ro.observe(ch)); }
   w._upd = upd;
   r.addEventListener('animationend', upd); r.addEventListener('transitionend', upd);   // під час появи картки зсунуті — стрілки перераховуємо після
-  // drag мишею (на дотик працює нативний скрол)
-  let x0 = 0, s0 = 0, down = false, moved = false;
-  r.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = r.scrollLeft; });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); } if (moved) r.scrollLeft = s0 - dx; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => r.classList.remove('drag'), 0); });
-  r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  r.addEventListener('dragstart', e => e.preventDefault());
+  dragScroll(r);
 });
+// інші горизонтальні рядки, які теж гортаються мишею: лікарі й вкладки «Послуги і ціни»
+['.team', '#svcTabs'].forEach(s => { const el = document.querySelector(s); el && dragScroll(el); });
 
 // фільтр результатів
 document.querySelectorAll('.chips').forEach(ch => ch.addEventListener('click', e => {
@@ -665,7 +672,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     queued = false;
     const H = innerHeight;
     if (book) { const r = book.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) book.style.setProperty('--py', (cl((r.top + r.height / 2 - H / 2) / H, -1.2, 1.2) * -150).toFixed(1) + 'px'); }
-    if (big) { const r = big.getBoundingClientRect(), top0 = r.top - (big._by || 0) * r.height / 100; const k = cl((H - top0) / (r.height * 0.95), 0, 1); big._by = (1 - k) * 55; big.style.setProperty('--by', big._by.toFixed(1) + '%'); }
+    if (big) { const r = big.getBoundingClientRect(), top0 = r.top - (big._by || 0) * r.height / 100; const hv = r.height + Math.min(0, parseFloat(getComputedStyle(big).marginBottom) || 0), k = cl((H - top0) / (hv * 0.95), 0, 1); big._by = (1 - k) * 55; big.style.setProperty('--by', big._by.toFixed(1) + '%'); }   // hv — видима висота: низ рядка ховається під край футера
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(par); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); par();
@@ -917,14 +924,25 @@ function dimRail(r, minO) {
   const w = document.querySelector('.footer .bigword'); if (!w) return;
   const cx = document.createElement('canvas').getContext('2d'); if (!('letterSpacing' in cx)) return;
   const txt = w.textContent.trim();
-  const ink = () => { const cs = getComputedStyle(w); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; cx.letterSpacing = cs.letterSpacing; const m = cx.measureText(txt); return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, fs: parseFloat(cs.fontSize) }; };
+  const ink = () => { const cs = getComputedStyle(w); cx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; cx.letterSpacing = cs.letterSpacing; cx.wordSpacing = cs.wordSpacing; const m = cx.measureText(txt); return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, fs: parseFloat(cs.fontSize), up: m.actualBoundingBoxAscent, dn: m.actualBoundingBoxDescent }; };
   const fit = () => {
-    w.style.fontSize = ''; w.style.left = ''; w.style.position = 'relative';
+    w.style.fontSize = ''; w.style.left = ''; w.style.position = 'relative'; w.style.marginTop = w.style.marginBottom = ''; w.style.scale = ''; w.style.translate = 'none';   // міряємо без паралаксу
     const W = w.parentElement.clientWidth - parseFloat(getComputedStyle(w.parentElement).paddingLeft) - parseFloat(getComputedStyle(w.parentElement).paddingRight);
     for (let i = 0; i < 3; i++) { const k = ink(); w.style.fontSize = (k.fs * W / (k.r - k.l)) + 'px'; }
     const g = document.createRange(); g.selectNodeContents(w); const t = g.getBoundingClientRect(), k = ink();
     const cs = getComputedStyle(w.parentElement); const cl = w.parentElement.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
     w.style.left = (cl - (t.left + k.l)) + 'px';
+    // низ літер — рівно по низу футера (тобто по низу вікна, коли сторінку догорнуто)
+    const pb = document.createElement('i'); pb.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; w.append(pb);
+    const base = pb.getBoundingClientRect().top; pb.remove();
+    const cs2 = getComputedStyle(w), top = w.getBoundingClientRect().top, gap = w.closest('.footer').getBoundingClientRect().bottom - base - k.fs * .012;   // .012em — запас на круглі літери, що трохи заходять під базову лінію
+    w.style.marginBottom = (parseFloat(cs2.marginBottom) - gap) + 'px';
+    // --bw-y: витягнути літери вгору (1 — без змін). Від рядка над написом до верху літер — завжди --sp-3xl
+    const y = parseFloat(cs2.getPropertyValue('--bw-y')) || 1;
+    w.style.translate = '';
+    if (y !== 1) { w.style.transformOrigin = '50% ' + (base - top) + 'px'; w.style.scale = '1 ' + y; }
+    const prev = w.previousElementSibling, G = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sp-3xl')) || 64;
+    if (prev) { const capTop = base - k.up * y; w.style.marginTop = (parseFloat(cs2.marginTop) + prev.getBoundingClientRect().bottom + G - capTop) + 'px'; }
   };
   let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(fit, 120); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); fit();

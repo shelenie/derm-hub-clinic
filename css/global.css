@@ -1413,16 +1413,16 @@ html.v-pyr #care-plan .pyr-copy .muted{margin-top:24px}
 .svc-ph{display:none}
 @media (min-width:901px){
   #svcPanels article.svc:not(.svc-cta)>div:first-child{grid-column:1/7;grid-template-columns:repeat(6,minmax(0,1fr))}
-  #svcPanels article.svc:not(.svc-cta) h3{grid-column:1/4;padding-right:24px;font-size:clamp(20px,1.7vw,30px)}
+  #svcPanels article.svc:not(.svc-cta) h3{grid-column:1/4;padding-right:16px;font-size:clamp(20px,1.6vw,28px)}
   #svcPanels article.svc:not(.svc-cta) p{grid-column:4/7}
   /* 4 рівні колонки по 3 колонки сітки: назва · опис · ціна · фото і «+» */
   #svcPanels article.svc:not(.svc-cta) .foot{grid-column:7/13;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gut)}
-  #svcPanels article.svc:not(.svc-cta) .price{grid-column:1/4}
+  #svcPanels article.svc:not(.svc-cta) .price{grid-column:1/4;justify-self:center}
   #svcPanels article.svc:not(.svc-cta) .svc-x{grid-column:6/7;justify-self:end}
 }
 @media (hover:hover) and (pointer:fine) and (min-width:901px){
   #svcPanels article.svc:not(.svc-cta){position:relative}
-  #svcPanels .svc-ph{display:block;position:absolute;z-index:3;top:0;left:calc((100% - 11 * var(--gut)) / 12 * 9 + 9 * var(--gut));width:calc((100% - 11 * var(--gut)) / 4 + var(--gut) - 40px);height:200%;overflow:hidden;pointer-events:none;border-radius:var(--r-s);
+  #svcPanels .svc-ph{display:block;position:absolute;z-index:3;top:0;left:calc((100% - 11 * var(--gut)) / 12 * 9 + 9 * var(--gut));width:calc((100% - 11 * var(--gut)) / 4 + 2 * var(--gut) - 72px);   /* від початку 4-ї колонки до «+», 32px до нього */height:200%;overflow:hidden;pointer-events:none;border-radius:var(--r-s);
     clip-path:inset(var(--rh,50%) 0 calc(100% - var(--rh,50%)) 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
   #svcPanels .svc-ph img{display:block;width:100%;height:100%;object-fit:cover;scale:1.15;transition:scale 1s cubic-bezier(.2,.7,.2,1)}
   #svcPanels article.svc:hover:not(.open) .svc-ph{clip-path:inset(0 0 0 0)}
@@ -1460,16 +1460,13 @@ html.v-pyr #care-plan .pyr-copy .muted{margin-top:24px}
 @media (min-width:901px){
   #svcPanels .panel .svc-cta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;margin-top:0;padding:32px 0;border-radius:0;background:none;color:var(--ink);overflow:visible;min-height:0;box-shadow:none}
   #svcPanels .svc-cta::after,#svcPanels .svc-cta .cta-doc,#svcPanels .svc-cta .cat{display:none}
-  #svcPanels .svc-cta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cream);border-radius:var(--r-l);pointer-events:none}
+  #svcPanels .svc-cta::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--cream);pointer-events:none}   /* кремова смуга на всю ширину екрана, текст — у колонках сітки */
+  #svcPanels article.svc:has(+ .svc-cta){border-bottom-color:transparent}
   #svcPanels .svc-cta .cta-txt{grid-column:1/10;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gut);align-items:center}
-  #svcPanels .svc-cta .cta-txt h3{grid-column:1/4;position:relative;margin:0;padding-left:34px;max-width:none;font-size:clamp(20px,1.7vw,30px);font-weight:var(--fw-light);letter-spacing:-.02em;color:var(--red)}
-  #svcPanels .svc-cta .cta-txt h3::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--red)}
+  #svcPanels .svc-cta .cta-txt h3{grid-column:1/4;position:relative;margin:0;padding-right:16px;max-width:none;font-size:clamp(20px,1.6vw,28px);font-weight:var(--fw-light);letter-spacing:-.02em;color:var(--red)}
   #svcPanels .svc-cta .cta-txt p{grid-column:4/10;margin:0;max-width:none;font-size:var(--fs-small);color:var(--ink2)}
-  #svcPanels .svc-cta .btn{grid-column:10/13;justify-self:end;align-self:center;margin:0 24px 0 0}
-}
-@media (min-width:901px) and (prefers-reduced-motion:no-preference){
-  #svcPanels .svc-cta .cta-txt h3::before{animation:ctaDot 2.4s cubic-bezier(.2,.7,.2,1) infinite}
-  @keyframes ctaDot{0%{box-shadow:0 0 0 0 rgba(var(--red-rgb),.45)}70%,100%{box-shadow:0 0 0 8px rgba(var(--red-rgb),0)}}
+  #svcPanels .svc-cta .btn{grid-column:10/13;justify-self:stretch;align-self:center;margin:0}
+  #svcPanels .svc-cta .cta-l2{display:block}
 }
 
 /* ВІДГУКИ: картка з текстом трохи піднімається при наведенні */
@@ -1478,3 +1475,20 @@ html.v-pyr #care-plan .pyr-copy .muted{margin-top:24px}
   #reviews .rw-c:hover{translate:0 -4px;box-shadow:0 18px 36px -24px rgba(var(--ink-rgb),.35)}
   #reviews:not(.all) .rw{padding-top:8px;margin-top:-8px}   /* щоб верхні картки не обрізало, коли вони піднімаються */
 }
+
+/* кнопка «вгору» — на правій лінії контейнера, як «+» у прайсі й кнопка «Записатися» в шапці */
+@media (min-width:901px){.to-top{right:var(--pad)}}
+
+/* СІТКА: великі блоки — на лініях чотирьох великих колонок (кожна = 3 колонки сітки), як у прайсі */
+@media (min-width:901px){
+  .abt-glass{grid-column:1/7}
+  .foot-main>.foot-card{grid-column:1/7}
+  .foot-main>.map{grid-column:7/-1}
+  .book-grid>.book-text{grid-column:1/6;max-width:none}
+  .foot-bottom{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+  .foot-bottom>.fb-col:nth-child(1){grid-column:1/4}
+  .foot-bottom>.fb-col:nth-child(2){grid-column:7/10}
+  .foot-bottom>.fb-cta{grid-column:10/13;justify-self:end}
+  .foot-bottom>.fb-legal{grid-column:1/-1}
+}
+@media (min-width:901px) and (max-width:1100px){.abt-glass{grid-column:1/10}}

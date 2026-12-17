@@ -162,7 +162,7 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
       return `<article class="svc" data-i="${j}" role="button" tabindex="0" aria-expanded="false"><div><span class="cat">${esc(c.cat)}</span><h3>${nb(esc(c.title)).replace('Внутрішньовог', 'Внутрішньо&shy;вог')}</h3><p>${nb(esc(c.short))}</p></div>` +
         `<div class="foot"><span class="price"><small>${FROM}</small>${fmt(lo)}&nbsp;${c.cur || CUR}</span><span class="svc-x" aria-hidden="true"></span></div>${(c.ph || c.about && c.about.photo) ? `<span class="svc-ph" aria-hidden="true"><img src="${c.ph || c.about.photo}" alt="" loading="lazy" decoding="async"${!c.ph && c.about.pos ? ` style="object-position:${c.about.pos}"` : ''}></span>` : ''}</article>`;
     }).join('');
-    const filler = !rest ? '' : `<a class="svc svc-cta${rest > 1 ? ' wide' : ''}" style="--fc:${rest};--fc2:${t.cards.length % 2 ? 1 : 2}" href="#booking" data-svc="Інше — підкаже адміністратор"><img class="cta-doc" src="img/cta-${t.cta || t.id}.webp" style="object-position:${({care:'50% 12%',inj:'50% 30%',laser:'30% 35%',derm:'70% 50%',hair:'50% 50%',body:'50% 50%'})[t.cta || t.id] || '50% 50%'}" alt="" loading="lazy" decoding="async"><span class="cat">Не знаєте, що обрати?</span><div class="cta-txt"><h3>Підкажемо процедуру</h3><p>Назву процедури знати не обов’язково. Залиште номер: передзвонимо й порадимо, з чого почати.</p></div><span class="btn btn-red btn-arrow">Залишити заявку<i class="arw" aria-hidden="true"></i></span></a>`;
+    const filler = !rest ? '' : `<a class="svc svc-cta${rest > 1 ? ' wide' : ''}" style="--fc:${rest};--fc2:${t.cards.length % 2 ? 1 : 2}" href="#booking" data-svc="Інше — підкаже адміністратор"><img class="cta-doc" src="img/cta-${t.cta || t.id}.webp" style="object-position:${({care:'50% 12%',inj:'50% 30%',laser:'30% 35%',derm:'70% 50%',hair:'50% 50%',body:'50% 50%'})[t.cta || t.id] || '50% 50%'}" alt="" loading="lazy" decoding="async"><span class="cat">Не знаєте, що обрати?</span><div class="cta-txt"><h3>Підкажемо процедуру</h3><p>Назву послуги знати не обов’язково. Залиште номер:<span class="cta-l2"> передзвонимо й порадимо, з&nbsp;чого почати.</span></p></div><span class="btn btn-red btn-arrow">Залишити заявку<i class="arw" aria-hidden="true"></i></span></a>`;
     return `<div class="panel${i ? '' : ' on'}" data-panel="${t.id}">` +
       cards + filler + `<div class="svc-detail" aria-live="polite"></div></div>`;
   }).join('');
@@ -232,11 +232,13 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
   const fit = () => P.querySelectorAll('.panel').forEach(panel => {
     const rows = [...panel.querySelectorAll('article.svc')], cta = panel.querySelector('.svc-cta'), wide = innerWidth > 900 && panel.classList.contains('on');
     if (!wide) return;
-    const big = innerWidth >= 1366;
+    // фото завжди на два рядки — від лінії до лінії; ширина — трохи менша за висоту (не квадрат); лівий край — на лінії 4-ї колонки, як і кнопка «Залишити заявку»
     rows.forEach((r, i) => { const ph = r.querySelector('.svc-ph'); if (!ph) return;
-      const h = r.offsetHeight, n = rows[i + 1], up = !n && rows[i - 1], o = up || n, t = o && o.querySelector('.price'), R = r.getBoundingClientRect();   // останній рядок — фото вгору, щоб не закривати «Залишити заявку»
-      const H = !o ? 2 * h : big || !t ? h + o.offsetHeight : up ? R.bottom - t.getBoundingClientRect().top : t.getBoundingClientRect().bottom - R.top;
-      ph.style.height = Math.round(H) + 'px'; ph.style.top = up ? Math.round(h - H) + 'px' : ''; ph.style.setProperty('--rh', Math.round(up ? H - h : h) + 'px'); });
+      const h = r.offsetHeight, n = rows[i + 1], up = !n && rows[i - 1], o = up || n;   // останній рядок — фото вгору, щоб не закривати «Залишити заявку»
+      const H = o ? h + o.offsetHeight : 2 * h, g = parseFloat(getComputedStyle(r).columnGap) || 0, col = (r.clientWidth - 11 * g) / 12;
+      const room = 3 * col + 2 * g - 40, w = Math.min(Math.round(H * .85), Math.round(room - 48));
+      Object.assign(ph.style, { height: Math.round(H) + 'px', width: w + 'px', left: Math.round(9 * (col + g)) + 'px', top: up ? Math.round(h - H) + 'px' : '' });
+      ph.style.setProperty('--rh', Math.round(up ? H - h : h) + 'px'); });
   });
   fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
   P.addEventListener('pointerenter', fit); P.addEventListener('click', () => requestAnimationFrame(fit));

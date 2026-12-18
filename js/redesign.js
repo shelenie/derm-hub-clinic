@@ -232,12 +232,12 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
   const fit = () => P.querySelectorAll('.panel').forEach(panel => {
     const rows = [...panel.querySelectorAll('article.svc')], cta = panel.querySelector('.svc-cta'), wide = innerWidth > 900 && panel.classList.contains('on');
     if (!wide) return;
-    // фото на два рядки (до 1440 — на півтора); ширина — трохи менша за висоту (не квадрат); лівий край — на лінії 4-ї колонки, як і кнопка «Залишити заявку»
+    // фото на два рядки (на вузьких екранах — на півтора); ширина — трохи менша за висоту (не квадрат); лівий край — на лінії 4-ї колонки, як і кнопка «Залишити заявку»
     rows.forEach((r, i) => { const ph = r.querySelector('.svc-ph'); if (!ph) return;
       const h = r.offsetHeight, n = rows[i + 1], up = !n && rows[i - 1], o = up || n;   // останній рядок — фото вгору, щоб не закривати «Залишити заявку»
-      const k = innerWidth < 1440 ? .5 : 1, H = o ? h + k * o.offsetHeight : (1 + k) * h,   // до 1440 — на півтора рядка (вужче фото на два рядки надто видовжене)
-        g = parseFloat(getComputedStyle(r).columnGap) || 0, col = (r.clientWidth - 11 * g) / 12;
-      const room = 3 * col + 2 * g - 40, w = Math.min(Math.round(H * .85), Math.round(room - 48));
+      const g = parseFloat(getComputedStyle(r).columnGap) || 0, col = (r.clientWidth - 11 * g) / 12, room = 3 * col + 2 * g - 40;
+      const two = h + (o ? o.offsetHeight : h), k = (room - 48) / two < .72 ? .5 : 1;   // на вузьких екранах фото на два рядки надто видовжене — тоді півтора
+      const H = h + k * (two - h), w = Math.min(Math.round(H * .85), Math.round(room - 48));
       Object.assign(ph.style, { height: Math.round(H) + 'px', width: w + 'px', left: Math.round(9 * (col + g)) + 'px', top: up ? Math.round(h - H) + 'px' : '' });
       ph.style.setProperty('--rh', Math.round(up ? H - h : h) + 'px'); });
   });
@@ -250,7 +250,10 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   const row = b.parentElement; if (row.scrollWidth > row.clientWidth + 4) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.dataset.panel === b.dataset.tab));
+  document.querySelectorAll('.panel').forEach(p => { const on = p.dataset.panel === b.dataset.tab; p.classList.toggle('on', on);
+    if (!on) {   // інший напрям — розгорнутий опис у попередньому згортаємо
+      p.querySelectorAll('.svc.open').forEach(c => { c.classList.remove('open'); c.setAttribute('aria-expanded', 'false'); });
+      p.querySelector('.svc-detail')?.classList.remove('on'); } });
   tabsNav();
 });
 // стрілки біля напрямів перемикають сам напрям: підкреслення й крапка переходять на сусідній

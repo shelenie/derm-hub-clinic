@@ -1,5 +1,5 @@
 {
-  "redirects": [{ "source": "/en.html", "destination": "/", "permanent": true }],
+  "redirects": [{ "source": "/en.html", "destination": "/", "permanent": true }, { "source": "/home-v2.html", "destination": "/", "permanent": false }],
   "headers": [
     {
       "source": "/(.*)",

@@ -73,12 +73,14 @@
   // поява карток: піднімаються одна за одною, коли до них догортали
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => { const t = e.target; t.style.setProperty('--d', i * 110 + 'ms'); t.classList.replace('wait', 'in'); io.unobserve(t); }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.sp-c, .sp-ph').forEach(a => { a.classList.add('wait'); io.observe(a); });
+    document.querySelectorAll('.sp-c, .sp-ph, .sp-st').forEach(a => { a.classList.add('wait'); io.observe(a); });
   }
 
-  // відео на першому екрані грає, лише поки його видно
-  const vid = document.querySelector('.sp-vid video');
-  if (vid && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([e]) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }).observe(vid);
+  // відео на першому екрані й у заявці грають, лише поки їх видно
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vio = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) v.play().catch(() => {}); else v.pause(); }));
+    document.querySelectorAll('.sp-vid video, .bk-v video').forEach(v => vio.observe(v));
+  }
 
   // меню напрямків: вигляд, стрілки й перетягування — з redesign.js, як на головній; тут лише стежимо, який напрямок на екрані
   const row = document.getElementById("svcTabs"), links = [...row.children], secs = links.map(a => document.getElementById(a.dataset.tab));

@@ -123,6 +123,51 @@ html .sp-nav .tabs-nav .rbtn{width:var(--ib-s);height:var(--ib-s)}
 /* наведення: картка стає червоною */
 /* велика площа робить #C1262C яскравішим на око, тому тут глибший фірмовий червоний */
 @media (hover:hover){.sp-c:hover{color:var(--white);translate:0 -8px}.sp-c:hover::before{clip-path:circle(140% at 50% 112%)}.sp-c:hover::after{content:"";position:absolute;inset:100% 0 -8px}.sp-c:hover p{color:rgba(var(--white-rgb),.9)}.sp-c:hover .price small{color:rgba(var(--white-rgb),.8)}.sp-c:hover .arw{color:var(--white);translate:4px 0}}
+/* «Як підібрати процедуру»: лінія проводиться зліва направо, крапки червоніють слідом */
+.sp-how{padding-block:var(--space-inner) calc(var(--space-inner) * 1.25)}
+.sp-hh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;margin-bottom:var(--sp-3xl)}
+.sp-hh h2{grid-column:1/8;margin:0}.sp-hh p{grid-column:8/13;margin:0 0 .35em;font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}
+.sp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);position:relative;margin:0;padding:0;list-style:none}
+.sp-st::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:var(--line);transform-origin:0 50%}
+.sp-st li{position:relative;padding:var(--sp-2xl) var(--sp-l) 0 0}
+.sp-st li>i{position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--bg,var(--white))}
+.sp-st li:first-child>i{box-shadow:6px 0 0 0 var(--bg,var(--white))}
+.sp-st h3{margin:0 0 var(--sp-s);font-size:clamp(20px,1.6vw,28px);font-weight:var(--fw-light);letter-spacing:-.02em;line-height:1.2}
+.sp-st p{margin:0;max-width:21em;font-size:var(--fs-small);line-height:1.6;color:var(--ink2)}
+.sp-st.wait{opacity:0}
+.sp-st.in::before{animation:st-line 1.5s cubic-bezier(.4,.1,.2,1) backwards}
+.sp-st.in li>i{animation:st-dot .5s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 300ms) backwards}
+.sp-st.in :is(h3,p){--rise:24px;animation:rise-in .8s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 300ms + 80ms) backwards}
+@keyframes st-line{from{transform:scaleX(0)}}@keyframes st-dot{from{transform:scale(0)}}
+.sp-note{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:baseline;margin-top:var(--sp-3xl);padding:var(--sp-2xl) 0;border-radius:var(--r-l);background:var(--cream)}
+.sp-note h3{grid-column:1/7;margin:0;padding-left:var(--sp-xl);font-size:clamp(22px,2.1vw,38px);font-weight:var(--fw-light);letter-spacing:var(--ls-head-s);line-height:1.15}
+.sp-note p{grid-column:7/13;max-width:34em;margin:0;padding-right:var(--sp-xl);font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}
+
+/* заявка: текст, форма і вертикальний кадр до правого краю */
+.booking.bk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-content:center;position:relative;min-height:min(100svh,1000px);margin:0;padding-block:calc(60px + var(--sp-xl)) var(--sp-3xl);background:var(--brown);color:var(--white)}
+.booking.bk::before,.booking.bk::after{display:none}
+.bk-t{grid-column:1/5;align-self:stretch;display:flex;flex-direction:column;padding-right:var(--sp-l)}
+.booking.bk .bk-t h2{margin:-.1em 0 0;font-size:var(--fs-h2);font-weight:var(--fw-light);letter-spacing:var(--ls-head);line-height:1.08;color:var(--white)}.bk-t h2 .it{display:block}.bk-l li:last-child a{margin-bottom:-18px}
+.bk-t p{max-width:24em;margin:var(--space-lead) 0 var(--sp-2xl);font-size:var(--fs-body);line-height:1.6;color:rgba(var(--white-rgb),.78)}
+.bk-l{margin:auto 0 0;padding:0;list-style:none}
+.bk-l li+li{border-top:1px solid rgba(var(--white-rgb),.16)}
+.bk-l a{display:flex;align-items:center;justify-content:space-between;min-height:60px;font-size:clamp(18px,1.35vw,24px);font-weight:var(--fw-light);color:var(--white);text-decoration:none;transition:padding .4s cubic-bezier(.2,.7,.2,1)}
+.bk-l .arw{color:var(--white);transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.bk-l a:hover{padding-left:12px}.bk-l a:hover .arw{translate:4px 0}}
+.bk-l a:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+.bk-f{grid-column:5/10}.booking.bk .form{background:rgba(var(--white-rgb),.05);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:none}
+.bk-f .alt{display:none}
+.bk-v{position:absolute;right:0;top:0;bottom:0;width:calc(var(--pad) + (100% - 2 * var(--pad) - 11 * var(--gut)) / 4 + 2 * var(--gut) - var(--sp-l));overflow:hidden}
+.bk-v video{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:1180px) and (min-width:901px){.bk-t,.bk-f{grid-column:1/9}.bk-t{margin-bottom:var(--sp-2xl)}.bk-v{width:calc(33.3% - var(--gut))}.sp-st{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:900px){
+  .sp-how{padding-block:var(--sp-2xl) var(--sp-3xl)}.sp-hh{display:block;margin-bottom:var(--sp-xl)}.sp-hh p{margin-top:var(--sp-m)}
+  .sp-st{grid-template-columns:minmax(0,1fr);gap:var(--sp-xl)}.sp-st::before{left:5px;right:auto;top:8px;bottom:0;width:1px;height:auto;transform-origin:50% 0}@keyframes st-line{from{transform:scale(1,0)}}
+  .sp-st li{padding:0 0 0 var(--sp-2xl)}.sp-st li>i{top:7px}.sp-st li:first-child>i{box-shadow:0 0 0 6px var(--white)}.sp-st p{max-width:none}
+  .sp-note{display:block;margin-top:var(--sp-2xl);padding:var(--sp-l)}.sp-note :is(h3,p){padding:0}.sp-note p{margin-top:var(--sp-s)}
+  .booking.bk{display:block;min-height:0;padding-block:0 var(--sp-2xl)}.bk-v{position:static;width:auto;height:56vw;margin-inline:calc(var(--pad) * -1)}.bk-t{padding:var(--sp-2xl) 0 var(--sp-xl)}.bk-t p{margin-bottom:var(--sp-l)}
+  .booking.bk{display:flex;flex-direction:column;align-items:stretch}.bk-v{order:-1}
+}
 /* заявка стає врівень із верхом екрана */
 .sp #booking{scroll-margin-top:calc(var(--sp-4xl)*-1)}
 /* ПРОБА 19.12: курсив лише на першому екрані й у заявці. Відкат: ITALIC = 'all' у tools/build-services-proto.js */

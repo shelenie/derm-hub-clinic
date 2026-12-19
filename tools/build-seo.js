@@ -51,7 +51,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
   ...DOCTORS.map((d, i) => ({ '@type': 'Person', '@id': `${SITE}/#doctor-${i + 1}`, name: d.name, jobTitle: d.role, image: `${SITE}/${d.img}`, worksFor: { '@id': id } })),
 ] };
 
-let h = R('index.html');
+let h = R('tools/home-src.html');
 const set = (re, to) => { const n = (h.match(new RegExp(re.source, 'g')) || []).length; if (n !== 1) throw new Error(`Знайдено ${n} замість 1: ${re}`); h = h.replace(re, () => to); };
 const meta = (a, v, c) => set(new RegExp(`<meta ${a}="${v}" content="[^"]*">`), `<meta ${a}="${v}" content="${c}">`);
 set(/<title>[^<]*<\/title>/, `<title>${TITLE}</title>`);
@@ -62,7 +62,7 @@ meta('property', 'og:image', `${SITE}/img/og-uk.jpg?v=${OG_V}`); meta('name', 't
 set(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
 // прайс текстом — для роботів і браузерів без JavaScript (на сторінці його малює js/redesign.js)
 set(/<noscript id="seoPrices">[\s\S]*?<\/noscript>/, `<noscript id="seoPrices">${groups.map(g => `<h3>${g.tab}</h3><ul>${g.items.map(i => `<li>${i.name}: ${money(i)}. ${i.desc}</li>`).join('')}</ul>`).join('')}</noscript>`);
-fs.writeFileSync(F('index.html'), h);
+fs.writeFileSync(F('tools/home-src.html'), h);
 
 fs.writeFileSync(F('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(F('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);

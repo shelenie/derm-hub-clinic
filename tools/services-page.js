@@ -32,10 +32,10 @@
     document.querySelectorAll('.sp-c, .sp-ph, .sp-st').forEach(a => { a.classList.add('wait'); io.observe(a); });
   }
 
-  // відео на першому екрані й у заявці грають, лише поки їх видно
+  // відео на першому екрані грає, лише поки його видно
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const vio = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => { if (isIntersecting) v.play().catch(() => {}); else v.pause(); }));
-    document.querySelectorAll('.sp-vid video, .bk-v video').forEach(v => vio.observe(v));
+    document.querySelectorAll('.sp-vid video').forEach(v => vio.observe(v));
   }
 
   // меню напрямків: вигляд, стрілки й перетягування — з redesign.js, як на головній; тут лише стежимо, який напрямок на екрані

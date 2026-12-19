@@ -166,7 +166,7 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
       return `<article class="svc" data-i="${j}" role="button" tabindex="0" aria-expanded="false"><div><span class="cat">${esc(c.cat)}</span><h3>${nb(esc(c.title)).replace('Внутрішньовог', 'Внутрішньо&shy;вог')}</h3><p>${nb(esc(c.short))}</p></div>` +
         `<div class="foot"><span class="price"><small>${FROM}</small>${fmt(lo)}&nbsp;${c.cur || CUR}</span><span class="svc-x" aria-hidden="true"></span></div>${(c.ph || c.about && c.about.photo) ? `<span class="svc-ph" aria-hidden="true"><img src="${c.ph || c.about.photo}" alt="" loading="lazy" decoding="async"${!c.ph && c.about.pos ? ` style="object-position:${c.about.pos}"` : ''}></span>` : ''}</article>`;
     }).join('');
-    const filler = !rest ? '' : `<a class="svc svc-cta${rest > 1 ? ' wide' : ''}" style="--fc:${rest};--fc2:${t.cards.length % 2 ? 1 : 2}" href="#booking" data-svc="Інше — підкаже адміністратор"><img class="cta-doc" src="img/cta-${t.cta || t.id}.webp" style="object-position:${({care:'50% 12%',inj:'50% 30%',laser:'30% 35%',derm:'70% 50%',hair:'50% 50%',body:'50% 50%'})[t.cta || t.id] || '50% 50%'}" alt="" loading="lazy" decoding="async"><span class="cat">Не знаєте, що обрати?</span><div class="cta-txt"><h3>Підкажемо процедуру</h3><p>Назву послуги знати не обов’язково. Залиште номер:<span class="cta-l2"> передзвонимо й порадимо, з&nbsp;чого почати.</span></p></div><span class="btn btn-red btn-arrow">Залишити заявку<i class="arw" aria-hidden="true"></i></span></a>`;
+    const filler = !rest ? '' : `<a class="svc svc-cta${rest > 1 ? ' wide' : ''}" style="--fc:${rest};--fc2:${t.cards.length % 2 ? 1 : 2}" href="#booking" data-svc="Ще не знаю, потрібна порада лікаря"><img class="cta-doc" src="img/cta-${t.cta || t.id}.webp" style="object-position:${({care:'50% 12%',inj:'50% 30%',laser:'30% 35%',derm:'70% 50%',hair:'50% 50%',body:'50% 50%'})[t.cta || t.id] || '50% 50%'}" alt="" loading="lazy" decoding="async"><span class="cat">Не знаєте, що обрати?</span><div class="cta-txt"><h3>Підкажемо процедуру</h3><p>Назву послуги знати не обов’язково. Залиште номер:<span class="cta-l2"> передзвонимо й порадимо, з&nbsp;чого почати.</span></p></div><span class="btn btn-red btn-arrow">Залишити заявку<i class="arw" aria-hidden="true"></i></span></a>`;
     return `<div class="panel${i ? '' : ' on'}" data-panel="${t.id}">` +
       cards + filler + `<div class="svc-detail" aria-live="polite"></div></div>`;
   }).join('');
@@ -279,12 +279,12 @@ const form = document.getElementById('bookForm');
 const PEOPLE = { tanya: 'Заєнц Тетяна', nastya: 'Тарабан Анастасія',
   oksana: 'Оксана', lida: 'Ліда', alina: 'Аліна' };
 const DOCTORS = ['tanya', 'nastya'];
-const OTHER = 'Інше — підкаже адміністратор';
+const OTHER = 'Ще не знаю, потрібна порада лікаря';
 const pick = document.getElementById('pick'), pickBtn = pick.querySelector('.dd-btn'), pickList = document.getElementById('pickList'), picked = document.getElementById('picked');
 const whoOf = {}; PRICES.forEach(t => t.cards.forEach(c => whoOf[c.title] = c.who || DOCTORS)); whoOf[OTHER] = [];
 let prefer = '';   // лікар, до якого натиснули «+» у картці
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-[...PRICES.map(t => [t.tab, t.cards.map(c => c.title)]), ['', [OTHER]]].forEach(([tab, titles]) => {
+[['', [OTHER]], ...PRICES.map(t => [t.tab, t.cards.map(c => c.title)])].forEach(([tab, titles]) => {
   if (tab) pickList.append(el('p', 'dd-h', tab));
   titles.forEach(v => { const l = el('label', 'dd-opt'), i = el('input'); i.type = 'checkbox'; i.value = v; l.append(i, el('span', '', v)); pickList.append(l); });
 });
@@ -301,7 +301,7 @@ const pickText = () => {
   const sp = document.querySelector('#specHint .spec-p'); sp.replaceChildren(); sp.classList.toggle('on', !!prefer);
   if (prefer) { const x = el('button', 'picked-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Прибрати лікаря: ' + PEOPLE[prefer]); x.onclick = () => { prefer = ''; pickText(); }; sp.append(el('span', '', PEOPLE[prefer]), x); }
   else sp.textContent = 'Спершу оберіть процедуру';
-  // обрано лікаря — у списку лише ті процедури, які він проводить (і «Інше»); заголовки груп без процедур ховаємо
+  // обрано лікаря — у списку лише ті процедури, які він проводить (і «Ще не знаю»); заголовки груп без процедур ховаємо
   boxes.forEach(b => { b.closest('.dd-opt').hidden = !!prefer && b.value !== OTHER && !whoOf[b.value].includes(prefer); });
   pickList.querySelectorAll('.dd-h').forEach(h => { let n = h.nextElementSibling, any = false; while (n && n.classList.contains('dd-opt')) { if (!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
   document.getElementById('visitMode').hidden = n < 2;
@@ -321,7 +321,7 @@ const setPick = (v, on) => {
       whoOf[v].forEach(p => s.add(new Option(PEOPLE[p], p)));
       if (whoOf[v].includes(prefer)) s.value = prefer;
       li.append(s); makeDD(s);
-    } else li.append(el('span', 'picked-n', 'Порадить адміністратор'));
+    } else li.append(el('span', 'picked-n', 'Лікаря підкаже адміністратор'));
     li.append(x); picked.append(li);
   }
   pickText();
@@ -340,7 +340,7 @@ modes.forEach(b => b.onclick = () => modes.forEach(x => setOn(x, x === b)));
 form.onsubmit = e => {
   e.preventDefault();
   const err = form.querySelector('.form-err');
-  const bad = !picked.children.length ? [pickBtn, 'Оберіть хоча б одну процедуру']
+  const bad = !picked.children.length ? [pickBtn, 'Оберіть процедуру або «Ще не знаю»']
     : form.phone.value.replace(/\D/g, '').length < 10 ? [form.phone, 'Вкажіть номер телефону']
     : !form.consent.checked ? [form.consent, 'Потрібна згода на обробку даних'] : null;
   err.hidden = !bad; if (bad) { err.textContent = bad[1]; bad[0].focus(); return; }
@@ -968,6 +968,77 @@ function dimRail(r, minO) {
   };
   let tm; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(fit, 120); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit); fit();
+})();
+
+/* Футер: літери DERM HUB гнуться від курсора, як трава, і гойдаються назад. Низ літер стоїть на місці.
+   У спокої видно звичайний текст; на час руху поверх нього лежить canvas із тими самими літерами.
+   Підкрутити: PUSH — сила нахилу, SPRING — швидкість гойдання, CALM — як швидко заспокоюється */
+(() => {
+  const w = document.querySelector('.footer .bigword');
+  if (!w || matchMedia('(prefers-reduced-motion: reduce)').matches || !('letterSpacing' in CanvasRenderingContext2D.prototype)) return;
+  const PUSH = .6, KICK = .5, SPRING = 70, CALM = 2.6, LIMIT = .42;
+  const txt = w.textContent.trim(), cv = document.createElement('canvas'), c = cv.getContext('2d');
+  cv.className = 'bw-cv'; cv.setAttribute('aria-hidden', 'true');
+  let g = null, mouse = null, px = null, run = false, last = 0;
+  const build = () => {
+    const cs = getComputedStyle(w), D = Math.min(2, devicePixelRatio || 1), sy = parseFloat((cs.scale || '').split(' ')[1]) || 1, spc = v => v === 'normal' ? '0px' : v;
+    const x = document.createElement('canvas').getContext('2d');
+    x.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; x.letterSpacing = spc(cs.letterSpacing); x.wordSpacing = spc(cs.wordSpacing);
+    const all = x.measureText(txt), H = all.actualBoundingBoxAscent * sy, W = all.actualBoundingBoxRight + all.actualBoundingBoxLeft, P = Math.ceil(H * LIMIT), dn = 8;
+    const pr = document.createElement('i'); pr.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; w.prepend(pr);
+    const a = pr.getBoundingClientRect(), b = w.getBoundingClientRect(), ox = a.left - b.left, base = (a.top - b.top) / sy; pr.remove();
+    const h = Math.ceil(H) + dn * 2, L = [];
+    [...txt].forEach((ch, i) => {
+      if (ch === ' ') return;
+      const m = x.measureText(ch), l = m.actualBoundingBoxLeft, lw = m.actualBoundingBoxRight + l, at = x.measureText(txt.slice(0, i + 1)).width - m.width;
+      const im = document.createElement('canvas'); im.width = Math.ceil((lw + 8) * D); im.height = h * D;
+      const q = im.getContext('2d'); q.scale(D, D); q.translate(4 + l, h - dn); q.scale(1, sy); q.font = x.font; q.fillStyle = cs.color; q.fillText(ch, 0, 0);
+      L.push({ im, x: at - l - 4, cx: at - l + lw / 2, w: lw, a: 0, v: 0 });
+    });
+    cv.width = (W + 2 * P) * D; cv.height = h * D;
+    cv.style.cssText = `width:${cv.width / D}px;height:${h / sy}px;left:${ox - P}px;top:${base - (h - dn) / sy}px`;
+    g = { L, H, W, P, D, h, dn };
+  };
+  const draw = () => {
+    const { L, H, P, D, h, dn } = g; c.clearRect(0, 0, cv.width, cv.height);
+    for (const l of L) for (let y = 0; y < l.im.height; y += 2) {
+      const t = Math.max(0, (h - dn - y / D) / H), n = Math.min(2, l.im.height - y);
+      c.drawImage(l.im, 0, y, l.im.width, n, (P + l.x + l.a * t * t) * D, y, l.im.width, n);
+    }
+  };
+  const stop = () => { run = false; w.classList.remove('bw-on'); cv.remove(); if (g) g.L.forEach(l => l.a = l.v = 0); };
+  const tick = now => {
+    if (!run || !g) return;
+    let dt = Math.min(.05, (now - last) / 1000), e = 0; last = now;
+    for (; dt > 0; dt -= 1 / 240) {
+      const s = Math.min(dt, 1 / 240);
+      for (const l of g.L) {
+        const d = mouse == null ? 0 : (l.cx - mouse) / (g.W * .075);
+        l.v += ((PUSH * g.H * d * Math.exp(-d * d) - l.a) * SPRING - l.v * CALM) * s; l.a += l.v * s;
+        if (Math.abs(l.a) > LIMIT * g.H) { l.a = LIMIT * g.H * Math.sign(l.a); l.v *= -.2; }
+      }
+    }
+    for (const l of g.L) e += Math.abs(l.v) + Math.abs(l.a);
+    if (e < 1 && mouse == null) return stop();
+    draw(); requestAnimationFrame(tick);
+  };
+  const start = () => { if (run) return; if (!g) build(); run = true; last = performance.now(); w.append(cv); draw(); w.classList.add('bw-on'); requestAnimationFrame(tick); };
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const leave = () => { mouse = px = null; };
+    addEventListener('pointermove', e => {
+      const r = w.getBoundingClientRect(); if (e.clientY < r.top - 60 || r.top > innerHeight) return leave();
+      if (!g) build();
+      const top = cv.isConnected ? cv.getBoundingClientRect().top : r.bottom - g.H * 1.4; if (e.clientY < top - 40) return leave();
+      start(); const x = e.clientX - cv.getBoundingClientRect().left - g.P, dx = px == null ? 0 : Math.max(-60, Math.min(60, x - px)); mouse = px = x;
+      for (const l of g.L) { const q = Math.abs(x - l.cx) / (l.w * .5 + 20); if (q < 1) l.v += dx * KICK * (g.H / 60) * (1 - q * .5); }
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', leave);
+  } else {
+    // без миші: один легкий порив, коли напис з'явився на екрані
+    const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); document.fonts.ready.then(() => { start(); g.L.forEach((l, i) => setTimeout(() => { l.v += g.H * 1.6; }, i * 70)); }); }, { threshold: .6 });
+    io.observe(w);
+  }
+  addEventListener('resize', () => { stop(); g = null; });
 })();
 
 /* Hero (≥901): лічильник зон — праворуч на відео, лівий край на колонці сітки (найправіша, де вміщується найдовша назва), по центру висоти кнопок */

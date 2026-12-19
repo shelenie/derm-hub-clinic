@@ -77,28 +77,18 @@ const cut = (a, b) => { const i = h.indexOf(a), j = h.indexOf(b, i); if (i < 0 |
 const home$ = s => s.replace(/href="#(equipment|doctors|reviews|about|results|care-plan)"/g, 'href="/#$1"').replace(/href="#services"/g, 'href="#top"').replace(/(<a class="brand" href=")#top"/g, '$1/#top"');
 const headTag = h.slice(0, h.indexOf('</head>')).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<title>.*?<\/title>/, '<title>Послуги і ціни | Derm Hub, Бориспіль</title>')
   .replace(/(<link rel="canonical" href="[^"]*)"/, NOIDX + '$1services.html"').replace(/(<link rel="stylesheet" href="css\/global\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="css/services.css?v=${V}">`);
-// фото в порожніх місцях сітки: [файл, після якої картки, кадр, ширина]. Замінити фото клініки можна тут
-const SHOT = { derm: ['img/derm-face.jpg', 1, '50% 37%', 'w2'], hair: ['img/tricho-scope.webp', 2, '60% 40%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/f-gloves.webp', 3, '40% 45%', ''], body: ['img/presso-spa.webp', 2, '50% 55%', 'odd'] };
+// фото в порожніх місцях сітки: [файл, після якої картки, кадр, ширина]. Не ставити впритул до темної картки (праворуч чи під нею), можна по діагоналі. Замінити фото клініки можна тут
+const SHOT = { derm: ['img/f-duo.webp', 4, '50% 31%', 'w2'], hair: ['img/tricho-scope.webp', 2, '60% 40%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/f-gloves.webp', 4, '40% 45%', ''], body: ['img/presso-spa.webp', 2, '50% 55%', 'odd'] };
 const shot = id => { const s = SHOT[id]; return `<span class="sp-ph ${s[3]}" aria-hidden="true"><img src="${s[0]}" alt="" loading="lazy" decoding="async" style="object-position:${s[2]}"></span>`; };
 // «Як підібрати процедуру»: тексти кроків на перевірці в клініки
-const HOW = [['Заявка', 'Залиште номер або напишіть у Telegram чи Viber. Адміністратор підкаже спеціаліста й підбере час.'],
-  ['Огляд', 'Лікар оглядає шкіру або волосся, розпитує про здоров’я, ліки й процедури, які ви вже робили.'],
-  ['План і ціна', 'Лікар пояснює, що вам підійде, скільки сеансів потрібно і скільки це коштує.'],
-  ['Процедура', 'Проводимо в зручний для вас день. Після неї розповідаємо, як доглядати за шкірою вдома.']];
+const HOW = [['Запис', 'Залиште заявку або напишіть у Telegram чи Viber. Адміністратор підкаже, до якого спеціаліста вам краще.'],
+  ['Огляд', 'Лікар оглядає шкіру або волосся, розпитує про здоров’я, ліки й попередні процедури, перевіряє протипоказання.'],
+  ['План лікування', 'Лікар пояснює, що вам підійде, якого результату чекати і скільки сеансів потрібно.'],
+  ['Процедура', 'Проводимо її в зручний для вас день і розповідаємо, як потім доглядати за шкірою вдома.']];
 const how = `<section class="wrap sp-how" id="how">
-  <div class="sp-hh"><h2 class="h-l">Як підібрати <span class="it">процедуру</span></h2><p>${nb('Назву процедури знати не треба. Розкажіть, що турбує, а лікар порадить, з чого почати.')}</p></div>
+  <div class="sp-hh"><h2 class="h-l">Як підібрати <span class="it">процедуру</span></h2><p>${nb('Знати назву процедури не обов’язково. Розкажіть, що вас турбує, а лікар порадить, з чого почати.')}</p></div>
   <ol class="sp-st">${HOW.map(([t, p], i) => `<li style="--i:${i}"><i aria-hidden="true"></i><h3>${nb(t)}</h3><p>${nb(p)}</p></li>`).join('')}</ol>
-  <div class="sp-note"><h3>${nb('Чому в цінах стоїть «від»')}</h3><p>${nb('Вартість залежить від зони, препарату й кількості сеансів. Точну суму лікар назве після огляду, ще до початку процедури.')}</p></div>
-</section>`;
-// заявка: 'new' — три колонки з вертикальним кадром; 'home' — така сама, як на головній
-const BOOK = 'new';
-const formHtml = cut('<form class="form glass-dark" id="bookForm"', '</form>');
-const book = BOOK === 'home' ? home$(cut('<section class="booking', '</section>')) : `<section class="booking bk wrap" id="booking">
-  <div class="bk-t"><h2>Записатися <span class="it">на візит</span></h2>
-    <p>${nb('Залиште заявку, і адміністратор зв’яжеться з вами, щоб узгодити час. Або напишіть одразу, якщо так зручніше.')}</p>
-    <ul class="bk-l"><li><a href="https://t.me/Doctors_AppointmentDERM_HUB" target="_blank" rel="noopener noreferrer">Telegram${ARW}</a></li><li><a href="viber://chat?number=%2B380686065269">Viber${ARW}</a></li><li><a href="tel:+380686065269">+380 68 606 52 69${ARW}</a></li></ul></div>
-  <div class="bk-f">${formHtml}</div>
-  <div class="bk-v" aria-hidden="true"><video src="img/booking-video-m.mp4" poster="img/booking-poster.webp" muted loop playsinline preload="none"></video></div>
+  <div class="sp-note"><h3>${nb('Процедуру, апарат і препарат підбирає лікар')}</h3><p>${nb('Ту саму проблему можна лікувати по-різному: лазером, ін’єкціями або доглядом. Що спрацює саме у вас, видно тільки на огляді. Лікар врахує стан шкіри, ваше здоров’я й побажання, а тоді призначить лікування або потрібну процедуру.')}</p></div>
 </section>`;
 const page = `${headTag}<script src="js/sp-view.js?v=${V}"></script>
 </head>
@@ -120,7 +110,7 @@ ${PR.map((d, i) => `<section class="wrap sp-dir" id="${d.id}">
 </section>`).join('\n')}
 </div>
 ${how}
-${book}
+${home$(cut('<section class="booking', '</section>'))}
 </main>
 ${home$(cut('<footer', '</footer>'))}
 ${cut('<dialog class="policy"', '</dialog>')}

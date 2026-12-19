@@ -1737,3 +1737,23 @@ html .foot-bottom .fb-legal{padding-top:var(--sp-s)}
 .d-facts li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:1px;background:var(--ink3)}
 .d-facts .d-no{margin-top:var(--sp-xs);font-size:var(--fs-small);color:var(--ink3)}
 @media (max-width:900px){.d-steps,.d-facts{grid-template-columns:minmax(0,1fr);gap:var(--sp-l)}.d-facts{margin-top:var(--sp-xl)}}
+
+/* заявка: вступ під заголовком; кроки без верхньої й нижньої лінії */
+.book-lead{max-width:34ch;margin-top:var(--sp-l);font-size:var(--fs-body);line-height:1.6;color:rgba(var(--white-rgb),.85)}
+.book-text .steps{margin-top:var(--sp-3xl)}
+@media (min-width:901px){.book-text .steps{margin-top:var(--sp-4xl)}}
+.book-text .steps li:first-child{border-top:0}
+.book-text .steps li:last-child{border-bottom:0}
+/* футер, права колонка: ФОП і ліцензія вгорі, «Ваш візит» притиснуто донизу */
+.fb-lic{grid-column:1/-1}
+.fb-lic>span:not(.fb-h){line-height:1.5}
+.fb-visit{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-m);padding-top:var(--sp-l)}
+.fb-visit .btn{color:var(--white)}
+@media (min-width:901px){.foot-bottom>.fb-lic{grid-column:9/13;align-self:stretch}.fb-visit{margin-top:auto}}
+/* повітря під трьома колонками: до лінії з © і від неї до великого DERM HUB */
+html .foot-bottom .fb-legal{margin-top:var(--sp-2xl)}
+html .footer .bigword{margin-top:var(--sp-4xl)}
+@media (max-width:900px){html .foot-bottom .fb-legal{margin-top:var(--sp-l)}html .footer .bigword{margin-top:var(--sp-2xl)}}
+/* DERM HUB «Трава»: на час руху замість тексту видно canvas (js/redesign.js) */
+.bw-cv{position:absolute;max-width:none;pointer-events:none}
+html .footer .bigword.bw-on{color:transparent}

@@ -114,7 +114,7 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
 // ПОСЛУГИ І ЦІНИ — малюємо з js/prices.js
 (function renderServices() {
   const tabsEl = document.getElementById('svcTabs'), panelsEl = document.getElementById('svcPanels');
-  if (!tabsEl || !window.PRICES) return;
+  if (!tabsEl || !panelsEl || !window.PRICES) return;   // на сторінці послуг меню готове в розмітці
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const fmt = n => n.toLocaleString('uk-UA').replace(/\s/g, ' ');
   const CUR = 'грн', FROM = 'від'; const nums = p => p == null ? [] : typeof p === 'number' ? [p] : (String(p).replace(/(\d)\s(\d)/g, '$1$2').match(/\d+/g) || []).map(Number);
@@ -147,9 +147,13 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
     const about = ab ? `<div class="d-about${media ? ' has-photo' : ''}">${media}<div class="d-about-t"><p>${esc(ab.text)}</p>` +
       (ab.list ? `${ab.title ? `<h4>${esc(ab.title)}</h4>` : ''}<ul class="d-list">${ab.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
       (ab.foot ? `<p class="d-about-f">${esc(ab.foot)}</p>` : '') + `</div></div>` : '';
+    // під цінами: як проходить, результат, догляд після, протипоказання
+    const how = ab && ab.steps ? `<div class="d-how"><h4>Як проходить</h4><ol class="d-steps">${ab.steps.map(([h, t]) => `<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join('')}</ol>` +
+      `<div class="d-facts">${[['Результат', ab.result], [ab.afterTitle || 'Після процедури', ab.after]].filter(x => x[1]).map(([h, t]) => `<div><h4>${h}</h4><p>${esc(t)}</p></div>`).join('')}` +
+      `${ab.no ? `<div><h4>Протипоказання</h4><ul>${ab.no.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="d-no">Повний перелік уточнить лікар.</p></div>` : ''}</div></div>` : '';
     const notes = (c.notes || []).map(n => `<li>${esc(n)}</li>`).join('');
     return `<div class="d-head"><div><span class="cat">${esc(c.cat)}</span><h3>${esc(c.title)}</h3></div>` +
-      `<div class="d-range">${hi && hi !== lo ? `${fmt(lo)} – ${fmt(hi)}` : `${FROM} ${fmt(lo)}`}&nbsp;${c.cur || CUR}</div></div>` + about + body +
+      `<div class="d-range">${hi && hi !== lo ? `${fmt(lo)} – ${fmt(hi)}` : `${FROM} ${fmt(lo)}`}&nbsp;${c.cur || CUR}</div></div>` + about + body + how +
       `<div class="d-foot">${notes ? `<ul class="d-notes">${notes}</ul>` : '<span></span>'}<a class="btn btn-red btn-arrow" href="#booking" data-svc="${esc(c.title)}"><span>Записатися<span class="d-what">: ${esc(c.title.toLowerCase())}</span></span><i class="arw" aria-hidden="true"></i></a></div>`;
   };
   tabsEl.innerHTML = PRICES.map((t, i) =>
@@ -258,6 +262,7 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
 });
 // стрілки біля напрямів перемикають сам напрям: підкреслення й крапка переходять на сусідній
 function tabsNav() {
+  if (document.querySelector('.sp-nav')) return;   // сторінка послуг: там стрілки гортають сам рядок (tools/services-page.js)
   const n = document.querySelector('.tabs-nav'), tabs = [...document.querySelectorAll('.tab')]; if (!n || !tabs.length) return;
   const i = tabs.findIndex(x => x.classList.contains('on')), [prev, next] = n.querySelectorAll('.rbtn');
   prev.disabled = i < 1; next.disabled = i >= tabs.length - 1; navRing(n, (i + 1) / tabs.length);
@@ -445,7 +450,7 @@ function dragScroll(r) {
   r.classList.add('can-drag');
   r.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; x0 = e.clientX; s0 = r.scrollLeft; });
   addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); } if (moved) r.scrollLeft = s0 - dx; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => r.classList.remove('drag'), 0); });
+  addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => { r.classList.remove('drag'); moved = false; }, 0); });   // відпустили за межами рядка — наступний клік не губиться
   r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   r.addEventListener('dragstart', e => e.preventDefault());
 }
@@ -642,7 +647,7 @@ if (isSeq) {
 }
 
 // вікно з відеовідгуком: закривається кліком повз відео або Esc
-{ const root = document.documentElement, reel = document.getElementById('reel');
+if (document.getElementById('reel')) { const root = document.documentElement, reel = document.getElementById('reel');   // на сторінці послуг відеовідгуків немає
   const open = d => { d.showModal(); root.classList.add('modal-open'); };
   reel.addEventListener('click', e => { if (e.target === reel) reel.close(); });
   reel.addEventListener('close', () => root.classList.remove('modal-open'));

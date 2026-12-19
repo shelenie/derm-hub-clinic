@@ -1,0 +1,164 @@
+/* ПРОТОТИП 19.12.2026: блок «8 напрямків» на головній (.dr-*) і сторінка послуг (.sp-*) */
+
+/* ── Головна: напрямки у 3 колонки (по 4 з 12): номер і назва · фото · опис ── */
+.dr{--py:clamp(26px,3.4vh,38px);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
+.sec-head .dr-hint{max-width:none;margin:var(--sp-m) 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
+.dr-row{position:relative}
+.dr-row:not(:last-child)::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:0 50%}   /* лінії лише між напрямками, без крайніх */
+.dr.anim .dr-row:not(.in)::after{transform:scaleX(0)}.dr.anim .dr-row.in::after{animation:dr-line 1.3s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
+@keyframes dr-line{from{transform:scaleX(0)}}
+@keyframes rise-in{from{opacity:0;transform:translateY(var(--rise,56px))}}
+.dr.anim .dr-row:not(.in) .dr-btn{opacity:0}.dr.anim .dr-row.in .dr-btn{animation:rise-in 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
+.dr-all{flex:none;white-space:nowrap}
+.dr-row::before{content:"";position:absolute;z-index:-1;inset:-1px calc(var(--bleed)*-1);border-radius:var(--r-l);background:var(--cream);opacity:0;transition:opacity .4s}
+.dr-row.open::before{opacity:1}
+/* бежевий блок без ліній над і під ним; при наведенні лінії лишаються */
+.dr .dr-row::after{transition:opacity .3s}.dr .dr-row:is(.open,:has(+ .open))::after{opacity:0}
+.dr-row h3{margin:0;font:inherit}
+.dr-btn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;width:100%;padding:var(--py) 0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.dr-btn>*{grid-row:1}
+.dr-btn:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.dr-n{grid-column:1;font-size:var(--fs-small);color:var(--red)}
+.dr-t{grid-column:1/5;padding-left:40px;font-size:clamp(22px,2.1vw,38px);font-weight:var(--fw-light);letter-spacing:var(--ls-head-s);line-height:1.15;transition:translate .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.dr-l{grid-column:9/13;padding-right:64px;font-size:var(--fs-small);line-height:1.5;color:var(--ink2)}
+.dr-x{grid-column:12;justify-self:end;position:relative;width:var(--ib-s);height:var(--ib-s);border:1px solid var(--line);border-radius:50%;transition:background .3s,border-color .3s,rotate .5s cubic-bezier(.19,1,.22,1)}
+.dr-x::before,.dr-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;margin-left:-6px;background:var(--ink);transition:background .3s}.dr-x::after{rotate:90deg}
+.dr-row.open .dr-x{rotate:45deg;background:var(--red);border-color:var(--red)}
+.dr-row.open .dr-x::before,.dr-row.open .dr-x::after{background:var(--white)}
+.dr-row.open .dr-t{color:var(--red)}
+.dr-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.dr-row.open .dr-body{grid-template-rows:1fr}
+.dr-body>div{min-height:0;overflow:hidden}
+.dr-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr auto;gap:var(--sp-m) var(--gut);padding-bottom:var(--py)}
+.dr-in ul{grid-area:1/9/2/13;margin:0;padding:0;list-style:none}
+.dr-in li a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-m);padding:7px 0;font-size:15px;line-height:1.4;color:var(--ink);text-decoration:none;transition:color .2s}
+.dr-in li b{flex:none;font-weight:var(--fw-regular);font-size:var(--fs-small);color:var(--ink2)}
+.dr-in li a:hover{color:var(--red)}
+.dr-in .btn{grid-area:2/9/3/13;justify-self:start}
+.dr-ph{display:none}
+@media (min-width:901px){
+  .dr-in{min-height:calc(var(--ph-h) - 42px)}
+  /* фото по центру середньої колонки і свого рядка; у відкритому тягнеться до рівних полів згори і знизу */
+  .dr-ph{display:block;position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:var(--ph-w);height:clamp(var(--ph-h),100% - 2*var(--py),var(--ph-h)*1.4);border-radius:var(--r-l);overflow:hidden;pointer-events:none;clip-path:inset(50% 0 50% 0 round var(--r-l));transition:clip-path .6s cubic-bezier(.2,.7,.2,1)}
+  .dr-ph img{display:block;width:100%;height:100%;object-fit:cover;scale:1.15;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+  .dr-row.open .dr-ph{clip-path:inset(0 round var(--r-l))}.dr-row.open .dr-ph img{scale:1}
+  /* крайні рядки: фото не вилазить за список; сусіди відкритого: лише трохи заходить на бежеве, не на чуже фото */
+  .dr-row:not(.open):is(:first-child,.open + .dr-row) .dr-ph{top:0;translate:-50% 0}
+  .dr-row:not(.open):is(:last-child,:has(+ .open)) .dr-ph{top:auto;bottom:0;translate:-50% 0}
+  .dr-row.open + .dr-row:not(:last-child) .dr-ph{top:calc(var(--py)*-.7)}
+  .dr-row:not(:first-child):has(+ .open) .dr-ph{bottom:calc(var(--py)*-.7)}
+  .dr-row:first-child:has(+ .open) .dr-ph{bottom:auto;top:0;height:calc(100% + var(--py)*.7)}
+  .dr-row.open + .dr-row:last-child .dr-ph{top:auto;bottom:0;height:calc(100% + var(--py)*.7)}
+}
+@media (min-width:901px) and (hover:hover){
+  .dr-row:is(:hover,:has(.dr-btn:focus-visible)) .dr-ph{z-index:3;clip-path:inset(0 round var(--r-l))}
+  .dr-row:hover .dr-ph img{scale:1}
+  .dr-row:is(:hover,.open) .dr-t{translate:28px 0}
+  .dr-row:not(.open):hover .dr-x{background:var(--ink);border-color:var(--ink)}.dr-row:hover .dr-x::before,.dr-row:hover .dr-x::after{background:var(--white)}
+}
+@media (max-width:900px){
+  #services.dr-sec .sec-head{flex-direction:column;align-items:flex-start;gap:var(--sp-l)}
+  .dr{--py:22px}
+  .dr-btn{grid-template-columns:32px minmax(0,1fr) auto;column-gap:var(--sp-xs)}
+  .dr-n{grid-column:1}.dr-t{grid-column:2;padding:0;font-size:22px}.dr-l{display:none}.dr-x{grid-column:3}
+  .dr-in{display:block;padding-left:40px}
+  .dr-in li a{padding:11px 0}
+  .dr-in .btn{margin:var(--sp-m) 0 0}
+}
+
+/* ── Сторінка послуг ── */
+html:has(.sp){scroll-behavior:smooth}
+.sp-top{padding-top:calc(60px + var(--sp-2xl));padding-bottom:var(--sp-2xl)}
+.sp-bc{display:flex;gap:var(--sp-xs);margin-bottom:var(--sp-l);font-size:var(--fs-small);color:var(--ink3)}
+.sp-bc a{color:var(--ink);text-decoration:none}.sp-bc a:hover{color:var(--red)}.sp-bc span::before{content:"/";margin-right:var(--sp-xs)}
+.sp-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+.sp-ht{grid-column:1/8}.sp-h h1{font-size:var(--fs-h2);margin:0}.sp-h p{max-width:27em;margin:var(--space-lead) 0 0;font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}.sp-ht .btn{margin-top:var(--sp-xl)}
+/* вертикальний кадр: сюди стає відео з рілсів клініки */
+.sp-vid{overflow:hidden;background:#8a6238}.sp-vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:41% 50%}
+/* комп'ютер: кадр від шапки й до правого краю екрана, текст по центру зліва */
+@media (min-width:901px){html:not([data-view="plain"]){
+  & .sp-top{--h:clamp(520px,calc(100svh - 60px),920px);position:relative;padding-block:60px var(--sp-3xl)}
+  & .sp-h{min-height:var(--h);align-items:center}
+  & .sp-vid{position:absolute;top:60px;right:0;height:var(--h);width:min(41.6vw,calc(var(--h)*.8))}
+}}
+/* версія без фото */
+[data-view="plain"] :is(.sp-vid,.sp-ph,.sp-ht .btn){display:none}
+@media (min-width:901px){[data-view="plain"] .sp-h{align-items:start}[data-view="plain"] .sp-ht{display:contents}[data-view="plain"] .sp-bc{grid-column:1/-1}[data-view="plain"] .sp-h h1{grid-column:1/8}[data-view="plain"] .sp-h p{grid-column:8/13;max-width:none;margin:var(--sp-2xs) 0 0}}
+/* перемикач версій: тимчасовий, до вибору */
+.sp-view{position:fixed;z-index:30;left:var(--pad);bottom:var(--sp-l);display:flex;padding:4px;border-radius:999px;background:var(--white);box-shadow:0 6px 28px rgba(0,0,0,.14)}
+.sp-view button{min-height:40px;padding:0 var(--sp-m);border:0;border-radius:999px;background:none;font:inherit;font-size:var(--fs-small);color:var(--ink2);cursor:pointer;transition:background .25s,color .25s}
+.sp-view button:hover{color:var(--red)}.sp-view button[aria-pressed="true"]{background:var(--red);color:var(--white)}
+.sp-view button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+/* меню напрямків: крапка, тонка лінія і стрілки — ті самі правила, що на головній (global.css, «.tabs») */
+.sp-nav{position:sticky;top:60px;z-index:20;background:var(--white);border-bottom:1px solid var(--line);transition:top .35s}
+.sp:has(.head.hide) .sp-nav{top:0}
+.sp-nav .wrap{display:flex;align-items:center;gap:var(--sp-l);padding-block:var(--sp-xs)}
+.sp-nav #svcTabs{flex:1;min-width:0;margin:0;padding:0}
+.sp-nav .tab{text-decoration:none}
+@media (max-width:900px){.sp-nav .wrap{gap:var(--sp-m)}.sp-nav #svcTabs.fl{mask-image:linear-gradient(90deg,transparent,#000 32px)}.sp-nav #svcTabs.fr{mask-image:linear-gradient(270deg,transparent,#000 32px)}.sp-nav #svcTabs.fl.fr{mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}}
+html .sp-nav .tabs-nav .rbtn{width:var(--ib-s);height:var(--ib-s)}
+.sp-dir{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start;padding-block:var(--sp-3xl) 0;scroll-margin-top:16px}
+.sp-dir+.sp-dir{margin-top:clamp(56px,4.8vw,96px)}
+.sp-dir:last-child{padding-bottom:var(--sp-3xl)}
+.sp-dh{grid-column:1/4;position:sticky;top:calc(112px + var(--sp-l))}
+.sp-n{font-size:var(--fs-body);color:var(--red)}
+.sp-dh h2{margin:var(--sp-xs) 0 var(--sp-m);font-size:clamp(22px,2.1vw,38px);font-weight:var(--fw-light);letter-spacing:var(--ls-head-s);line-height:1.15}
+.sp-dh p{margin:0;max-width:22em;font-size:var(--fs-small);line-height:1.6;color:var(--ink2)}
+.sp-g{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.sp-c{display:flex;flex-direction:column;min-height:212px;padding:20px var(--sp-l);border-radius:var(--r-l);position:relative;isolation:isolate;background:var(--cream);color:var(--ink);text-decoration:none;transition:translate .5s cubic-bezier(.2,.7,.2,1)}
+/* наведення: червоне виростає півколом від нижнього краю, картка трохи підростає вгору */
+.sp-c::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:var(--red-d);clip-path:circle(0% at 50% 112%);transition:clip-path .75s cubic-bezier(.45,.05,.2,1)}
+.sp-c :is(h3,p,.price,small){transition:color .25s ease .14s}.sp-c.sp-c h3{transition-delay:.25s}   /* текст біліє, коли до нього доходить червоне */
+/* фото в порожніх місцях сітки */
+.sp-ph{position:relative;min-height:212px;border-radius:var(--r-l);overflow:hidden;background:var(--cream)}.sp-ph.w2{grid-column:span 2}
+.sp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.sp-ph:hover img{scale:1.07}}
+:is(.sp-c,.sp-ph).wait{opacity:0}:is(.sp-c,.sp-ph).in{--rise:48px;animation:rise-in .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms) backwards}
+.sp-c h3{margin:0 0 var(--sp-s);font-size:clamp(20px,1.6vw,28px);font-weight:var(--fw-light);letter-spacing:-.02em;line-height:1.2}
+.sp-c p{margin:0 0 var(--sp-l);font-size:var(--fs-small);line-height:var(--lh-text);color:var(--ink2)}
+.sp-f{display:flex;align-items:center;justify-content:space-between;margin-top:auto}.sp-f .price{font-size:var(--fs-h4);font-weight:var(--fw-light);letter-spacing:-.02em}.sp-f .price small{margin-right:6px;font-size:var(--fs-small);letter-spacing:0;color:var(--ink3)}
+.sp-f .arw{color:var(--red);transition:translate .4s cubic-bezier(.2,.7,.2,1),color .35s}
+.sp-c.dk{background:var(--brown);color:var(--white)}.sp-c.dk p{color:rgba(var(--white-rgb),.78)}.sp-c.dk .arw{color:var(--white)}.sp-c.dk .price small{color:rgba(var(--white-rgb),.72)}
+.sp-c:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* наведення: картка стає червоною */
+/* велика площа робить #C1262C яскравішим на око, тому тут глибший фірмовий червоний */
+@media (hover:hover){.sp-c:hover{color:var(--white);translate:0 -8px}.sp-c:hover::before{clip-path:circle(140% at 50% 112%)}.sp-c:hover::after{content:"";position:absolute;inset:100% 0 -8px}.sp-c:hover p{color:rgba(var(--white-rgb),.9)}.sp-c:hover .price small{color:rgba(var(--white-rgb),.8)}.sp-c:hover .arw{color:var(--white);translate:4px 0}}
+/* заявка стає врівень із верхом екрана */
+.sp #booking{scroll-margin-top:calc(var(--sp-4xl)*-1)}
+/* ПРОБА 19.12: курсив лише на першому екрані й у заявці. Відкат: ITALIC = 'all' у tools/build-services-proto.js */
+html[data-it="few"] body :is(h1,h2,.h-l,.h-m) .it:not(.hero-glass *,.booking *,.sp-top *){font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;color:inherit!important}
+/* вікно: нижня панель стоїть поза прокруткою, тому завжди на одній висоті */
+.sp-modal>.d-foot{flex:none;margin:0;padding:var(--sp-m) var(--pad) calc(var(--sp-m) + env(safe-area-inset-bottom));background:var(--cream);border-top:1px solid var(--line)}
+.sp-modal::after{display:none}
+@media (hover:hover) and (pointer:fine){.sp-modal>.d-foot{padding-right:calc(var(--pad) + 14px)}}   /* 14px — смуга прокрутки: кнопка врівень із текстом */
+.sp-modal .svc-detail{padding-bottom:var(--sp-3xl)}
+/* вікно: довгі лінії лишаються тільки в рядках цін, блоки розділяє повітря */
+.sp-modal :is(.d-head,.d-about,.d-steps li,.d-facts>div){border-top:0;border-bottom:0}
+.sp-modal .d-about{padding-bottom:0}
+.sp-modal .d-about + *{margin-top:var(--sp-3xl)}
+.sp-modal .d-how{margin:var(--sp-4xl) 0 0}
+.sp-modal .d-how h4{margin:0 0 var(--sp-xl);font-size:clamp(22px,1.8vw,30px);font-weight:var(--fw-light);letter-spacing:-.02em;line-height:1.2;text-transform:none;color:var(--ink)}
+.sp-modal .d-steps{gap:var(--sp-xl) var(--sp-3xl)}
+.sp-modal .d-steps li{padding-top:0}
+.sp-modal .d-steps li::before{margin-bottom:var(--sp-s)}
+.sp-modal .d-steps p{margin-top:var(--sp-xs)}
+.sp-modal :is(.d-how p,.d-facts ul){font-size:var(--fs-body);line-height:1.65}
+/* результат, догляд і протипоказання: окрема біла площина */
+.sp-modal .d-facts{gap:var(--sp-2xl) var(--sp-3xl);margin-top:var(--sp-3xl);padding:var(--sp-2xl);border-radius:var(--r-l);background:var(--white)}
+.sp-modal .d-facts>div{padding-top:0}
+.sp-modal .d-facts h4{margin-bottom:var(--sp-m);font-size:clamp(20px,1.5vw,24px)}
+.sp-modal .d-facts li+li{margin-top:var(--sp-xs)}
+.sp-modal .d-facts .d-no{margin-top:var(--sp-m);font-size:var(--fs-small)}
+.sp-modal .d-qa{margin-top:var(--sp-3xl)}.sp-modal .d-how .d-qa h4{margin-bottom:var(--sp-m)}
+.sp-modal .d-qa details:last-child{border-bottom:0}
+@media (max-width:900px){.sp-modal .d-how{margin-top:var(--sp-3xl)}.sp-modal .d-facts{padding:var(--sp-l);margin-top:var(--sp-2xl)}.sp-modal .d-qa{margin-top:var(--sp-2xl)}}
+.d-qa{margin-top:var(--sp-2xl);max-width:860px}.d-how .d-qa h4{margin-bottom:var(--sp-xs)}
+.d-qa details{border-bottom:1px solid var(--line)}.d-qa summary{display:flex;justify-content:space-between;gap:var(--sp-m);padding:var(--sp-m) 0;font-size:var(--fs-body);cursor:pointer;list-style:none}.d-qa summary::-webkit-details-marker{display:none}
+.d-qa summary{align-items:center}.d-qa summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--ink),var(--ink)) center/12px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 12px no-repeat;transition:rotate .4s}.d-qa details[open] summary::after{rotate:45deg}.d-qa details p{margin:0 0 var(--sp-m);max-width:44em}
+@media (max-width:1180px){.sp-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.sp-ph.odd{grid-column:span 2;order:1;min-height:300px}}
+@media (max-width:900px){
+  .sp-top{padding-block:calc(60px + var(--sp-l)) var(--sp-xl)}.sp-h{display:block}.sp-h p{margin-top:var(--sp-m)}.sp-vid{aspect-ratio:4/5;margin-top:var(--sp-xl);border-radius:var(--r-l)}
+  .sp-dir{display:block;padding-block:var(--sp-2xl) 0}.sp-dir:last-child{padding-bottom:var(--sp-2xl)}.sp-dh{position:static;margin-bottom:var(--sp-l)}.sp-dh p{max-width:none}
+}
+@media (max-width:600px){.sp-g{grid-template-columns:minmax(0,1fr);gap:var(--sp-s)}.sp-ph.sp-ph{grid-column:auto;order:0;min-height:0;aspect-ratio:3/2}.sp-c{min-height:0;padding:20px}.sp-c p{margin-bottom:var(--sp-m)}}
+@media (prefers-reduced-motion:reduce){.dr-t,.dr-row::before,.dr-ph,.dr-ph img,.dr-body{transition:none!important}html:has(.sp){scroll-behavior:auto}}

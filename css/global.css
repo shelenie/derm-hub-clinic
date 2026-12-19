@@ -666,7 +666,7 @@ article.svc h3,.svc-cta .cta-txt h3,article.svc .foot .price{font-size:var(--fs-
 /* Hero: курсив тієї ж ваги, що й інші */
 
 /* Контраст неактивних вкладок ≥ 4.5:1 */
-#services .tabs .tab:not(.on){color:var(--ink3)}
+:is(#services,.sp-nav) .tabs .tab:not(.on){color:var(--ink3)}
 /* Урок 12 · доведення */
 .fc-title .fc-tag,.foot-bottom .fb-h{font-size:var(--fs-label);letter-spacing:var(--ls-label)}
 .co .lb span,.cpa-step .cpa-body span,.doc .plate span,.steps li span,.foot-bottom .fb-legal span,.fb-legal .fb-legal-r a{font-size:var(--fs-small)}
@@ -1043,15 +1043,15 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 
 
 /* Послуги: напрями — капс і тонке підкреслення, як фільтри «До і після»; де не вміщаються — рядок гортається стрілками або свайпом */
-#services .tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:clamp(var(--sp-l),2.2vw,var(--sp-xl));overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1) var(--sp-xl);padding:0 var(--pad);position:relative;overscroll-behavior-x:contain}
-#services .tabs::-webkit-scrollbar{display:none}
-#services .tabs .tab{flex:none;font-size:var(--fs-label);font-weight:var(--fw-regular);letter-spacing:var(--ls-label);line-height:1.4;text-transform:uppercase;color:var(--ink3);transition:color .25s}
-#services .tabs .tab span{display:inline-block;position:relative;padding:var(--sp-xs) 0}
-:is(#services .tabs .tab span,.ba-sec .chip)::after{content:"";position:absolute;left:var(--ul-in);right:calc(var(--ul-in) + var(--ls-label));bottom:0;border-bottom:1px solid var(--red);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-:is(#services .tabs .tab.on span,.ba-sec .chip.on)::after{transform:none}
-#services .tabs .tab:hover{color:var(--ink)}
-#services .tabs .tab.on{color:var(--ink)}
-#services .tabs .tab.on::before{content:"";display:inline-block;width:6px;height:6px;margin-right:var(--sp-xs);border-radius:50%;background:var(--red);vertical-align:middle;position:relative;top:-1px}
+:is(#services,.sp-nav) .tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:clamp(var(--sp-l),2.2vw,var(--sp-xl));overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1) var(--sp-xl);padding:0 var(--pad);position:relative;overscroll-behavior-x:contain}
+:is(#services,.sp-nav) .tabs::-webkit-scrollbar{display:none}
+:is(#services,.sp-nav) .tabs .tab{flex:none;font-size:var(--fs-label);font-weight:var(--fw-regular);letter-spacing:var(--ls-label);line-height:1.4;text-transform:uppercase;color:var(--ink3);transition:color .25s}
+:is(#services,.sp-nav) .tabs .tab span{display:inline-block;position:relative;padding:var(--sp-xs) 0}
+:is(:is(#services,.sp-nav) .tabs .tab span,.ba-sec .chip)::after{content:"";position:absolute;left:var(--ul-in);right:calc(var(--ul-in) + var(--ls-label));bottom:0;border-bottom:1px solid var(--red);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+:is(:is(#services,.sp-nav) .tabs .tab.on span,.ba-sec .chip.on)::after{transform:none}
+:is(#services,.sp-nav) .tabs .tab:hover{color:var(--ink)}
+:is(#services,.sp-nav) .tabs .tab.on{color:var(--ink)}
+:is(#services,.sp-nav) .tabs .tab.on::before{content:"";display:inline-block;width:6px;height:6px;margin-right:var(--sp-xs);border-radius:50%;background:var(--red);vertical-align:middle;position:relative;top:-1px}
 #services .sec-head{flex-wrap:nowrap;gap:var(--sp-m);margin-bottom:var(--sp-xl)}
 .tabs-nav{flex:none}.tabs-nav.off{display:none}
 #services .sec-head h2 .it{white-space:nowrap}
@@ -1213,7 +1213,6 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 .rbtn:hover .ring{stroke:rgba(var(--ink-rgb),.42)}
 .rbtn .ring .bar{stroke:var(--red);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.76,0,.24,1)}
 .rbtn .arw{width:18px;height:18px;transition:translate .5s cubic-bezier(.19,1,.22,1)}
-.rbtn:hover .arw:not(.arw-l){translate:3px 0}.rbtn:hover .arw-l{translate:-3px 0}
 .rbtn:disabled{pointer-events:none}
 .rbtn:disabled .arw{opacity:.3}.rbtn:disabled .ring{stroke:rgba(var(--ink-rgb),.08)}   /* у кінці гасне лише стрілка, червоне коло лишається яскравим */
 .rail-nav.none{display:none}   /* усе вміщується — гортати нічого */
@@ -1295,10 +1294,10 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 #svcPanels .svc-detail.on{display:flow-root;border-bottom-color:transparent}
 /* вкладки напрямів — у межах контейнера; край, за яким є ще вкладки, м'яко згасає */
 @media (min-width:901px){
-  #services .tabs{margin-inline:0;padding-inline:0}
-  #services .tabs.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
-  #services .tabs.fr{-webkit-mask-image:linear-gradient(270deg,transparent,#000 56px);mask-image:linear-gradient(270deg,transparent,#000 56px)}
-  #services .tabs.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+  :is(#services,.sp-nav) .tabs{margin-inline:0;padding-inline:0}
+  :is(#services,.sp-nav) .tabs.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+  :is(#services,.sp-nav) .tabs.fr{-webkit-mask-image:linear-gradient(270deg,transparent,#000 56px);mask-image:linear-gradient(270deg,transparent,#000 56px)}
+  :is(#services,.sp-nav) .tabs.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 }
 
 /* ПРО КЛІНІКУ: відео на всю ширину, текст на склі, факти й три пункти на тонких лініях */
@@ -1541,8 +1540,8 @@ html .foot-card .btns{margin-top:calc(var(--space-head) - var(--fc-gap))}
 html .rbtn,html .to-top{width:var(--ib);height:var(--ib)}
 html .plus,html .svc-x,html .tile-go,html .picked-x{width:var(--ib-s);height:var(--ib-s)}
 /* Фільтри: вкладки «Послуги і ціни» та «До і після» — один вигляд: однакова висота, проміжок, крапка й лінія в активного */
-#services .tabs .tab{padding:0}
-:is(#services .tabs .tab span,.ba-sec .chip){padding:var(--sp-xs) 0;line-height:1.4}
+:is(#services,.sp-nav) .tabs .tab{padding:0}
+:is(:is(#services,.sp-nav) .tabs .tab span,.ba-sec .chip){padding:var(--sp-xs) 0;line-height:1.4}
 html .ba-sec .chips{gap:clamp(var(--sp-l),2.2vw,var(--sp-xl))}
 .ba-sec .chip.on::before{content:"";display:inline-block;width:6px;height:6px;margin-right:var(--sp-xs);border-radius:50%;background:var(--red);vertical-align:middle;position:relative;top:-1px}
 html #results .chip.on::after{left:calc(var(--ul-in, 0px) + 14px)}   /* лінія — під словом, без крапки, як у вкладках послуг */
@@ -1719,3 +1718,22 @@ html #results .chip.on::after{left:calc(var(--ul-in, 0px) + 14px)}   /* ліні
 html .foot-bottom .fb-legal{padding-top:var(--sp-s)}
 /* Шапка, планшет: логотип більший */
 @media (min-width:641px) and (max-width:900px){.brand,.brand .emblem,.head.solid .brand,.head.solid .brand .emblem,.head.open .brand,.head.open .brand .emblem{width:48px!important;height:48px!important}}
+
+/* Прайс: «Як проходить», результат, догляд і протипоказання — відкрито на тонких лініях, без карток */
+.d-how{margin:var(--sp-l) 0 var(--sp-xl)}
+.d-how h4{margin:0 0 var(--sp-m);font-size:var(--fs-label);font-weight:var(--fw-medium);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink3)}
+.d-steps,.d-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-xl) var(--sp-2xl);margin:0;padding:0;list-style:none}
+.d-facts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:var(--sp-2xl)}
+.d-steps{counter-reset:st}
+.d-steps li{counter-increment:st;border-top:1px solid var(--line);padding-top:var(--sp-m)}
+.d-steps li::before{content:"0" counter(st);display:block;margin-bottom:var(--sp-xs);font-size:var(--fs-small);color:var(--red)}
+.d-steps b{font-weight:var(--fw-medium);font-size:var(--fs-body)}
+.d-steps p{margin:var(--sp-2xs) 0 0}
+.d-how p,.d-facts ul{font-size:15px;line-height:1.6;color:var(--ink2)}
+.d-facts>div{border-top:1px solid var(--line);padding-top:var(--sp-m)}
+.d-facts p{margin:0}
+.d-facts ul{list-style:none;margin:0;padding:0}
+.d-facts li{position:relative;padding-left:var(--sp-m)}
+.d-facts li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:1px;background:var(--ink3)}
+.d-facts .d-no{margin-top:var(--sp-xs);font-size:var(--fs-small);color:var(--ink3)}
+@media (max-width:900px){.d-steps,.d-facts{grid-template-columns:minmax(0,1fr);gap:var(--sp-l)}.d-facts{margin-top:var(--sp-xl)}}

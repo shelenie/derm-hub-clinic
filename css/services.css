@@ -125,7 +125,7 @@ html .sp-nav .tabs-nav .rbtn{width:var(--ib-s);height:var(--ib-s)}
 /* велика площа робить #C1262C яскравішим на око, тому тут глибший фірмовий червоний */
 @media (hover:hover){.sp-c:hover{color:var(--white);translate:0 -8px}.sp-c:hover::before{clip-path:circle(140% at 50% 112%)}.sp-c:hover::after{content:"";position:absolute;inset:100% 0 -8px}.sp-c:hover p{color:rgba(var(--white-rgb),.9)}.sp-c:hover .price small{color:rgba(var(--white-rgb),.8)}.sp-c:hover .arw{color:var(--white);translate:4px 0}}
 /* «Як підібрати процедуру»: лінія проводиться зліва направо, крапки червоніють слідом */
-.sp-how{--bg:var(--cream);margin-top:var(--sp-2xl);padding-block:var(--space-inner);background:var(--bg)}
+.sp-how{--bg:var(--cream);margin-top:calc(var(--space-inner) - var(--sp-3xl));padding-block:var(--space-inner);background:var(--bg)}
 .sp .booking.screen{margin-top:0}
 .sp-hh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;margin-bottom:var(--sp-3xl)}
 .sp-hh h2{grid-column:1/8;margin:0}.sp-hh p{grid-column:8/13;margin:0 0 .35em;font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}
@@ -146,7 +146,7 @@ html .sp-nav .tabs-nav .rbtn{width:var(--ib-s);height:var(--ib-s)}
 .sp-note p{grid-column:7/13;max-width:34em;margin:0;padding-right:var(--sp-xl);font-size:var(--fs-body);line-height:1.6;color:rgba(var(--white-rgb),.8)}
 
 @media (max-width:900px){
-  .sp-how{margin-top:0;padding-block:var(--sp-3xl)}.sp-hh{display:block;margin-bottom:var(--sp-xl)}.sp-hh p{margin-top:var(--sp-m)}
+  .sp-how{margin-top:0;padding-block:var(--space-inner)}.sp-hh{display:block;margin-bottom:var(--sp-xl)}.sp-hh p{margin-top:var(--sp-m)}
   .sp-st{grid-template-columns:minmax(0,1fr);gap:var(--sp-xl)}.sp-st::before{left:5px;right:auto;top:8px;bottom:0;width:1px;height:auto;transform-origin:50% 0}@keyframes st-line{from{transform:scale(1,0)}}
   .sp-st li{padding:0 0 0 var(--sp-2xl)}.sp-st li>i{top:7px}.sp-st li:first-child>i{box-shadow:0 0 0 6px var(--bg)}.sp-st p{max-width:none}
   .sp-note{display:block;margin-top:var(--sp-2xl);padding:var(--sp-l)}.sp-note :is(h3,p){padding:0}.sp-note p{margin-top:var(--sp-s)}

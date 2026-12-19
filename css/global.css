@@ -1741,7 +1741,11 @@ html .foot-bottom .fb-legal{padding-top:var(--sp-s)}
 /* заявка: вступ під заголовком; кроки без верхньої й нижньої лінії */
 .book-lead{max-width:34ch;margin-top:var(--sp-l);font-size:var(--fs-body);line-height:1.6;color:rgba(var(--white-rgb),.85)}
 .book-text .steps{margin-top:var(--sp-3xl)}
-@media (min-width:901px){.book-text .steps{margin-top:var(--sp-4xl)}}
+@media (min-width:1281px){.book-text .steps{margin-top:var(--sp-4xl)}}
+.book-text .steps li:first-child{padding-top:0}
+.book-text .steps li:last-child{padding-bottom:0}
+/* мітка «Заявка» стоїть над рядком із формою: додаємо її висоту до поля, щоб від краю секції до мітки було рівно --space-inner, як скрізь */
+@media (min-width:901px){.booking.screen{padding-top:calc(var(--space-inner) + var(--space-label) + var(--fs-h2) * .125 + 1.35 * var(--fs-label,12px))}}
 .book-text .steps li:first-child{border-top:0}
 .book-text .steps li:last-child{border-bottom:0}
 /* футер, права колонка: ФОП і ліцензія вгорі, «Ваш візит» притиснуто донизу */

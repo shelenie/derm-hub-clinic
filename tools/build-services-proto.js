@@ -99,7 +99,7 @@ ${home$(cut('<header class="head"', '</header>'))}
   <div class="sp-h"><div class="sp-ht"><nav class="sp-bc" aria-label="Шлях"><a href="/">Головна</a><span>Послуги і ціни</span></nav>
   <h1 class="h-l">Послуги <span class="it">і ціни</span></h1>
   <p>Натисніть на процедуру, щоб побачити опис і повний прайс. Якщо не знаєте, що обрати, почніть із консультації.</p>
-  <a class="btn btn-red btn-arrow" href="#booking">Записатися на консультацію${ARW}</a></div>
+  <a class="btn btn-red btn-arrow" href="#booking">Записатися на візит${ARW}</a></div>
   <div class="sp-vid"><video src="img/serum.mp4" poster="img/serum-poster.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
 </section>
 <div class="sp-list">

@@ -4,26 +4,72 @@ const fs = require('fs'), path = require('path'); process.chdir(path.join(__dirn
 const V = Date.now().toString(36);
 global.window = {}; eval(fs.readFileSync('js/prices.js', 'utf8'));
 const OLD = {}; for (const g of window.PRICES) for (const c of g.cards) OLD[c.title] = c;
-const DIRS = [...require('./services-texts-1.js'), ...require('./services-texts-2.js')];
-const META = [   // id, фото напрямку, кадрування
-  ['derm', 'img/derm-face.jpg', '50% 34%'], ['hair', 'img/tricho-scope.webp', '60% 40%'], ['inj', 'img/f-eyeinj.jpg', '50% 35%'], ['shape', 'img/f-lips.jpg', '50% 30%'],
-  ['device', 'img/dermapen.webp', '60% 50%'], ['laser', 'img/laser-legs2.webp', '40% 50%'], ['care', 'img/f-gloves.webp', '50% 45%'], ['body', 'img/presso-spa.webp', '50% 45%']];
-const SLUG = ['konsultatsiia-dermatoloha', 'dermatoloh-dlia-ditei', 'vydalennia-novoutvoren', 'vnutrishnovohnyshcheva-iniektsiia', 'konsultatsiia-trykholoha', 'mezoterapiia-volossia', 'prohramy-shkira-holovy', 'dohliad-volossia', 'tokio-inkarami',
+const POOL = {}, SLUGOF = {};   // старі картки з описами: беремо звідти, що відповідає новому списку Інни
+const OLDSLUG = ['konsultatsiia-dermatoloha', 'dermatoloh-dlia-ditei', 'vydalennia-novoutvoren', 'vnutrishnovohnyshcheva-iniektsiia', 'konsultatsiia-trykholoha', 'mezoterapiia-volossia', 'prohramy-shkira-holovy', 'dohliad-volossia', 'tokio-inkarami',
   'botulinoterapiia', 'biorevitalizatsiia', 'kolahenostymuliatsiia', 'plazmoterapiia', 'blanshynh', 'lipolityky', 'huby', 'vylytsi-pidboriddia', 'volnewmer', 'mikroholkovyi-rf', 'dermapen', 'sudyny-pihmentatsiia', 'co2-shlifuvannia', 'lazerna-epiliatsiia',
   'konsultatsiia-kosmetoloha', 'aquapure', 'chystka', 'pilinhy', 'dohliady', 'endosfera', 'presoterapiia'];
-// «від» без додаткового пілінгу за 500 грн
-const FIRST = { "Лікувальні програми для шкіри голови": 3000, "Відновлювальний догляд за волоссям": 2000 };
-let k = 0; const NEW_OF = {};
-const PR = DIRS.map((d, i) => ({ id: META[i][0], cta: { device: 'laser', shape: 'inj' }[META[i][0]], tab: d.tab, lead: d.lead, photo: META[i][1], pos: META[i][2], cards: d.cards.map(c => {
+[...require('./services-texts-1.js'), ...require('./services-texts-2.js')].flatMap(d => d.cards).forEach((c, i) => { POOL[c.title] = c; SLUGOF[c.title] = OLDSLUG[i]; });
+// Структура сайту від 20.12.2026 (Інна, операційна директорка). [назва, короткий опис, картка зі старих текстів або null, ціна «від», slug для нової картки, хто виконує]
+// Описи й ціни нових процедур Інна додасть наступним кроком; ціна «від» у цих картках її.
+const IN = [
+ { id: 'derm', photo: 'img/derm-face.jpg', pos: '50% 34%', tab: 'Дерматологія', lead: 'Діагностика і лікування шкіри обличчя та тіла у дорослих та дітей, перевірка і видалення утворень.', items: [
+  ['Консультація дерматолога', 'Діагностика, призначення лікування, перевірка родимок апаратом FotoFinder', 'Консультація дерматолога', 1200],
+  ['Комплексна консультація', 'Діагностика дерматологічно/косметологічно-трихологічних питань', null, 2100, 'kompleksna-konsultatsiia'],
+  ['Дерматоскопія та видалення утворень шкіри', 'Видалення радіохвилею та жовтим лазером', 'Видалення новоутворень', 150],
+  ['Проколювання вух', 'Пірсинг мочок вух', null, 1300, 'prokoliuvannia-vukh']] },
+ { id: 'hair', photo: 'img/tricho-scope.webp', pos: '60% 40%', tab: 'Трихологія', lead: 'Діагностика шкіри голови та волосся на апараті FotoFinder, відновлення та стимуляція.', items: [
+  ['Консультація трихолога з трихоскопією', 'Причина випадіння, стан шкіри голови та волосся, план лікування', 'Консультація трихолога з трихоскопією', 1500],
+  ['Трихоскопія', 'Діагностика без консультації на апараті FotoFinder', null, 800, 'trykhoskopiia'],
+  ['Комплексна консультація', 'Діагностика дерматологічно/косметологічно-трихологічних питань', null, 2100, 'kompleksna-konsultatsiia-trykholoha'],
+  ['Внутрішньовогнищеві ін’єкції', 'Лікування запальних процесів, рубців', 'Внутрішньовогнищева ін’єкція', 2000],
+  ['Мезотерапія і плазмотерапія шкіри голови', 'Стимуляція природних процесів відновлення', 'Мезотерапія і плазмотерапія шкіри голови', 3000]] },
+ { id: 'device', photo: 'img/dermapen.webp', pos: '60% 50%', tab: 'Апаратна косметологія', lead: 'Лазер і радіочастоти працюють із судинами, пігментом, щільністю шкіри без ін’єкцій.', items: [
+  ['RF-ліфтинг Volnewmer', 'Омолодження шкіри за допомогою монополярної радіочастотної енергії', 'RF-ліфтинг Volnewmer', 300],
+  ['Жовтий лазер Asclepion', 'Нетравматичне видалення судинних утворень та пігментації', 'Лікування судин і пігментації', 200],
+  ['Мікроголковий RF-ліфтинг', 'Рубці, постакне, пори, розтяжки, пружність шкіри', 'Мікроголковий RF-ліфтинг', 5000],
+  ['Шліфування CO2 Medicalazer', 'Лазерне шліфування рубців, постакне, розтяжок, зморшок', 'CO2-шліфування', 1000]] },
+ { id: 'inj', photo: 'img/f-eyeinj.jpg', pos: '50% 35%', tab: 'Ін’єкційна косметологія', lead: 'Якість шкіри, зволоження, зморшки.', items: [
+  ['Ботулінотерапія', 'Профілактика заломів, мімічні зморшки, гіпергідроз', 'Ботулінотерапія', 1900],
+  ['Біоревіталізація', 'Глибоке зволоження, стимуляція природних процесів відновлення', 'Біоревіталізація і біорепарація', 3800],
+  ['Ліполітики', 'Локальні жирові відкладення', 'Ліполітики', 1250],
+  ['Плазмотерапія обличчя', 'Стимуляція регенерації', 'Плазмотерапія обличчя', 3200],
+  ['Бланшинг', 'Зморшки, заломи', 'Бланшинг', 6000]] },
+ { id: 'shape', photo: 'img/f-lips.jpg', pos: '50% 30%', tab: 'Контурна пластика', lead: 'Губи, вилиці, підборіддя.', items: [
+  ['Контурна пластика губ', 'Об’єм, контур, симетрія', 'Контурна пластика губ', 6000],
+  ['Скульптурне моделювання, ліфтинг, філери', 'Корекція рис обличчя, відновлення втрачених об’ємів та створення чітких контурів', 'Моделювання вилиць і підборіддя', 6500]] },
+ { id: 'care', photo: 'img/f-gloves.webp', pos: '50% 45%', tab: 'Доглядові процедури', lead: 'Чиста, зволожена шкіра без ін’єкцій.', items: [
+  ['Косметологічна консультація', 'Підбір догляду та призначення схеми косметологічних процедур', 'Консультація косметолога', 1200],
+  ['Апаратна чистка AquaPure', 'Делікатне відлущування, очищення пор, зволоження та насичення шкіри активними компонентами', 'Апаратна чистка Aquapure', 3500],
+  ['Чистка обличчя та спини', 'Механічна чистка з маскою або пілінгом', 'Чистка обличчя і спини', 1500],
+  ['Доглядові процедури та пілінги', 'Догляд за типом та потребами шкіри', ['Пілінги', 'Доглядові процедури й карбокситерапія'], 1000]] },
+ { id: 'rehab', photo: 'img/cta-hair.webp', pos: '50% 40%', tab: 'Трихореабілітація', lead: 'Відновлення здоров’я шкіри голови та покращення стану волосся.', items: [
+  ['Терапія волосся', 'Зволоження, відновлення, реконструкція, догляд за волоссям', 'Відновлювальний догляд за волоссям', 2000],
+  ['Реабілітація шкіри голови', 'Себорея, свербіж, псоріаз, підтримка росту волосся', 'Лікувальні програми для шкіри голови', 3000],
+  ['TOKIO INKARAMI', 'Японська реконструкція волосся', 'TOKIO INKARAMI', 2200]] },
+ { id: 'body', photo: 'img/presso-spa.webp', pos: '50% 45%', tab: 'Естетика тіла', lead: 'Апаратний масаж, лазерна епіляція, лімфодренаж.', items: [
+  ['Ендосфера-терапія', 'Апаратний масаж тіла й обличчя', 'Ендосфера-терапія', 700],
+  ['Пресотерапія', 'Лімфодренаж всього тіла', 'Пресотерапія', 400],
+  ['Лазерна епіляція', 'Видалення небажаного волосся за допомогою лазерного випромінювання', 'Лазерна епіляція', 300]] }];
+const USED = new Set(), NEWPRICE = {};
+const DIRS = IN.map(d => ({ tab: d.tab, lead: d.lead, cards: d.items.map(([title, short, src, price, slug, who]) => {
+  const srcs = src == null ? [] : [].concat(src); srcs.forEach(t => { if (!POOL[t]) throw 'нема в текстах: ' + t; USED.add(t); });
+  const base = srcs.length ? { ...POOL[srcs[0]], from: srcs.length > 1 ? srcs.flatMap(t => (Array.isArray(POOL[t].from[0]) ? POOL[t].from : [POOL[t].from])) : POOL[srcs[0]].from } : { fresh: true, slug, who: who || [] };
+  NEWPRICE[title + '|' + (slug || SLUGOF[srcs[0]])] = price;
+  return { ...base, title, short, price, ...srcs.length && { slug: SLUGOF[srcs[0]] } };
+}) }));
+console.log('Не потрапило в новий список:', Object.keys(POOL).filter(t => !USED.has(t)).join('; '));
+const META = IN.map(d => [d.id, d.photo, d.pos]);
+const NEW_OF = {};
+const PR = DIRS.map((d, i) => ({ id: META[i][0], cta: { shape: 'inj' }[META[i][0]], tab: d.tab, lead: d.lead, photo: META[i][1], pos: META[i][2], cards: d.cards.map(c => {
+  if (c.fresh) { (NEW_OF[c.title] = NEW_OF[c.title] || []).push(c.title); return { cat: d.tab, slug: c.slug, title: c.title, who: c.who, from: c.price, short: c.short }; }
   const src = Array.isArray(c.from[0]) ? c.from : [c.from], o = OLD[src[0][0]], split = src.length > 1 || src[0][1];
   (NEW_OF[src[0][0]] = NEW_OF[src[0][0]] || []).push(c.title);
   const groups = src.flatMap(([t, f]) => (OLD[t].groups || []).map(g => ({ ...g, rows: g.rows.filter(f || (() => true)) })).filter(g => g.rows.length));
   if (c.title === "Колагеностимуляція") groups.at(-1).h = "Біостимулятор";
-  const { about: ab, title, short, cat, svc, ...rest } = o; if (split) for (const x of ['first', 'range', 'from', 'cols3', 'matrix']) delete rest[x];
-  return { ...rest, cat: d.tab, slug: SLUG[k++], title: c.title, ...FIRST[c.title] && { first: FIRST[c.title] }, short: c.short, ...(groups.length ? { groups } : {}),
+  const { about: ab, title, short, cat, svc, ...rest } = o; for (const x of ['first', 'range', 'from', ...split ? ['cols3', 'matrix'] : []]) delete rest[x];
+  return { ...rest, cat: d.tab, slug: c.slug, title: c.title, from: c.price, short: c.short, ...(groups.length ? { groups } : {}),
     about: { text: c.text, title: c.title2 || 'З чим допомагає', list: c.list, foot: c.foot, steps: c.steps, result: c.result, afterTitle: c.after2, after: c.after, no: c.no, qa: c.qa, photo: ab.photo, pos: ab.pos, video: ab.video } };
 }) }));
-if (k !== SLUG.length) throw 'slug ' + k;
 const cards = PR.flatMap(d => d.cards);
 const EQ = JSON.parse(JSON.stringify(window.EQUIP || {})); for (const q of Object.values(EQ)) q.svc = q.svc.flatMap(t => { if (!NEW_OF[t]) throw 'EQUIP ' + t; return NEW_OF[t]; });
 fs.writeFileSync('js/prices-v2.js', '// Згенеровано tools/build-services-proto.js\nwindow.PRICES = ' + JSON.stringify(PR, null, 1) + ';\nwindow.EQUIP = ' + JSON.stringify(EQ, null, 1) + ';\n');
@@ -78,7 +124,7 @@ const home$ = s => s.replace(/href="#(equipment|doctors|reviews|about|results|ca
 const headTag = h.slice(0, h.indexOf('</head>')).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<title>.*?<\/title>/, '<title>Послуги і ціни | Derm Hub, Бориспіль</title>')
   .replace(/(<link rel="canonical" href="[^"]*)"/, NOIDX + '$1services.html"').replace(/(<link rel="stylesheet" href="css\/global\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="css/services.css?v=${V}">`);
 // фото в порожніх місцях сітки: [файл, після якої картки, кадр, ширина]. Не ставити впритул до темної картки (праворуч чи під нею), можна по діагоналі. Замінити фото клініки можна тут
-const SHOT = { derm: ['img/f-duo.webp', 4, '50% 31%', 'w2'], hair: ['img/tricho-scope.webp', 2, '60% 40%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/f-gloves.webp', 4, '40% 45%', ''], body: ['img/presso-spa.webp', 2, '50% 55%', 'odd'] };
+const SHOT = { derm: ['img/f-duo.webp', 4, '50% 31%', 'w2'], hair: ['img/tricho-scope.webp', 2, '60% 40%', ''], device: ['img/dermapen.webp', 4, '60% 50%', 'w2'], inj: ['img/f-eyeinj.jpg', 5, '50% 35%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/f-gloves.webp', 4, '40% 45%', 'w2'] };
 const shot = id => { const s = SHOT[id]; return `<span class="sp-ph ${s[3]}" aria-hidden="true"><img src="${s[0]}" alt="" loading="lazy" decoding="async" style="object-position:${s[2]}"></span>`; };
 // «Як підібрати процедуру»: тексти кроків на перевірці в клініки
 const HOW = [['Запис', 'Залиште заявку або напишіть у Telegram чи Viber. Адміністратор підкаже, до якого спеціаліста вам краще.'],
@@ -90,7 +136,7 @@ const how = `<section class="wrap sp-how" id="how">
   <ol class="sp-st">${HOW.map(([t, p], i) => `<li style="--i:${i}"><i aria-hidden="true"></i><h3>${nb(t)}</h3><p>${nb(p)}</p></li>`).join('')}</ol>
   <div class="sp-note"><h3>${nb('Процедуру, апарат і препарат підбирає лікар')}</h3><p>${nb('Ту саму проблему можна лікувати по-різному: лазером, ін’єкціями або доглядом. Що спрацює саме у вас, видно тільки на огляді. Лікар врахує стан шкіри, ваше здоров’я й побажання, а тоді призначить лікування або потрібну процедуру.')}</p></div>
 </section>`;
-const page = `${headTag}<script src="js/sp-view.js?v=${V}"></script>
+const page = `${headTag}
 </head>
 <body class="sp">
 ${home$(cut('<header class="head"', '</header>'))}
@@ -106,7 +152,7 @@ ${home$(cut('<header class="head"', '</header>'))}
 <nav class="sp-nav" aria-label="Напрямки"><div class="wrap"><div class="tabs" id="svcTabs">${PR.map((d, i) => `<a class="tab${i ? '' : ' on'}" data-tab="${d.id}" href="#${d.id}"><span>${esc(d.tab)}</span></a>`).join('')}</div>${cut('<div class="rail-nav tabs-nav"', '</div>')}</div></nav>
 ${PR.map((d, i) => `<section class="wrap sp-dir" id="${d.id}">
   <div class="sp-dh"><span class="sp-n">${two(i + 1)}</span><h2>${nb(d.tab)}</h2><p>${nb(d.lead)}</p></div>
-  <div class="sp-g">${d.cards.map((c, k) => `<a class="sp-c${/^Консультація (дерматолога$|трихолога|косметолога)/.test(c.title) ? ' dk' : ''}" href="#${c.slug}" data-slug="${c.slug}"><h3>${nb(c.title)}</h3><p>${nb(c.short)}</p><span class="sp-f"><span class="price"><small>від</small>${price(c).replace(/^від\u00a0/, '')}</span>${ARW}</span></a>${SHOT[d.id] && SHOT[d.id][1] === k + 1 ? shot(d.id) : ''}`).join('')}</div>
+  <div class="sp-g">${d.cards.map((c, k) => `<a class="sp-c${/^(Консультація (дерматолога$|трихолога)|Косметологічна консультація)/.test(c.title) ? ' dk' : ''}" href="#${c.slug}" data-slug="${c.slug}"><h3>${nb(c.title)}</h3><p>${nb(c.short)}</p><span class="sp-f"><span class="price"><small>від</small>${price(c).replace(/^від\u00a0/, '')}</span>${ARW}</span></a>${SHOT[d.id] && SHOT[d.id][1] === k + 1 ? shot(d.id) : ''}`).join('')}</div>
 </section>`).join('\n')}
 </div>
 ${how}
@@ -115,7 +161,6 @@ ${home$(cut('<section class="booking', '</section>'))}
 ${home$(cut('<footer', '</footer>'))}
 ${cut('<dialog class="policy"', '</dialog>')}
 ${cut('<a class="to-top"', '</a>')}
-<div class="sp-view" role="group" aria-label="Версія сторінки"><button type="button" data-v="photo" aria-pressed="true">З фото</button><button type="button" data-v="plain" aria-pressed="false">Без фото</button></div>
 <script src="js/prices-v2.js?v=${V}" defer></script>
 <script src="js/redesign.js?v=${V}" defer></script>
 <script src="js/services.js?v=${V}" defer></script>

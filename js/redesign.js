@@ -286,7 +286,7 @@ let prefer = '';   // лікар, до якого натиснули «+» у к
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 [['', [OTHER]], ...PRICES.map(t => [t.tab, t.cards.map(c => c.title)])].forEach(([tab, titles]) => {
   if (tab) pickList.append(el('p', 'dd-h', tab));
-  titles.forEach(v => { const l = el('label', 'dd-opt'), i = el('input'); i.type = 'checkbox'; i.value = v; l.append(i, el('span', '', v)); pickList.append(l); });
+  titles.filter(v => !pickList.querySelector('input[value="' + v.replace(/"/g, '') + '"]')).forEach(v => { const l = el('label', 'dd-opt'), i = el('input'); i.type = 'checkbox'; i.value = v; l.append(i, el('span', '', v)); pickList.append(l); });
 });
 const pickDone = el('button', 'dd-done', 'Готово'); pickDone.type = 'button'; pickList.append(pickDone);
 const boxes = [...pickList.querySelectorAll('input')];
@@ -331,7 +331,7 @@ pickList.onchange = e => setPick(e.target.value, e.target.checked);
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-svc]'), d = e.target.closest('[data-doc]');
   if (s) setPick(s.dataset.svc, true);
-  if (d) { prefer = Object.keys(PEOPLE).find(k => PEOPLE[k] === d.dataset.doc) || ''; pickText(); }
+  if (d) { prefer = Object.keys(PEOPLE).find(k => PEOPLE[k] === d.dataset.doc) || ''; if (prefer) [...picked.children].forEach(li => { if (li.dataset.v !== OTHER && !whoOf[li.dataset.v].includes(prefer)) setPick(li.dataset.v, false); }); pickText(); }
 });
 // один візит / різні дні
 const setOn = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-checked', on); };

@@ -1,7 +1,7 @@
 /* ПРОТОТИП 19.12.2026: блок «8 напрямків» на головній (.dr-*) і сторінка послуг (.sp-*) */
 
 /* ── Головна: напрямки у 3 колонки (по 4 з 12): номер і назва · фото · опис ── */
-.dr{--py:clamp(26px,3.4vh,38px);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
+.dr{--py:var(--sp-2xl);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
 .sec-head .dr-hint{max-width:none;margin:var(--sp-m) 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
 .dr-row{position:relative}
 .dr-row:not(:last-child)::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:0 50%}   /* лінії лише між напрямками, без крайніх */
@@ -31,7 +31,7 @@
 .dr-body>div{min-height:0;overflow:hidden}
 .dr-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr auto;gap:var(--sp-m) var(--gut);padding-bottom:var(--py)}
 .dr-in ul{grid-area:1/9/2/13;margin:0;padding:0;list-style:none}
-.dr-in li a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-m);padding:7px 0;font-size:15px;line-height:1.4;color:var(--ink);text-decoration:none;transition:color .2s}
+.dr-in li a{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-m);padding:11px 0;font-size:15px;line-height:1.45;color:var(--ink);text-decoration:none;transition:color .2s}
 .dr-in li b{flex:none;font-weight:var(--fw-regular);font-size:var(--fs-small);color:var(--ink2)}
 .dr-in li a:hover{color:var(--red)}
 .dr-in .btn{grid-area:2/9/3/13;justify-self:start}
@@ -76,20 +76,12 @@ html:has(.sp){scroll-behavior:smooth}
 /* відео: на комп'ютері горизонтальне, на телефоні 16:10 */
 .sp-vid{overflow:hidden;background:#8a6238}.sp-vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 /* комп'ютер: заголовок врівень із верхом кадру, кнопка — з низом; кадр горизонтальний, щоб меню напрямків було видно одразу */
-@media (min-width:901px){html:not([data-view="plain"]){
+@media (min-width:901px){html:root{
   & .sp-top{padding-block:calc(60px + var(--sp-2xl)) var(--sp-4xl)}
   & .sp-ht{grid-column:1/7}& .sp-vid{grid-column:7/13;min-height:clamp(330px,26vw,500px);position:relative;border-radius:var(--r-l)}& .sp-vid video{position:absolute;inset:0}
   & .sp-ht{display:flex;flex-direction:column;align-items:flex-start}
   & .sp-ht .btn{margin-top:auto}
 }}
-/* версія без фото */
-[data-view="plain"] :is(.sp-vid,.sp-ph,.sp-ht .btn){display:none}
-@media (min-width:901px){[data-view="plain"] .sp-h{align-items:start}[data-view="plain"] .sp-ht{display:contents}[data-view="plain"] .sp-bc{grid-column:1/-1}[data-view="plain"] .sp-h h1{grid-column:1/8}[data-view="plain"] .sp-h p{grid-column:8/13;max-width:none;margin:var(--sp-2xs) 0 0}}
-/* перемикач версій: тимчасовий, до вибору */
-.sp-view{position:fixed;z-index:30;left:var(--pad);bottom:var(--sp-l);display:flex;padding:4px;border-radius:999px;background:var(--white);box-shadow:0 6px 28px rgba(0,0,0,.14)}
-.sp-view button{min-height:40px;padding:0 var(--sp-m);border:0;border-radius:999px;background:none;font:inherit;font-size:var(--fs-small);color:var(--ink2);cursor:pointer;transition:background .25s,color .25s}
-.sp-view button:hover{color:var(--red)}.sp-view button[aria-pressed="true"]{background:var(--red);color:var(--white)}
-.sp-view button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 /* меню напрямків: крапка, тонка лінія і стрілки — ті самі правила, що на головній (global.css, «.tabs») */
 .sp-nav{position:sticky;top:60px;z-index:20;background:var(--white);border-bottom:1px solid var(--line);transition:top .35s}
 .sp:has(.head.hide) .sp-nav{top:0}

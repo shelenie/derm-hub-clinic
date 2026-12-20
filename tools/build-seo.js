@@ -17,7 +17,7 @@ const DOCTORS = [
 ];
 
 const root = path.join(__dirname, '..'), F = f => path.join(root, f), R = f => fs.readFileSync(F(f), 'utf8');
-global.window = {}; eval(R('js/prices.js'));
+global.window = {}; eval(R('js/prices-v2.js'));
 
 // найменша ціна картки — за тими самими правилами, що й «від …» на сайті (js/redesign.js)
 const nums = v => typeof v === 'number' ? [v] : typeof v === 'string' ? (v.match(/\d[\d\s\u00a0]*/g) || []).map(s => +s.replace(/\D/g, '')) : [];

@@ -1,7 +1,7 @@
 /* ПРОТОТИП 19.12.2026: блок «8 напрямків» на головній (.dr-*) і сторінка послуг (.sp-*) */
 
 /* ── Головна: напрямки у 3 колонки (по 4 з 12): номер і назва · фото · опис ── */
-.dr{--py:var(--sp-2xl);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
+.dr{--py:clamp(36px,5vh,56px);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
 .sec-head .dr-hint{max-width:none;margin:var(--sp-m) 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
 .dr-row{position:relative}
 .dr-row:not(:last-child)::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:0 50%}   /* лінії лише між напрямками, без крайніх */

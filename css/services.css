@@ -1,7 +1,7 @@
 /* ПРОТОТИП 19.12.2026: блок «8 напрямків» на головній (.dr-*) і сторінка послуг (.sp-*) */
 
 /* ── Головна: напрямки у 3 колонки (по 4 з 12): номер і назва · фото · опис ── */
-.dr{--py:clamp(36px,5vh,56px);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
+.dr{--sw:min(8.5vw,125px);--py:clamp(36px,5vh,56px);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
 .sec-head .dr-hint{max-width:none;margin:var(--sp-m) 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
 .dr-row{position:relative}
 .dr-row:not(:last-child)::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:0 50%}   /* лінії лише між напрямками, без крайніх */
@@ -39,9 +39,11 @@
 @media (min-width:901px){
   .dr-in{min-height:calc(var(--ph-h) - 42px)}
   /* фото по центру середньої колонки і свого рядка; у відкритому тягнеться до рівних полів згори і знизу */
-  .dr-ph{display:block;position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:var(--ph-w);height:clamp(var(--ph-h),100% - 2*var(--py),var(--ph-h)*1.4);border-radius:var(--r-l);overflow:hidden;pointer-events:none;clip-path:inset(50% 0 50% 0 round var(--r-l));transition:clip-path .6s cubic-bezier(.2,.7,.2,1)}
+  .dr-ph{display:block;position:absolute;z-index:2;left:calc(50% + var(--sx,0px));top:50%;translate:-50% -50%;width:var(--ph-w);height:clamp(var(--ph-h),100% - 2*var(--py),var(--ph-h)*1.4);border-radius:var(--r-l);overflow:hidden;pointer-events:none;clip-path:inset(50% 0 50% 0 round var(--r-l));transition:clip-path .3s cubic-bezier(.4,0,.6,1)}   /* закривається швидко, щоб не лежати на наступному фото */
   .dr-ph img{display:block;width:100%;height:100%;object-fit:cover;scale:1.15;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
-  .dr-row.open .dr-ph{clip-path:inset(0 round var(--r-l))}.dr-row.open .dr-ph img{scale:1}
+  .dr-row.open .dr-ph{clip-path:inset(0 round var(--r-l));transition-duration:.7s}
+  /* фото зсунуті вліво/вправо/по центру по черзі: сусідні не лягають одне під одне */
+  .dr-row:nth-child(8n+1){--sx:calc(var(--sw)*-1)}.dr-row:nth-child(8n+2){--sx:var(--sw)}.dr-row:nth-child(8n+4),.dr-row:nth-child(8n+8){--sx:var(--sw)}.dr-row:nth-child(8n+5),.dr-row:nth-child(8n+7){--sx:calc(var(--sw)*-1)}.dr-row.open .dr-ph img{scale:1}
   /* крайні рядки: фото не вилазить за список; сусіди відкритого: лише трохи заходить на бежеве, не на чуже фото */
   .dr-row:not(.open):is(:first-child,.open + .dr-row) .dr-ph{top:0;translate:-50% 0}
   .dr-row:not(.open):is(:last-child,:has(+ .open)) .dr-ph{top:auto;bottom:0;translate:-50% 0}
@@ -51,7 +53,7 @@
   .dr-row.open + .dr-row:last-child .dr-ph{top:auto;bottom:0;height:calc(100% + var(--py)*.7)}
 }
 @media (min-width:901px) and (hover:hover){
-  .dr-row:is(:hover,:has(.dr-btn:focus-visible)) .dr-ph{z-index:3;clip-path:inset(0 round var(--r-l))}
+  .dr-row:is(:hover,:has(.dr-btn:focus-visible)) .dr-ph{z-index:3;clip-path:inset(0 round var(--r-l));transition-duration:.7s;transition-delay:.08s}   /* повільніше і з паузою: швидка проводка курсором не миготить */
   .dr-row:hover .dr-ph img{scale:1}
   .dr-row:is(:hover,.open) .dr-t{translate:28px 0}
   .dr-row:not(.open):hover .dr-x{background:var(--ink);border-color:var(--ink)}.dr-row:hover .dr-x::before,.dr-row:hover .dr-x::after{background:var(--white)}

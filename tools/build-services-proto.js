@@ -106,7 +106,7 @@ let h = fs.readFileSync('tools/home-src.html', 'utf8').replace(/\r\n/g, '\n');
 // правки 19.12 за списком ознак ШІ
 for (const [a, b] of [
   [/FotoFinder перевіряє родимки, лазер прибирає\s*<br>\s*судинки, а Volnewmer робить шкіру пружнішою\./, 'Родимки перевіряємо на FotoFinder, <br>судинки прибираємо жовтим лазером Asclepion.'],
-  [/Від домашніх ритуалів до процедур у(?:\s|&nbsp;)клініці\.\s*(?:<br>)?\s*Лікар складає план: що і(?:\s|&nbsp;)як часто робити саме вам\./, 'Лікар підбирає домашній догляд і\u00a0процедури та пише, що і\u00a0як часто робити.'],
+  [/Від домашніх ритуалів до процедур у(?:\s|&nbsp;)центрі\.\s*(?:<br>)?\s*Лікар складає план: що і(?:\s|&nbsp;)як часто робити саме вам\./, 'Лікар підбирає домашній догляд і\u00a0процедури та пише, що і\u00a0як часто робити.'],
 ]) { if (!a.test(h)) throw 'текст ' + a; h = h.replace(a, b); }
 const ITALIC = 'all';   // 'few' — курсив лише на першому екрані й у заявці; 'all' — як було
 h = h.replace('<html ', `<html data-it="${ITALIC}" `);
@@ -124,10 +124,10 @@ const cut = (a, b) => { const i = h.indexOf(a), j = h.indexOf(b, i); if (i < 0 |
 const home$ = s => s.replace(/href="#(equipment|doctors|reviews|about|results|care-plan)"/g, 'href="/#$1"').replace(/href="#services"/g, 'href="#top"').replace(/(<a class="brand" href=")#top"/g, '$1/#top"');
 const headTag = h.slice(0, h.indexOf('</head>')).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<title>.*?<\/title>/, '<title>Послуги і ціни | Derm Hub, Бориспіль</title>')
   .replace(/(<link rel="canonical" href="[^"]*)"/, NOIDX + '$1services.html"').replace(/(<link rel="stylesheet" href="css\/global\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="css/services.css?v=${V}">`);
-// фото в порожніх місцях сітки: [файл, після якої картки, кадр, ширина]. Не ставити впритул до темної картки (праворуч чи під нею), можна по діагоналі. Замінити фото клініки можна тут
+// фото в порожніх місцях сітки: [файл, після якої картки, кадр, ширина]. Не ставити впритул до темної картки (праворуч чи під нею), можна по діагоналі. Замінити фото центру можна тут
 const SHOT = { derm: ['img/f-duo.webp', 5, '50% 31%', ''], hair: ['img/tricho-scope.webp', 2, '60% 40%', ''], device: ['img/dermapen.webp', 4, '60% 50%', 'w2'], inj: ['img/f-eyeinj.jpg', 5, '50% 35%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/f-gloves.webp', 4, '40% 45%', 'w2'] };
 const shot = id => { const s = SHOT[id]; return `<span class="sp-ph ${s[3]}" aria-hidden="true"><img src="${s[0]}" alt="" loading="lazy" decoding="async" style="object-position:${s[2]}"></span>`; };
-// «Як підібрати процедуру»: тексти кроків на перевірці в клініки
+// «Як підібрати процедуру»: тексти кроків на перевірці в центру
 const HOW = [['Запис', 'Залиште заявку або напишіть у Telegram чи Viber. Адміністратор підкаже, до якого спеціаліста вам краще.'],
   ['Огляд', 'Лікар оглядає шкіру або волосся, розпитує про здоров’я, ліки й попередні процедури, перевіряє протипоказання.'],
   ['План лікування', 'Лікар пояснює, що вам підійде, якого результату чекати і скільки сеансів потрібно.'],

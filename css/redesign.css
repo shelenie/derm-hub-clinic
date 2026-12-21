@@ -93,7 +93,7 @@ h1,h2,h3,p{margin:0}
 @keyframes fade{to{opacity:1}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--white-rgb),.7)}100%{box-shadow:0 0 0 18px rgba(var(--white-rgb),0)}}
 
-/* ПРО КЛІНІКУ: широке фото команди із заголовком + три факти */
+/* ПРО ЦЕНТР: широке фото команди із заголовком + три факти */
 
 /* НАПРЯМИ: стрічка фото зі скляними підписами */
 
@@ -379,7 +379,7 @@ h1,h2,h3,p{margin:0}
 .case-cap b{font-weight:var(--fw-medium);font-size:var(--fs-body);line-height:1.25}
 .case-cap small{color:var(--ink2)}
 
-/* ===== ПРО КЛІНІКУ: бенто ===== */
+/* ===== ПРО ЦЕНТР: бенто ===== */
 
 .b-intro .muted{font-size:15px;max-width:440px}
 .b-intro .btn{align-self:flex-start}
@@ -666,7 +666,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 .brand:hover .emblem,.brand:focus-visible .emblem{transform:none}
 
 /* v19 */
-/* Про клініку: інтер'єр на 2 ряди, «Лікуємо» широко, ресепшн + адреса під ним */
+/* Про центр: інтер'єр на 2 ряди, «Лікуємо» широко, ресепшн + адреса під ним */
 
 /* футер: картка контактів + карта */
 .foot-main{gap:var(--sp-m);align-items:stretch}
@@ -740,7 +740,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 /* v22: фон «До і після» видніший */
 #reviews.frost::after{-webkit-backdrop-filter:blur(4px) saturate(115%);}
 
-/* v23: фон «Про клініку» — 3 варіанти (?about=warm | interior | wood), за замовчуванням warm */
+/* v23: фон «Про центр» — 3 варіанти (?about=warm | interior | wood), за замовчуванням warm */
 
 
 /* v24: поява карток — різна в кожній секції */
@@ -781,7 +781,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 @media (max-width:900px){.foot-main .map{height:380px;min-height:0;max-width:none;justify-self:stretch}}
 @media (max-width:640px){.foot-main .map{height:300px}}
 
-/* v28: «Про клініку» + «Лікарі» в одній секції, без фону і без фото команди/ресепшну */
+/* v28: «Про центр» + «Лікарі» в одній секції, без фону і без фото команди/ресепшну */
 #about{background:none}
 
 #about .team{max-width:none}
@@ -888,7 +888,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 .noseq .hero-frame>.hero-mob{display:block}
 .noseq .hero-spacer{height:0}
 
-/* ── v45: «Про клініку» — фото квітів на фасаді + скло (стиль iOS) ── */
+/* ── v45: «Про центр» — фото квітів на фасаді + скло (стиль iOS) ── */
 
 /* скло — спільний вигляд для обох панелей */
 
@@ -899,7 +899,7 @@ html{scroll-padding-top:var(--sp-4xl)}
     -webkit-backdrop-filter:blur(28px) saturate(185%) brightness(1.04);backdrop-filter:blur(28px) saturate(185%) brightness(1.04);
     border-bottom:1px solid rgba(var(--white-rgb),.45);box-shadow:inset 0 1px 0 rgba(var(--white-rgb),.55),0 8px 30px rgba(var(--dark-rgb),.06)}
 }
-/* «Про клініку» — фон на всю ширину екрана */
+/* «Про центр» — фон на всю ширину екрана */
 
 /* запис — новий чіткий фон (вивіска з квітами), трохи притемнений */
 .booking::before{opacity:1;filter:none}
@@ -965,7 +965,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 #equipment .tile.photo .tag{padding:var(--sp-xs) var(--sp-s);border-radius:var(--r-pill);background:rgba(var(--dark-rgb),.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--white);line-height:1}
 #equipment .tile.photo .cap{right:24px}
 #equipment .tile.photo::after{background:linear-gradient(0deg,rgba(var(--dark-rgb),.7) 0%,rgba(var(--dark-rgb),0) 60%),linear-gradient(180deg,rgba(var(--dark-rgb),.35) 0%,rgba(var(--dark-rgb),0) 30%)}
-/* 4) «Про клініку»: факти — рівні колонки (підпис / назва / опис на одному рівні), панелі однакової висоти */
+/* 4) «Про центр»: факти — рівні колонки (підпис / назва / опис на одному рівні), панелі однакової висоти */
 
 /* 5) лікарі — без виїзду фото знизу; темна підкладка замість бежевої */
 .doc{background:var(--brown)}
@@ -975,7 +975,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 @media (prefers-reduced-motion: no-preference){[data-anim=appear]:not(.anim-in){opacity:0}}
 
 /* v51 */
-/* «Про клініку»: підписи фактів — угорі колонки; секція вища, фон темніший */
+/* «Про центр»: підписи фактів — угорі колонки; секція вища, фон темніший */
 
 
 /* v52 */
@@ -1001,5 +1001,5 @@ html{scroll-padding-top:var(--sp-4xl)}
 .head-cta{white-space:nowrap;flex:none}
 /* хіро: більше повітря між лічильником зон і кнопками */
 
-/* «Про клініку»: всередині фону — повні відступи зверху і знизу */
+/* «Про центр»: всередині фону — повні відступи зверху і знизу */
 

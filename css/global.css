@@ -50,7 +50,7 @@
 /* світле — на фото й світлих фонах */
 .glass{-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-light-border);box-shadow:var(--glass-hl),0 10px 30px rgba(var(--black-rgb),.12)}
 .glass-light{background:rgba(var(--white-rgb),.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(var(--white-rgb),.9)}
-/* темне — на темних фото (запис, «Про клініку») */
+/* темне — на темних фото (запис, «Про центр») */
 .glass-dark{background:var(--glass-dark-bg);-webkit-backdrop-filter:blur(28px) saturate(115%);backdrop-filter:blur(28px) saturate(115%);
   border:1px solid var(--glass-dark-border);box-shadow:var(--glass-hl),0 24px 70px rgba(var(--black-rgb),.28)}
 
@@ -91,7 +91,7 @@
   @keyframes curPulse{0%{box-shadow:0 0 0 0 rgba(var(--red-light-rgb),.5)}100%{box-shadow:0 0 0 16px rgba(var(--red-light-rgb),0)}}
 }
 
-/* ── Піраміда догляду (Про клініку) ── */
+/* ── Піраміда догляду (Про центр) ── */
 .ab-pyr{display:grid;gap:clamp(var(--sp-xl),4vw,var(--sp-4xl));align-items:center;}
 .pyr-copy .h-l{margin:var(--sp-m) 0 0}
 @media (max-width:900px){
@@ -109,15 +109,15 @@
 /* запис: фон темніший */
 .booking::after{background:linear-gradient(180deg,rgba(var(--black-rgb),.68),rgba(var(--black-rgb),.82))}
 
-/* Про клініку: фон темніший і трохи засклений; панель з текстом — без картки
+/* Про центр: фон темніший і трохи засклений; панель з текстом — без картки
    варіант 2 (?ab=2): обидві панелі без карток */
 
 /* піраміда: місце зліва під плашки, що розкриваються, — щоб не наїжджали на текст */
 
-/* Про клініку: спокійніший фон — приглушені квіти, щоб червоним лишалась лише кнопка */
+/* Про центр: спокійніший фон — приглушені квіти, щоб червоним лишалась лише кнопка */
 
 
-/* Про клініку: трохи світліше і більше повітря між блоками тексту */
+/* Про центр: трохи світліше і більше повітря між блоками тексту */
 
 
 /* піраміда: однаковий відступ під останнім рядком у кожному ярусі */
@@ -134,10 +134,10 @@
 @media (max-width:700px){.sec-head .muted{text-wrap:pretty}.sec-head .muted br{display:none}}
 @media (min-width:1401px),(max-width:700px){#care-plan .pyr-copy .muted{text-wrap:pretty}#care-plan .pyr-copy .muted br{display:none}}
 
-/* Про клініку: фон — відео процедури (заставка, поки вантажиться / на телефоні) */
+/* Про центр: фон — відео процедури (заставка, поки вантажиться / на телефоні) */
 
 
-/* запис: фон — квіти, що були в «Про клініку» */
+/* запис: фон — квіти, що були в «Про центр» */
 .booking::before{background:url(../img/bg-about.jpg) center 40%/cover}
 /* піраміда: виразніша поява ярусів при скролі */
 .pyr-copy{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.2,1)}
@@ -174,7 +174,7 @@ html.ba-b .ba-sec .case{border:1px solid var(--line);border-radius:var(--r-l);ov
 @media (min-width:901px){
   .book-text{max-width:32em}
 }
-/* відео в «Про клініку»: без смуги по краю — трохи більше за секцію й обрізане по її заокругленню */
+/* відео в «Про центр»: без смуги по краю — трохи більше за секцію й обрізане по її заокругленню */
 
 
 
@@ -330,7 +330,7 @@ html.ba-b .ba-sec .case{border:1px solid var(--line);border-radius:var(--r-l);ov
   .htag span{font-size:11px;line-height:1.2;color:rgba(var(--white-rgb),.78);white-space:nowrap}
 }
 
-/* хіро: на телефоні заголовок — назва клініки, слоган під ним; на комп'ютері — як було */
+/* хіро: на телефоні заголовок — назва центру, слоган під ним; на комп'ютері — як було */
 .h1-m,.slogan-m{display:none}
 @media (max-width:640px){
   
@@ -339,7 +339,7 @@ html.ba-b .ba-sec .case{border:1px solid var(--line);border-radius:var(--r-l);ov
   .hero-glass .slogan-m .it{color:var(--red)}
 }
 
-/* хіро на телефоні: без підзаголовка (перенесено в заголовок «Про клініку») */
+/* хіро на телефоні: без підзаголовка (перенесено в заголовок «Про центр») */
 
 /* відгуки: лінія прокрутки над кнопкою (лише телефон) */
 @media (max-width:640px){.hero-glass .slogan-m .nw{display:block;white-space:nowrap}}
@@ -637,7 +637,7 @@ html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
 .cpa-step{border-radius:28px}
 /* текст — 15px у картках, 17px вступні абзаци */
 
-/* Про клініку: без білої лінії над фактами, більше повітря */
+/* Про центр: без білої лінії над фактами, більше повітря */
 
 /* Контакти: «у Борисполі» не розривати */
 .fc-hd h2 .it{white-space:nowrap}
@@ -682,7 +682,7 @@ article.svc h3,.svc-cta .cta-txt h3,article.svc .foot .price{font-size:var(--fs-
 /* мітки частоти в «Плані догляду» — той самий червоний, темніший відтінок для тексту на рожевому */
 .cpa-step em{color:var(--red-d)}
 .dir-cap small{opacity:1}
-/* Про клініку: фірмовий червоний + м'яке затемнення під заголовком (без меж, розмите по краях) */
+/* Про центр: фірмовий червоний + м'яке затемнення під заголовком (без меж, розмите по краях) */
 
 /* «До і після»: картки в стрічці однакової висоти — підпис тягнеться до найвищого */
 .ba-sec .res-row{align-items:stretch}
@@ -792,12 +792,12 @@ img.v-cover{pointer-events:none}
 @media (max-width:640px){
   /* Хіро: «Лікування акне, розацеа, / пігментації та волосся.»; підзаголовок на рядок вище */
   .hero-frame .hero-glass .lead{margin-bottom:var(--sp-l)}
-  /* Про клініку: над відео — відступ секції, від відео до «Про клініку» — 48px; повітря між білою й червоною частинами заголовка; друге речення — новим абзацом */
+  /* Про центр: над відео — відступ секції, від відео до «Про центр» — 48px; повітря між білою й червоною частинами заголовка; друге речення — новим абзацом */
 
   /* Лікарі: стрічка на всю ширину екрана (була вужча на 36px і обрізала сусідню картку), проміжок як в інших стрічках */
   .team{width:auto;gap:var(--sp-m)}
 }
-/* Телефон: великі блоки з тим самим радіусом, що й решта (28px) — «Про клініку», скло відгуків, підкладка й форма запису */
+/* Телефон: великі блоки з тим самим радіусом, що й решта (28px) — «Про центр», скло відгуків, підкладка й форма запису */
 @media (max-width:640px){.book-stage,#bookForm.form{border-radius:var(--r-l)}}
 
 /* ===== Урок «Типографіка»: трекінг і інтерліньяж за правилами =====
@@ -1300,7 +1300,7 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
   :is(#services,.sp-nav) .tabs.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 }
 
-/* ПРО КЛІНІКУ: відео на всю ширину, текст на склі, факти й три пункти на тонких лініях */
+/* ПРО ЦЕНТР: відео на всю ширину, текст на склі, факти й три пункти на тонких лініях */
 .abt{margin-inline:calc(var(--pad) * -1)}
 .abt-band{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:var(--sp-2xl);min-height:clamp(600px,46vw,860px);color:var(--white);background:var(--dark)}
 .ab-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transform:scale(1.14);transform-origin:52% 70%;pointer-events:none}   /* збільшено, щоб сховати водяні знаки на краях кадру */
@@ -1513,7 +1513,7 @@ html.v-pyr #care-plan .pyr-copy .muted{margin-top:var(--sp-l)}
 /* напис DERM HUB у футері — той самий Playfair, але тонший (300); шрифт завантажується тільки для цих літер */
 [data-theme] .bigword{font-family:'Playfair',var(--serif);font-weight:300;letter-spacing:0;word-spacing:.3em;--bw-y:1.3}   /* --bw-y — у скільки разів витягнути літери вгору */
 
-/* «ПРО КЛІНІКУ»: фото-смуга — секція з власним фоном, як «Відгуки» чи «Заявка»:
+/* «ПРО ЦЕНТР»: фото-смуга — секція з власним фоном, як «Відгуки» чи «Заявка»:
    до краю фото — половина відступу секції, від краю фото до вмісту — ще половина */
 #about{padding-top:0}
 @media (min-width:901px){.abt-band{padding-block:var(--space-inner)}}
@@ -1546,7 +1546,7 @@ html .ba-sec .chips{gap:clamp(var(--sp-l),2.2vw,var(--sp-xl))}
 .ba-sec .chip.on::before{content:"";display:inline-block;width:6px;height:6px;margin-right:var(--sp-xs);border-radius:50%;background:var(--red);vertical-align:middle;position:relative;top:-1px}
 html #results .chip.on::after{left:calc(var(--ul-in, 0px) + 14px)}   /* лінія — під словом, без крапки, як у вкладках послуг */
 
-/* ===== «Про клініку» (ab3): відео на весь блок між білими секціями; текст зліва, три скляні плашки в третій колонці, три напрями внизу ===== */
+/* ===== «Про центр» (ab3): відео на весь блок між білими секціями; текст зліва, три скляні плашки в третій колонці, три напрями внизу ===== */
 #about .ab3{margin-inline:calc(var(--pad) * -1);padding:var(--space-inner) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 .ab3-band{display:contents}
 .ab3-m{overflow:hidden}   /* рамка відео: обрізає збільшене відео (ховає водяні знаки по краях) */
@@ -1680,7 +1680,7 @@ html #results .chip.on::after{left:calc(var(--ul-in, 0px) + 14px)}   /* ліні
   .fc-title .fc-hd{padding-right:calc(172px + var(--sp-l))}
   .fc-list{padding-top:var(--sp-3xl)}
 }
-/* Про клініку: у напрямах іконка над назвою, ближче до неї (компактніше) — на всіх ширинах */
+/* Про центр: у напрямах іконка над назвою, ближче до неї (компактніше) — на всіх ширинах */
 .ab3 .ab3-cols .ab3-i{display:block;margin-bottom:var(--sp-xs)}
 /* Контакти: дві рівні колонки; «Записатися» — під адресою й телефоном, «Маршрут» — під графіком і «Написати нам», обидві однакової ширини (на всю колонку) */
 @media (min-width:641px){
@@ -1698,12 +1698,12 @@ html #results .chip.on::after{left:calc(var(--ul-in, 0px) + 14px)}   /* ліні
   .fc-list,.foot-card .btns{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
   .foot-card .btns .btn+.btn{width:80%}
 }
-/* Про клініку (комп'ютер): у плашках верх іконки — на рівні верху назви */
+/* Про центр (комп'ютер): у плашках верх іконки — на рівні верху назви */
 @media (min-width:901px){
   .ab3 .ab3-f li{align-items:start}
   .ab3 .ab3-f li .ab3-i{grid-row:1 / span 2;align-self:start}
 }
-/* Про клініку: плашки трохи піднімаються при наведенні (translate — окремо від transform анімації появи) */
+/* Про центр: плашки трохи піднімаються при наведенні (translate — окремо від transform анімації появи) */
 .ab3 .ab3-f li{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),translate .4s cubic-bezier(.2,.7,.2,1);transition-delay:var(--ad,0ms),var(--ad,0ms),0ms}
 @media (hover:hover) and (pointer:fine){.ab3 .ab3-f li:hover{translate:0 -4px}}
 /* Прайс (комп'ютер): однакова висота рядків і смуги «Підкажемо процедуру» (--row-h рахує JS по найвищому) */

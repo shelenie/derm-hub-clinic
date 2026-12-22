@@ -1,7 +1,7 @@
 /* ПРОТОТИП 19.12.2026: блок «8 напрямків» на головній (.dr-*) і сторінка послуг (.sp-*) */
 
 /* ── Головна: напрямки у 3 колонки (по 4 з 12): номер і назва · фото · опис ── */
-.dr{--sw:min(8.5vw,125px);--py:clamp(36px,5vh,56px);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
+.dr{--sw:calc((30% - var(--ph-w))/2);--py:clamp(36px,5vh,56px);--ph-w:clamp(200px,19vw,350px);--ph-h:calc(clamp(190px,14.4vw,260px)*1.25);--bleed:min(var(--sp-l),var(--pad));position:relative;isolation:isolate}
 .sec-head .dr-hint{max-width:none;margin:var(--sp-m) 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
 .dr-row{position:relative}
 .dr-row:not(:last-child)::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:0 50%}   /* лінії лише між напрямками, без крайніх */
@@ -21,7 +21,7 @@
 .dr-n{grid-column:1;font-size:var(--fs-small);color:var(--red)}
 .dr-t{grid-column:1/5;padding-left:40px;font-size:clamp(22px,2.1vw,38px);font-weight:var(--fw-light);letter-spacing:var(--ls-head-s);line-height:1.15;transition:translate .5s cubic-bezier(.2,.7,.2,1),color .3s}
 .dr-l{grid-column:9/13;padding-right:64px;font-size:var(--fs-small);line-height:1.5;color:var(--ink2)}
-.dr-x{grid-column:12;justify-self:end;position:relative;width:var(--ib-s);height:var(--ib-s);border:1px solid var(--line);border-radius:50%;transition:background .3s,border-color .3s,rotate .5s cubic-bezier(.19,1,.22,1)}
+.dr-x{grid-column:12;justify-self:end;position:relative;width:var(--ib-s);height:var(--ib-s);border:1px solid var(--line-ctl);border-radius:50%;transition:background .3s,border-color .3s,rotate .5s cubic-bezier(.19,1,.22,1)}
 .dr-x::before,.dr-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;margin-left:-6px;background:var(--ink);transition:background .3s}.dr-x::after{rotate:90deg}
 .dr-row.open .dr-x{rotate:45deg;background:var(--red);border-color:var(--red)}
 .dr-row.open .dr-x::before,.dr-row.open .dr-x::after{background:var(--white)}
@@ -39,11 +39,11 @@
 @media (min-width:901px){
   .dr-in{min-height:calc(var(--ph-h) - 42px)}
   /* фото по центру середньої колонки і свого рядка; у відкритому тягнеться до рівних полів згори і знизу */
-  .dr-ph{display:block;position:absolute;z-index:2;left:calc(50% + var(--sx,0px));top:50%;translate:-50% -50%;width:var(--ph-w);height:clamp(var(--ph-h),100% - 2*var(--py),var(--ph-h)*1.4);border-radius:var(--r-l);overflow:hidden;pointer-events:none;clip-path:inset(50% 0 50% 0 round var(--r-l));transition:clip-path .3s cubic-bezier(.4,0,.6,1)}   /* закривається швидко, щоб не лежати на наступному фото */
-  .dr-ph img{display:block;width:100%;height:100%;object-fit:cover;scale:1.15;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
-  .dr-row.open .dr-ph{clip-path:inset(0 round var(--r-l));transition-duration:.7s}
+  .dr-ph{display:block;position:absolute;z-index:2;left:calc(50% + var(--sx,0px));top:50%;translate:-50% -50%;width:var(--ph-w);height:clamp(var(--ph-h),100% - 2*var(--py),var(--ph-h)*1.4);border-radius:var(--r-l);overflow:hidden;pointer-events:none;clip-path:inset(50% 0 50% 0 round var(--r-l));transition:clip-path .35s cubic-bezier(.76,0,.24,1)}   /* закривається за .45с, відкривається за .8с (як на еталоні); нове фото лягає зверху */
+  .dr-ph img{display:block;width:100%;height:100%;object-fit:cover;scale:1.22;transition:scale .9s cubic-bezier(.19,1,.22,1)}
+  .dr-row.open .dr-ph{clip-path:inset(0 round var(--r-l));transition-duration:.5s}
   /* фото зсунуті вліво/вправо/по центру по черзі: сусідні не лягають одне під одне */
-  .dr-row:nth-child(8n+1){--sx:calc(var(--sw)*-1)}.dr-row:nth-child(8n+2){--sx:var(--sw)}.dr-row:nth-child(8n+4),.dr-row:nth-child(8n+8){--sx:var(--sw)}.dr-row:nth-child(8n+5),.dr-row:nth-child(8n+7){--sx:calc(var(--sw)*-1)}.dr-row.open .dr-ph img{scale:1}
+  .dr-row:nth-child(8n+1){--sx:calc(var(--sw)*-1)}.dr-row:nth-child(8n+2){--sx:calc(var(--sw)*.6)}.dr-row:nth-child(8n+3){--sx:calc(var(--sw)*-.25)}.dr-row:nth-child(8n+4){--sx:var(--sw)}.dr-row:nth-child(8n+5){--sx:calc(var(--sw)*-.65)}.dr-row:nth-child(8n+6){--sx:calc(var(--sw)*.15)}.dr-row:nth-child(8n+7){--sx:calc(var(--sw)*.85)}.dr-row:nth-child(8n+8){--sx:calc(var(--sw)*-.45)}.dr-row.open .dr-ph img{scale:1}
   /* крайні рядки: фото не вилазить за список; сусіди відкритого: лише трохи заходить на бежеве, не на чуже фото */
   .dr-row:not(.open):is(:first-child,.open + .dr-row) .dr-ph{top:0;translate:-50% 0}
   .dr-row:not(.open):is(:last-child,:has(+ .open)) .dr-ph{top:auto;bottom:0;translate:-50% 0}
@@ -53,8 +53,12 @@
   .dr-row.open + .dr-row:last-child .dr-ph{top:auto;bottom:0;height:calc(100% + var(--py)*.7)}
 }
 @media (min-width:901px) and (hover:hover){
-  .dr-row:is(:hover,:has(.dr-btn:focus-visible)) .dr-ph{z-index:3;clip-path:inset(0 round var(--r-l));transition-duration:.7s;transition-delay:.08s}   /* повільніше і з паузою: швидка проводка курсором не миготить */
+  .dr-row:is(:hover,:has(.dr-btn:focus-visible)) .dr-ph{z-index:3;clip-path:inset(0 round var(--r-l));transition-duration:.5s}
   .dr-row:hover .dr-ph img{scale:1}
+  /* опис напрямку: по рядках знизу вгору, коли рядок під курсором або відкритий (як на еталоні) */
+  .dr-l.dr-split .l{display:block;overflow:hidden}
+  .dr-l.dr-split .l>span{display:block;white-space:nowrap;transform:translateY(110%);transition:transform .5s cubic-bezier(.19,1,.22,1)}
+  .dr-row:is(:hover,.open,:has(.dr-btn:focus-visible)) .dr-l.dr-split .l>span{transform:none;transition:transform .9s cubic-bezier(.19,1,.22,1) calc(.1s + var(--i)*60ms)}
   .dr-row:is(:hover,.open) .dr-t{translate:28px 0}
   .dr-row:not(.open):hover .dr-x{background:var(--ink);border-color:var(--ink)}.dr-row:hover .dr-x::before,.dr-row:hover .dr-x::after{background:var(--white)}
 }
@@ -124,10 +128,11 @@ html .sp-nav .tabs-nav .rbtn{width:var(--ib-s);height:var(--ib-s)}
 .sp-hh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;margin-bottom:var(--sp-3xl)}
 .sp-hh h2{grid-column:1/8;margin:0}.sp-hh p{grid-column:8/13;margin:0 0 .35em;font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}
 .sp-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);position:relative;margin:0;padding:0;list-style:none}
-.sp-st::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(var(--brown-rgb),.2);transform-origin:0 50%}
+.sp-st::before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:rgba(var(--brown-rgb),.14);transform-origin:0 50%}
 .sp-st li{position:relative;padding:var(--sp-2xl) var(--sp-l) 0 0}
-.sp-st li>i{position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--bg,var(--white))}
+.sp-st li>i{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px var(--bg,var(--white))}
 .sp-st li:first-child>i{box-shadow:6px 0 0 0 var(--bg,var(--white))}
+.sp-st li{padding-top:var(--sp-xl)}
 .sp-st h3{margin:0 0 var(--sp-s);font-size:clamp(20px,1.6vw,28px);font-weight:var(--fw-light);letter-spacing:-.02em;line-height:1.2}
 .sp-st p{text-wrap:pretty;margin:0;max-width:21em;font-size:var(--fs-small);line-height:1.6;color:var(--ink2)}
 .sp-st.wait{opacity:0}
@@ -176,11 +181,85 @@ html[data-it="few"] body :is(h1,h2,.h-l,.h-m) .it:not(.hero-glass *,.booking *,.
 @media (max-width:900px){.sp-modal .d-how{margin-top:var(--sp-3xl)}.sp-modal .d-facts{padding:var(--sp-l);margin-top:var(--sp-2xl)}.sp-modal .d-qa{margin-top:var(--sp-2xl)}}
 .d-qa{margin-top:var(--sp-2xl);max-width:860px}.d-how .d-qa h4{margin-bottom:var(--sp-xs)}
 .d-qa details{border-bottom:1px solid var(--line)}.d-qa summary{display:flex;justify-content:space-between;gap:var(--sp-m);padding:var(--sp-m) 0;font-size:var(--fs-body);cursor:pointer;list-style:none}.d-qa summary::-webkit-details-marker{display:none}
-.d-qa summary{align-items:center}.d-qa summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--ink),var(--ink)) center/12px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 12px no-repeat;transition:rotate .4s}.d-qa details[open] summary::after{rotate:45deg}.d-qa details p{margin:0 0 var(--sp-m);max-width:44em}
+.d-qa summary{align-items:center}.d-qa summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--c,var(--ink)),var(--c,var(--ink))) center/12px 1px no-repeat,linear-gradient(var(--c,var(--ink)),var(--c,var(--ink))) center/1px 12px no-repeat;transition:rotate .4s}.d-qa details[open] summary::after{rotate:45deg}.d-qa details p{margin:0 0 var(--sp-m);max-width:44em}
 @media (max-width:1180px){.sp-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.sp-ph{order:1}.sp-ph.odd{grid-column:span 2;min-height:300px}}
 @media (max-width:900px){
   .sp-top{padding-block:calc(60px + var(--sp-l)) var(--sp-2xl)}.sp-h{display:block}.sp-h p{margin-top:var(--sp-m)}.sp-vid{aspect-ratio:16/10;margin-top:var(--sp-xl);border-radius:var(--r-l)}
   .sp-dir{display:block;padding-block:var(--sp-2xl) 0}.sp-dir:last-child{padding-bottom:var(--sp-2xl)}.sp-dh{position:static;margin-bottom:var(--sp-l)}.sp-dh p{max-width:none}
 }
 @media (max-width:600px){.sp-g{grid-template-columns:minmax(0,1fr);gap:var(--sp-s)}.sp-ph.sp-ph{grid-column:auto;order:0;min-height:0;aspect-ratio:3/2}.sp-c{min-height:0;padding:20px}.sp-c p{margin-bottom:var(--sp-m)}}
-@media (prefers-reduced-motion:reduce){.dr-t,.dr-row::before,.dr-ph,.dr-ph img,.dr-body{transition:none!important}html:has(.sp){scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.dr-t,.dr-row::before,.dr-ph,.dr-ph img,.dr-body,.dr-l .l>span{transition:none!important}html:has(.sp){scroll-behavior:auto}}
+
+/* ДО І ПІСЛЯ / ВІДГУКИ: курсор-плашка «Тягніть» над стрічкою і плавне наближення фото при наведенні (за еталоном) */
+@media (hover:hover) and (pointer:fine){
+  /* той самий курсор-крапка змінює вигляд: стає темним кружечком з написом */
+  .cur.drag.drag{width:92px;height:92px;margin:-46px 0 0 -46px;border-color:transparent;background:rgba(var(--white-rgb),.1);-webkit-backdrop-filter:blur(18px) saturate(130%) brightness(.66);backdrop-filter:blur(18px) saturate(130%) brightness(.66);text-shadow:0 1px 2px rgba(var(--black-rgb),.2);box-shadow:none;animation:none;display:grid;place-items:center;color:#fff;font:var(--fw-medium) 13px/1.2 inherit;letter-spacing:.01em}
+  .cur.drag.drag::before{opacity:0}
+  .cur.drag.drag::after{content:"Тягніть";position:static;color:#fff;font-size:13px;line-height:1;font-weight:500;font-family:inherit}
+  .cur.drag.press{background:rgba(var(--white-rgb),.16)}
+  .ba-sec .ba img{transition:scale 1.1s cubic-bezier(.19,1,.22,1)}
+  .ba-sec .case:hover .ba img{scale:1.05}
+  /* у «до/після» дві половини однієї картинки зсунуті; центр наближення — центр картки, а не картинки */
+  .ba-sec .ba-h{container-type:inline-size}
+  .ba-sec .ba-h .half img{transform:none;translate:-25% 0;transform-origin:calc(25% + 25cqw) 50%}   /* зсув через translate, щоб scale його не множив */
+  .ba-sec .ba-h .half+.half img{transform:none;translate:-75% 0;transform-origin:calc(75% - 25cqw) 50%}
+}
+@media (prefers-reduced-motion:reduce){.ba-sec .ba img{transition:none!important}}
+
+/* світла плитка обладнання: кругла кнопка бежева, щоб коло було видно, а не лише стрілку */
+#equipment .tile:not(.photo) .tile-go{background:var(--cream)}
+#equipment .tile:not(.photo):hover .tile-go{background:var(--red);color:var(--white)}
+
+/* однакове скло скрізь: як плашки в хіро (світлий контур, розмиття, приглушений фон під склом) */
+.dirs .dir-cap.glass{background:rgba(var(--white-rgb),.1);border:0;-webkit-backdrop-filter:blur(18px) saturate(130%) brightness(.66);backdrop-filter:blur(18px) saturate(130%) brightness(.66);box-shadow:none}
+/* плашки лікарів: те саме скло з білим текстом; висота за вмістом, однакові відступи зверху й знизу */
+.doc:not(.doc-soon) .plate.plate{background:rgba(var(--white-rgb),.1);border:0;-webkit-backdrop-filter:blur(18px) saturate(130%) brightness(.66);backdrop-filter:blur(18px) saturate(130%) brightness(.66);box-shadow:none;color:var(--white);text-shadow:0 1px 2px rgba(var(--black-rgb),.2)}
+.doc:not(.doc-soon) .plate b{color:var(--white)}
+.doc:not(.doc-soon) .plate span{color:rgba(var(--white-rgb),.84)}
+.doc:not(.doc-soon) .plate .plus{background:var(--white);color:var(--ink)}
+.doc:not(.doc-soon) .plate .plus:hover{background:var(--red);color:var(--white)}
+.doc .plate.plate{height:auto;min-height:calc(var(--sp-m)*2 + var(--fs-lead)*1.65 + var(--fs-small)*1.45*2);align-items:flex-start}
+
+/* ВІКНО ПОСЛУГИ: білий фон, бежеві плашки, живі дрібниці */
+.sp-modal{--m-bg:var(--white);--m-pl:var(--cream);background:var(--m-bg);interpolate-size:allow-keywords}
+.sp-modal>.d-foot,.sp-modal .svc-detail{background:var(--m-bg)}
+.sp-modal .d-list li{background:var(--m-pl)}
+.sp-modal .pol-x{background:var(--m-pl)}
+/* питання в FAQ: при наведенні текст і плюс червоніють, відповідь відкривається плавно */
+.d-qa summary{transition:color .3s}
+.d-qa summary:hover,.d-qa summary:focus-visible{color:var(--red);--c:var(--red)}
+.d-qa details::details-content{block-size:0;overflow:hidden;transition:block-size .5s cubic-bezier(.19,1,.22,1),content-visibility .5s allow-discrete}
+.d-qa details[open]::details-content{block-size:auto}
+/* рядки прайсу, списки й кроки реагують на курсор */
+@media (hover:hover) and (pointer:fine){
+  .sp-modal .d-matrix tbody tr td{transition:color .3s,border-color .3s}
+  .sp-modal .d-matrix tbody tr:hover td{border-color:rgba(var(--ink-rgb),.28)}
+  .sp-modal .d-matrix tbody tr:hover td:not(:first-child){color:var(--red)}
+  .sp-modal .d-cols ul.pr li{transition:color .3s,border-color .3s}
+  .sp-modal .d-cols ul.pr li:hover{border-color:rgba(var(--ink-rgb),.28)}
+  .sp-modal .d-cols ul.pr li:hover b{color:var(--red)}
+  .sp-modal .d-list li{transition:transform .35s cubic-bezier(.19,1,.22,1),box-shadow .35s,color .25s}
+  .sp-modal .d-list li:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(var(--ink-rgb),.08);color:var(--red)}
+  .sp-modal .d-steps li{transition:translate .45s cubic-bezier(.19,1,.22,1)}
+  .sp-modal .d-steps li:hover{translate:0 -4px}
+}
+/* поява: блоки вікна виїжджають знизу по черзі */
+@keyframes m-rise{from{opacity:0;translate:0 24px}}
+@keyframes m-pop{from{opacity:0;scale:.92}}
+.sp-modal[open] .svc-detail>*{animation:m-rise .8s cubic-bezier(.19,1,.22,1) backwards;animation-delay:calc(.12s + var(--k,0)*80ms)}
+.sp-modal .svc-detail>:nth-child(2){--k:1}.sp-modal .svc-detail>:nth-child(3){--k:2}.sp-modal .svc-detail>:nth-child(4){--k:3}.sp-modal .svc-detail>:nth-child(5){--k:4}.sp-modal .svc-detail>:nth-child(n+6){--k:5}
+.sp-modal[open] .d-list li{animation:m-pop .5s cubic-bezier(.19,1,.22,1) backwards;animation-delay:calc(.45s + var(--j,0)*45ms)}
+.sp-modal .d-list li:nth-child(2){--j:1}.sp-modal .d-list li:nth-child(3){--j:2}.sp-modal .d-list li:nth-child(4){--j:3}.sp-modal .d-list li:nth-child(5){--j:4}.sp-modal .d-list li:nth-child(n+6){--j:5}
+@media (prefers-reduced-motion:reduce){.sp-modal[open] .svc-detail>*,.sp-modal[open] .d-list li{animation:none}.d-qa details::details-content{transition:none}}
+
+/* «Результат / Після / Протипоказання»: без плашки, ті самі три колонки, що й «Як проходить», зверху тонка лінія */
+.sp-modal .d-facts{background:none;border-radius:0;margin-inline:0;padding:var(--sp-2xl) 0 0;border-top:1px solid var(--line)}
+
+/* вікно послуги: кроки — лінія з червоними крапками (6 px, як біля підписів секцій), нижній блок — тепла-світла плашка в межах сітки */
+.sp-modal .d-steps li{position:relative;border-top:0;padding-top:var(--sp-l)}
+.sp-modal .d-steps li::before{content:"";position:absolute;left:0;top:0;width:6px;height:6px;margin:0;border-radius:50%;background:var(--red)}
+.sp-modal .d-steps li::after{content:"";position:absolute;left:14px;right:calc(var(--sp-3xl)*-1 + 8px);top:3px;height:1px;background:rgba(var(--ink-rgb),.12)}
+.sp-modal .d-steps li:last-child::after{right:0}
+.sp-modal .d-facts{background:var(--cream);border-radius:var(--r-l);border-top:0;padding:var(--sp-xl)}
+/* ВАРІАНТ: бежевий блок на всю ширину вікна без заокруглень, текст у колонках сітки. Відкат: видалити цей блок */
+.sp-modal .d-facts{margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);border-radius:0;padding-block:var(--sp-2xl)}

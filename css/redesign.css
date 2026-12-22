@@ -116,7 +116,7 @@ h1,h2,h3,p{margin:0}
 .panel.on{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
 /* розгорнутий прайс напряму */
 .acts{display:flex;align-items:center;gap:var(--sp-xs)}
-.more-btn{font:inherit;padding:var(--sp-s) var(--sp-m);border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.more-btn{font:inherit;padding:var(--sp-s) var(--sp-m);border:1px solid var(--line-ctl);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
 .more-btn:hover{border-color:var(--ink)}
 .svc.open{background:var(--ink);color:var(--white)}
 .svc.open .cat,.svc.open p,.svc.open .price small{color:rgba(var(--white-rgb),.65)}
@@ -216,8 +216,8 @@ h1,h2,h3,p{margin:0}
 .book-grid{position:relative;width:100%;display:grid;gap:clamp(var(--sp-xl),5vw,var(--sp-4xl));align-items:start}
 .book-grid h2{font-weight:var(--fw-light);line-height:.98;letter-spacing:-.04em}
 .steps{list-style:none;margin:var(--sp-xl) 0 0;padding:0;display:flex;flex-direction:column}
-.steps li{display:flex;gap:var(--sp-m);padding:var(--sp-m) 0;border-top:1px solid rgba(var(--white-rgb),.16);color:rgba(var(--white-rgb),.9)}
-.steps li:last-child{border-bottom:1px solid rgba(var(--white-rgb),.16)}
+.steps li{display:flex;gap:var(--sp-m);padding:var(--sp-m) 0;border-top:1px solid rgba(var(--white-rgb),.09);color:rgba(var(--white-rgb),.9)}
+.steps li:last-child{border-bottom:1px solid rgba(var(--white-rgb),.09)}
 .steps li span{color:var(--red-light);min-width:22px;padding-top:2px}
 .book-stage{position:relative;background:var(--brown);box-shadow:0 24px 70px rgba(var(--black-rgb),.35)}
 
@@ -499,7 +499,7 @@ h1,h2,h3,p{margin:0}
 
 /* опис процедури: ліворуч текст з тонкою вертикальною лінією, праворуч невелике фото */
 .d-about.has-photo{grid-template-columns:minmax(0,1fr) auto;gap:clamp(var(--sp-l),4vw,var(--sp-3xl));align-items:start}
-.d-about-t{border-left:1px solid var(--vline);padding-left:clamp(var(--sp-m),1.6vw,var(--sp-l))}
+.d-about-t{border-left:1px solid rgba(var(--ink-rgb),.22);padding-left:clamp(var(--sp-m),1.6vw,var(--sp-l))}
 .d-about img{order:2;width:auto;height:auto;max-width:220px;max-height:240px;aspect-ratio:auto;object-fit:contain;border-radius:14px}
 @media (max-width:640px){.d-about.has-photo{grid-template-columns:1fr}.d-about img{max-width:100%;max-height:220px;justify-self:start}}
 
@@ -670,7 +670,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 
 /* футер: картка контактів + карта */
 .foot-main{gap:var(--sp-m);align-items:stretch}
-.foot-card{display:flex;flex-direction:column;gap:clamp(var(--sp-l),3vh,var(--sp-xl));padding:clamp(var(--sp-xl),3vw,var(--sp-2xl));background:rgba(var(--white-rgb),.62);border:1px solid var(--line);border-radius:var(--r-l)}
+.foot-card{display:flex;flex-direction:column;gap:clamp(var(--sp-l),3vh,var(--sp-xl));padding:clamp(var(--sp-xl),3vw,var(--sp-2xl));background:rgba(var(--white-rgb),.62);border:1px solid var(--line-card);border-radius:var(--r-l)}
 
 .foot-card h2{font-weight:var(--fw-light);}
 .foot-card h2 .it{color:var(--red)}
@@ -721,7 +721,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 .pol-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-m);padding:clamp(var(--sp-l),3vw,var(--sp-xl)) clamp(var(--sp-l),3vw,var(--sp-2xl)) var(--sp-m);border-bottom:1px solid var(--line)}
 .pol-head h2{font-weight:var(--fw-light);font-size:clamp(26px,2.4vw,38px);letter-spacing:var(--ls-head);line-height:1.05}
 .pol-head .it{color:var(--red)}
-.pol-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.pol-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-ctl);background:transparent;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
 .pol-x:hover{background:var(--red);color:var(--white);border-color:var(--red)}
 .pol-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .pol-body{overflow:auto;padding:var(--sp-l) clamp(var(--sp-l),3vw,var(--sp-2xl)) clamp(var(--sp-l),3vw,var(--sp-2xl));font-size:15px;line-height:1.65;color:var(--ink2)}
@@ -777,7 +777,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 .foot-card .btns{gap:var(--sp-s)}
 
 /* v27: карта в контактах — картка (як картка контактів), а не арка */
-.foot-main .map{border-radius:var(--r-l);align-self:stretch;min-height:clamp(380px,50vh,520px);box-shadow:inset 0 0 0 1px var(--line)}
+.foot-main .map{border-radius:var(--r-l);align-self:stretch;min-height:clamp(380px,50vh,520px);box-shadow:inset 0 0 0 1px var(--line-card)}
 @media (max-width:900px){.foot-main .map{height:380px;min-height:0;max-width:none;justify-self:stretch}}
 @media (max-width:640px){.foot-main .map{height:300px}}
 

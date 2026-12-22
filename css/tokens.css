@@ -24,8 +24,8 @@
   --dark:#1C1817;       --dark-rgb:28,24,23;         /* темний теплий: скло, затемнення під текстом */
   --brown:#2B2523;      --brown-rgb:43,37,35;        /* темний фон секцій */
   --brown-2:#3A2D29;    --brown-2-rgb:58,45,41;      /* світліший темний */
-  --line:rgba(var(--ink-rgb),.12);                    /* лінії-розділювачі */
-  --vline:var(--line);  --vline-h:28px;  --vline-on-dark:rgba(var(--white-rgb),.3);   /* коротка вертикальна риска: шапка, картки обладнання */
+  --line:rgba(49,49,48,.07);  --line-card:rgba(var(--ink-rgb),.12);  --line-ctl:rgba(var(--ink-rgb),.12);   /* лінії-розділювачі: ледь помітні, як на еталоні; --line-ctl — контури кнопок */
+  --vline:var(--line);  --vline-h:28px;  --vline-on-dark:rgba(var(--white-rgb),.18);   /* коротка вертикальна риска: шапка, картки обладнання */
 
   /* ── Стрілка: одна на весь сайт, міняти тут ────────────────────── */
   --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");

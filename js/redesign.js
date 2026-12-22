@@ -714,7 +714,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
   let hot = null, inv = false;   // на червоних кнопках курсор білий, інакше зливається
   // зовнішнє коло доганяє точку: точка завжди під мишею, коло підтягується з легкою затримкою й центрується на ній
   let mx = 0, my = 0, rx = null, ry = 0, raf = 0;
-  const tick = () => { rx += (mx - rx) * .2; ry += (my - ry) * .2;
+  const tick = () => { const k = cur.classList.contains('drag') ? 1 : .2; rx += (mx - rx) * k; ry += (my - ry) * k;
     if (Math.abs(mx - rx) < .15 && Math.abs(my - ry) < .15) { rx = mx; ry = my; raf = 0; } else raf = requestAnimationFrame(tick);
     cur.style.transform = `translate(${rx}px,${ry}px)`; cur.style.setProperty('--dx', (mx - rx).toFixed(1) + 'px'); cur.style.setProperty('--dy', (my - ry).toFixed(1) + 'px'); };
   addEventListener('pointermove', e => {
@@ -870,23 +870,6 @@ document.querySelectorAll('.rail-nav[data-rail]:not(.tabs-nav)').forEach(n => {
 })();
 
 
-
-// ПЛАН ДОГЛЯДУ: сходинки з'являються по черзі, коли секцію видно
-(() => {
-  const sec = document.getElementById('care-plan'), st = sec && sec.querySelector('.cpa'); if (!st) return;
-  const show = () => { st.classList.add('in'); sec.classList.add('cp-in'); setTimeout(() => st.classList.add('done'), 1500); };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return show();
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { show(); o.disconnect(); } }), { threshold: .15 }).observe(st);
-  // коли всю шкалу видно — сходинки оживають по черзі, 1 → 5, і знову; під курсором — та, на яку навели
-  const steps = [...st.querySelectorAll('.cpa-step')], dots = [...st.querySelectorAll('.cpa-rail i')];
-  let i = -1, timer = 0, seen = false, over = false;
-  const set = n => steps.forEach((s, k) => { s.classList.toggle('on', k === n); dots[k].classList.toggle('on', k === n); });
-  const tick = () => { i = (i + 1) % (steps.length + 1); set(i); timer = setTimeout(tick, 950); };   // шостий такт — пауза
-  const run = () => { clearTimeout(timer); if (seen && !over) timer = setTimeout(tick, st.classList.contains('done') ? 200 : 1300); else if (!over) { i = -1; set(-1); } };
-  steps.forEach((s, k) => s.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; over = true; clearTimeout(timer); i = k; set(k); }));
-  st.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; over = false; run(); });
-  new IntersectionObserver(es => { const e = es[es.length - 1], v = e.intersectionRatio >= .9 || e.intersectionRect.height >= innerHeight * .75; if (v !== seen) { seen = v; run(); } }, { threshold: [0, .25, .5, .6, .7, .8, .9, 1] }).observe(st);
-})();
 
 // каруселі: картки, що виходять за правий чи лівий край, м'яко притемнені (однаково з обох боків)
 function dimRail(r, minO) {

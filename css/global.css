@@ -1099,6 +1099,7 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 .svc-modal::backdrop{background:rgba(var(--dark-rgb),.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sm-bar{flex:none;display:flex;align-items:center;justify-content:space-between;height:calc(44px + 2 * var(--x-in));padding:0 var(--x-in) 0 var(--pad);border-bottom:1px solid var(--line)}.sm-bar .cat{font-size:var(--fs-label);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink3)}
 .svc-modal .pol-x{background:var(--white)}
+.svc-modal .pol-x:hover{background:var(--red)}
 /* низ вікна: текст м'яко тане, а смуга прокрутки закінчується до заокруглення */
 .svc-modal::after{content:"";position:absolute;left:0;right:16px;bottom:0;height:36px;pointer-events:none;background:linear-gradient(180deg,transparent,var(--cream))}
 .svc-modal .d-head .cat{display:none}
@@ -1175,6 +1176,7 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 .rw-v figcaption{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}
 .rw-v figcaption b{font-size:var(--fs-body)}.rw-v figcaption small{font-size:var(--fs-small);color:rgba(var(--white-rgb),.82)}
 .rw-v .rw-open{z-index:2}
+.rw-ph::after{content:none}   /* просто фото серед відгуків */
 .rw-play{position:absolute;left:50%;top:50%;z-index:1;width:64px;height:64px;margin:calc(var(--sp-xl) * -1) 0 0 calc(var(--sp-xl) * -1);border-radius:50%;background:rgba(var(--dark-rgb),.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,transform .25s}
 .rw-play::before{content:"";position:absolute;left:26px;top:21px;border-left:17px solid var(--white);border-block:11px solid transparent}
 @media (hover:hover){.rw-v:hover>img{transform:scale(1.04)}.rw-v:hover .rw-play{background:var(--red);transform:scale(1.06)}}

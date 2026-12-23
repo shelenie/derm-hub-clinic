@@ -33,19 +33,3 @@
   const slug = {}; PRICES.forEach(d => d.cards.forEach(c => slug[c.title] = c.slug));
   document.addEventListener('click', e => { const b = e.target.closest('.eq-row'); if (b && slug[b.dataset.price]) { e.stopImmediatePropagation(); location.href = 'services.html#' + slug[b.dataset.price]; } }, true);
 })();
-
-// наш курсор над стрічками «До і після» та «Лікарі» перетворюється на плашку «Тягніть» (стилі .cur.drag у services.css)
-(() => {
-  const cur = document.querySelector(".cur"); if (!cur) return;
-  const Z = ".res-row, .team";
-  // стан плашки перераховуємо не лише при русі миші, а й при скролі, коли під курсором їде інша секція
-  let px = -1, py = -1, raf = 0;
-  const upd = () => { raf = 0; if (px < 0) return; const t = document.elementFromPoint(px, py); cur.classList.toggle("drag", !!(t && t.closest(Z) && !t.closest("a,button"))); };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
-  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; ask(); }, { passive: true });
-  addEventListener("scroll", ask, { passive: true, capture: true });
-  addEventListener("wheel", ask, { passive: true });
-  document.addEventListener("pointerleave", () => { px = py = -1; cur.classList.remove("drag", "press"); });
-  addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && cur.classList.contains("drag")) cur.classList.add("press"); });
-  addEventListener("pointerup", () => cur.classList.remove("press"));
-})();

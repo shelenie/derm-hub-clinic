@@ -101,7 +101,7 @@ h1,h2,h3,p{margin:0}
 
 .dir{position:relative;display:block;border-radius:var(--r-l);overflow:hidden;color:var(--white);text-decoration:none;background:var(--stone)}
 .dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.dir:hover img{transform:scale(1.06)}
+.dir:hover :is(img,video){transform:scale(1.06)}
 .dir-cap{position:absolute;left:10px;right:10px;bottom:10px;padding:var(--sp-m) var(--sp-m);border-radius:var(--r-m);display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 6px rgba(var(--black-rgb),.25)}
 .dir-cap b{font-weight:var(--fw-medium);font-size:var(--fs-body);line-height:1.2}
 
@@ -470,7 +470,7 @@ h1,h2,h3,p{margin:0}
 .hero-shade{background:linear-gradient(0deg,rgba(var(--dark-rgb),.45) 0%,rgba(var(--dark-rgb),0) 30%),linear-gradient(270deg,rgba(var(--dark-rgb),.32) 0%,rgba(var(--dark-rgb),0) 20%)}
 
 /* відео в картці напряму */
-.dir video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dir video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 
 /* «Роботи лікарів»: фон з краплями ледь видно під склом */
 #reviews.frost::after{-webkit-backdrop-filter:blur(14px) saturate(115%);}

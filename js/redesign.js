@@ -142,9 +142,9 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
       if (c.matrix) body = body.replace('<div class="d-cols', '<div class="d-cols d-after');
     }
     const ab = c.about;
-    const media = !ab ? '' : ab.video ? `<video class="d-media" src="${ab.video}" poster="${ab.photo}" muted loop autoplay playsinline aria-hidden="true"></video>` :
+    const media = !ab || ab.gal ? '' : ab.video ? `<video class="d-media" src="${ab.video}" poster="${ab.photo}" muted loop autoplay playsinline aria-hidden="true"></video>` :
       (ab.photo || c.ph) ? `<img class="d-media${(ab.photo || '').includes('/ba-') ? ' ba-full' : ''}" src="${ab.photo || c.ph}" alt=""${ab.pos ? ` style="object-position:${ab.pos}"` : ''}>` : '';
-    const about = ab ? `<div class="d-about${media ? ' has-photo' : ''}">${media}<div class="d-about-t"><p>${esc(ab.text)}</p>` +
+    const about = ab ? `<div class="d-about${media ? ' has-photo' : ''}">${media}<div class="d-about-t">${ab.text ? `<p>${esc(ab.text)}</p>` : ''}` +
       (ab.list ? `${ab.title ? `<h4>${esc(ab.title)}</h4>` : ''}<ul class="d-list">${ab.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
       (ab.foot ? `<p class="d-about-f">${esc(ab.foot)}</p>` : '') + `</div></div>` : '';
     // під цінами: як проходить, результат, догляд після, протипоказання
@@ -595,7 +595,7 @@ if (isSeq) {
 // відгуки: розкласти картки по колонках; на планшеті й телефоні — одна стрічка
 { const box = document.querySelector('.rw');
   if (box) {
-    const items = [...box.children], isV = it => it.matches('.rw-v'); let now = 0;
+    const items = [...box.children], isV = it => it.matches('.rw-v:not(.rw-ph)'); let now = 0;
     // перебрати розкладки й узяти найкращу: низ без порожнечі, краї сусідніх карток не на одній лінії, відео на різній висоті
     const best = (n, gap) => {
       const H = items.map(it => it.offsetHeight); let seed = 7, top = null;
@@ -1192,3 +1192,19 @@ pickText();
   if (src && dst) { const sync = () => { dst.style.width = ''; dst.style.width = src.getBoundingClientRect().width + 'px'; };
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(sync, 150); });
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(sync); sync(); } }
+
+// наш курсор над стрічками «До і після», «Лікарі» та каруселлю процедури перетворюється на плашку «Тягніть» (стилі .cur.drag у services.css)
+(() => {
+  const cur = document.querySelector(".cur"); if (!cur) return;
+  const Z = ".res-row, .team", G = ".gal .rail:not(.fit)";   // G: карусель у вікні процедури, там плашка стоїть і над самими кадрами
+  // стан плашки перераховуємо не лише при русі миші, а й при скролі, коли під курсором їде інша секція
+  let px = -1, py = -1, raf = 0;
+  const upd = () => { raf = 0; if (px < 0) return; const t = document.elementFromPoint(px, py); cur.classList.toggle("drag", !!(t && (t.closest(G) || t.closest(Z) && !t.closest("a,button")))); };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; ask(); }, { passive: true });
+  addEventListener("scroll", ask, { passive: true, capture: true });
+  addEventListener("wheel", ask, { passive: true }); addEventListener("click", ask);
+  document.addEventListener("pointerleave", () => { px = py = -1; cur.classList.remove("drag", "press"); });
+  addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && cur.classList.contains("drag")) cur.classList.add("press"); });
+  addEventListener("pointerup", () => cur.classList.remove("press"));
+})();

@@ -5,9 +5,9 @@ const V = Date.now().toString(36);
 global.window = {}; eval(fs.readFileSync('js/prices.js', 'utf8'));
 const OLD = {}; for (const g of window.PRICES) for (const c of g.cards) OLD[c.title] = c;
 const POOL = {}, SLUGOF = {};   // старі картки з описами: беремо звідти, що відповідає новому списку Інни
-const OLDSLUG = ['konsultatsiia-dermatoloha', 'dermatoloh-dlia-ditei', 'vydalennia-novoutvoren', 'vnutrishnovohnyshcheva-iniektsiia', 'konsultatsiia-trykholoha', 'mezoterapiia-volossia', 'prohramy-shkira-holovy', 'dohliad-volossia', 'tokio-inkarami',
-  'botulinoterapiia', 'biorevitalizatsiia', 'kolahenostymuliatsiia', 'plazmoterapiia', 'blanshynh', 'lipolityky', 'huby', 'vylytsi-pidboriddia', 'volnewmer', 'mikroholkovyi-rf', 'dermapen', 'sudyny-pihmentatsiia', 'co2-shlifuvannia', 'lazerna-epiliatsiia',
-  'konsultatsiia-kosmetoloha', 'aquapure', 'chystka', 'pilinhy', 'dohliady', 'endosfera', 'presoterapiia'];
+const OLDSLUG = ['dermatologist-consultation', 'pediatric-dermatologist', 'dermatoscopy-lesion-removal', 'intralesional-injections', 'trichologist-consultation', 'scalp-mesotherapy', 'scalp-treatment', 'hair-treatment', 'tokio-inkarami',
+  'botulinum-therapy', 'biorevitalization', 'collagen-stimulation', 'plasma-therapy', 'blanching', 'lipolytics', 'lip-filler', 'facial-contouring', 'volnewmer', 'microneedling-rf', 'dermapen', 'yellow-laser', 'co2-laser-resurfacing', 'laser-hair-removal',
+  'cosmetologist-consultation', 'aquapure', 'facial-cleansing', 'peels', 'facial-care', 'endosphere-therapy', 'pressotherapy'];
 [...require('./services-texts-1.js'), ...require('./services-texts-2.js')].flatMap(d => d.cards).forEach((c, i) => { POOL[c.title] = c; SLUGOF[c.title] = OLDSLUG[i]; });
 // Структура сайту від 20.12.2026 (Інна, операційна директорка). [назва, короткий опис, картка зі старих текстів або null, ціна «від», slug для нової картки, хто виконує]
 // Описи й ціни нових процедур Інна додасть наступним кроком; ціна «від» у цих картках її.
@@ -15,16 +15,16 @@ const IN = [
  { id: 'derm', photo: 'img/derm-face.jpg', pos: '50% 34%', tab: 'Дерматологія', lead: 'Діагностика і лікування шкіри обличчя та тіла у дорослих та дітей, перевірка і видалення утворень.', items: [
   ['Консультація дерматолога', 'Діагностика, призначення лікування, перевірка родимок апаратом FotoFinder', 'Консультація дерматолога', 1200],
   ['Консультація дерматолога для дітей', 'Огляд і лікування шкіри дітей до 14 років', 'Консультація дерматолога для дітей', 1200],
-  ['Комплексна консультація', 'Діагностика дерматологічно/косметологічно-трихологічних питань', null, 2100, 'kompleksna-konsultatsiia'],
+  ['Комплексна консультація', 'Діагностика дерматологічно/косметологічно-трихологічних питань', null, 2100, 'comprehensive-consultation'],
   ['Дерматоскопія та видалення утворень шкіри', 'Видалення радіохвилею та жовтим лазером', 'Видалення новоутворень', 150],
-  ['Проколювання вух', 'Пірсинг мочок вух', null, 1300, 'prokoliuvannia-vukh']] },
+  ['Проколювання вух', 'Пірсинг мочок вух', null, 1300, 'ear-piercing']] },
  { id: 'hair', photo: 'img/tricho-scope.webp', pos: '60% 40%', tab: 'Трихологія', lead: 'Діагностика шкіри голови та волосся на апараті FotoFinder, відновлення та стимуляція.', items: [
   ['Консультація трихолога з трихоскопією', 'Причина випадіння, стан шкіри голови та волосся, план лікування', 'Консультація трихолога з трихоскопією', 1500],
-  ['Трихоскопія', 'Діагностика без консультації на апараті FotoFinder', null, 800, 'trykhoskopiia'],
-  ['Комплексна консультація', 'Діагностика дерматологічно/косметологічно-трихологічних питань', null, 2100, 'kompleksna-konsultatsiia-trykholoha'],
+  ['Трихоскопія', 'Діагностика без консультації на апараті FotoFinder', null, 800, 'trichoscopy'],
+  ['Комплексна консультація', 'Діагностика дерматологічно/косметологічно-трихологічних питань', null, 2100, 'comprehensive-trichology-consultation'],
   ['Внутрішньовогнищеві ін’єкції', 'Лікування запальних процесів, рубців', 'Внутрішньовогнищева ін’єкція', 2000],
   ['Мезотерапія і плазмотерапія шкіри голови', 'Стимуляція природних процесів відновлення', 'Мезотерапія і плазмотерапія шкіри голови', 3000]] },
- { id: 'device', photo: 'img/dermapen.webp', pos: '60% 50%', tab: 'Апаратна косметологія', lead: 'Лазер і радіочастоти працюють із судинами, пігментом, щільністю шкіри без ін’єкцій.', items: [
+ { id: 'device', photo: 'img/dir-device.webp', pos: '50% 50%', tab: 'Апаратна косметологія', lead: 'Лазер і радіочастоти працюють із судинами, пігментом, щільністю шкіри без ін’єкцій.', items: [
   ['RF-ліфтинг Volnewmer', 'Омолодження шкіри за допомогою монополярної радіочастотної енергії', 'RF-ліфтинг Volnewmer', 300],
   ['Жовтий лазер Asclepion', 'Нетравматичне видалення судинних утворень та пігментації', 'Лікування судин і пігментації', 200],
   ['Мікроголковий RF-ліфтинг', 'Рубці, постакне, пори, розтяжки, пружність шкіри', 'Мікроголковий RF-ліфтинг', 5000],
@@ -51,6 +51,202 @@ const IN = [
   ['Ендосфера-терапія', 'Апаратний масаж тіла й обличчя', 'Ендосфера-терапія', 700],
   ['Пресотерапія', 'Лімфодренаж всього тіла', 'Пресотерапія', 400],
   ['Лазерна епіляція', 'Видалення небажаного волосся за допомогою лазерного випромінювання', 'Лазерна епіляція', 300]] }];
+// Карусель у вікні процедури замість одного фото: рілси (вертикальні, відкриваються зі звуком) і фото, порядок = порядок показу.
+// Рядок рілса: [обкладинка, відео, підпис для читача екрана]; рядок фото: [фото, '', підпис]
+const GAL = {
+  'aquapure': [
+    ['img/reel-aquapure-1.webp', 'img/reel-aquapure-1.mp4', 'Етапи чистки AquaPure'],
+    ['img/ph-aquapure-device.webp', '', 'Апарат AquaPure з розчинами', '50% 15%'],
+    ['img/reel-aquapure-2.webp', 'img/reel-aquapure-2.mp4', 'Насадки AquaPure в роботі'],
+    ['img/ph-aquapure-work.webp', '', 'Лікар проводить чистку AquaPure'],
+    ['img/ph-aquapure-heads.webp', '', 'Насадки апарата AquaPure'],
+    ['img/ph-aquapure-bottles.webp', '', 'Розчини для чистки AquaPure'],
+  ],
+  'yellow-laser': [
+    ['img/reel-yellow-2.webp', 'img/reel-yellow-2.mp4', 'Як працює жовтий лазер'],
+    ['img/ph-yellow-2.webp', '', 'Лазер працює по обличчю'],
+    ['img/reel-yellow-1.webp', 'img/reel-yellow-1.mp4', 'Розповідь про жовтий лазер Asclepion'],
+    ['img/ph-yellow-close.webp', '', 'Жовте світло лазера на шкірі обличчя'],
+    ['img/reel-yellow-3.webp', 'img/reel-yellow-3.mp4', 'Що можна усунути жовтим лазером'],
+  ],
+  'microneedling-rf': [
+    ['img/reel-rf-1.webp', 'img/reel-rf-1.mp4', 'Що таке мікроголковий RF-ліфтинг'],
+    ['img/ph-rf-needles.webp', '', 'Насадка з мікроголками'],
+    ['img/reel-rf-2.webp', 'img/reel-rf-2.mp4', 'Як проходить процедура'],
+    ['img/ph-rf-device.webp', '', 'Апарат для RF-ліфтингу'],
+    ['img/reel-rf-3.webp', 'img/reel-rf-3.mp4', 'Лікар відповідає на запитання про RF-ліфтинг'],
+    ['img/ph-rf-work.webp', '', 'Обробка зони навколо очей'],
+    ['img/reel-rf-4.webp', 'img/reel-rf-4.mp4', 'Як мікроголки працюють у шкірі'],
+  ],
+  'dermatoscopy-lesion-removal': [
+    ['img/reel-derm-1.webp', 'img/reel-derm-1.mp4', 'Діагностика й видалення папілом'],
+    ['img/ph-derm-face.webp', '', 'Огляд обличчя дерматоскопом'],
+    ['img/ph-derm-work.webp', '', 'Лікар працює з утворенням на шиї'],
+  ],
+  'dermatologist-consultation': [
+    ['img/reel-derm-1.webp', 'img/reel-derm-1.mp4', 'Діагностика й видалення папілом'],
+    ['img/ph-derm-face.webp', '', 'Огляд обличчя дерматоскопом'],
+  ],
+  'volnewmer': ['img/ph-volnewmer.webp'],   // тимчасове фото, згенероване Оленою
+  'lipolytics': ['img/f-eyeinj.jpg'],   // тимчасове фото
+  'ear-piercing': ['img/f-gloves.webp'],   // тимчасове фото
+  'trichologist-consultation': [
+    ['img/reel-trich-1.webp', 'img/reel-trich-1.mp4', 'Трихоскопія на FotoFinder'],
+    ['img/ph-trich-device.webp', '', 'Огляд шкіри голови камерою FotoFinder'],
+    ['img/reel-trich-2.webp', 'img/reel-trich-2.mp4', 'Як проходить консультація трихолога'],
+    ['img/ph-trich-explain.webp', '', 'Лікар показує результат на екрані'],
+    ['img/ph-trich-doctor.webp', '', 'Лікар оглядає шкіру голови'],
+    ['img/ph-trich-close.webp', '', 'Трихоскопія зблизька'],
+    ['img/ph-trich-monitor.webp', '', 'Волосся під збільшенням на моніторі'],
+    ['img/ph-trich-exam.webp', '', 'Трихоскопія в кабінеті'],
+  ],
+  'plasma-therapy': [
+    ['img/reel-plazma-1.webp', 'img/reel-plazma-1.mp4', 'Лікар розповідає про плазмотерапію'],
+    ['img/ph-plazma-tube2.webp', '', 'Пробірка з плазмою'],
+    ['img/reel-plazma-2.webp', 'img/reel-plazma-2.mp4', 'Як проходить плазмотерапія'],
+    ['img/ph-plazma-work2.webp', '', 'Введення плазми'],
+  ],
+  'blanching': [
+    ['img/reel-blanshynh-1.webp', 'img/reel-blanshynh-1.mp4', 'Як проходить бланшинг'],
+    ['img/ph-blanshynh-syringe.webp', '', 'Препарат для бланшингу'],
+  ],
+  'lip-filler': [
+    ['img/reel-huby-1.webp', 'img/reel-huby-1.mp4', 'Як проходить контурна пластика губ'],
+    ['img/ph-huby-work.webp', '', 'Введення філера в губи'],
+  ],
+  'facial-cleansing': [
+    ['img/reel-chystka-1.webp', 'img/reel-chystka-1.mp4', 'Що дає чистка обличчя'],
+    ['img/ph-chystka-clean.webp', '', 'Очищення шкіри'],
+    ['img/reel-chystka-2.webp', 'img/reel-chystka-2.mp4', 'Етапи чистки обличчя'],
+    ['img/ph-chystka-work.webp', '', 'Лікар проводить чистку'],
+  ],
+  'peels': [
+    ['img/reel-pilinhy-1.webp', 'img/reel-pilinhy-1.mp4', 'Карбокситерапія крок за кроком'],
+    ['img/ph-pilinhy-mask.webp', '', 'Нанесення маски'],
+    ['img/reel-pilinhy-3.webp', 'img/reel-pilinhy-3.mp4', 'Лікар розповідає про ретиноловий пілінг'],
+    ['img/reel-pilinhy-2.webp', 'img/reel-pilinhy-2.mp4', 'Догляд для обличчя'],
+  ],
+  'tokio-inkarami': [
+    ['img/reel-tokio-1.webp', 'img/reel-tokio-1.mp4', 'Відновлення Tokio Inkarami крок за кроком'],
+    ['img/ph-tokio-line.webp', '', 'Засоби Tokio Inkarami'],
+    ['img/reel-tokio-2.webp', 'img/reel-tokio-2.mp4', 'Tokio Inkarami в Derm Hub'],
+    ['img/ph-tokio-result.webp', '', 'Волосся після процедури'],
+    ['img/reel-hair-2.webp', 'img/reel-hair-2.mp4', 'Догляд за волоссям по етапах'],
+    ['img/ph-tokio-shelf.webp', '', 'Лінійка Tokio Inkarami в залі'],
+    ['img/ph-hair-wash2.webp', '', 'Миття й масаж шкіри голови'],
+    ['img/ph-scalp-steam.webp', '', 'Парова процедура'],
+    ['img/ph-hair-dryer.webp', '', 'Сушіння феном зі щіткою'],
+  ],
+  'hair-treatment': [
+    ['img/reel-hair-1.webp', 'img/reel-hair-1.mp4', 'Догляд за волоссям і результат'],
+    ['img/ph-hair-wash2.webp', '', 'Миття й масаж шкіри голови'],
+    ['img/reel-hair-2.webp', 'img/reel-hair-2.mp4', 'Догляд за волоссям по етапах'],
+    ['img/ph-hair-salon.webp', '', 'Сушіння волосся'],
+    ['img/ph-hair-comb.webp', '', 'Розчісування волосся після догляду'],
+    ['img/ph-hair-dry.webp', '', 'Спеціалістка сушить волосся'],
+    ['img/ph-hair-dryer.webp', '', 'Сушіння феном зі щіткою'],
+    ['img/ph-hair-mirror.webp', '', 'Парова процедура в залі'],
+    ['img/ph-hair-shine.webp', '', 'Волосся після процедури'],
+  ],
+  'scalp-treatment': [
+    ['img/ph-scalp-steam.webp', '', 'Парова процедура'],
+    ['img/ph-hair-wash2.webp', '', 'Миття й масаж шкіри голови'],
+    ['img/reel-hair-2.webp', 'img/reel-hair-2.mp4', 'Догляд за волоссям по етапах'],
+    ['img/ph-hair-towel.webp', '', 'Догляд після миття'],
+    ['img/ph-hair-mirror.webp', '', 'Парова процедура в залі'],
+    ['img/ph-hair-chair.webp', '', 'Робота з волоссям у кріслі'],
+    ['img/ph-hair-comb.webp', '', 'Розчісування волосся після догляду'],
+    ['img/ph-hair-dryer.webp', '', 'Сушіння феном зі щіткою'],
+    ['img/ph-hair-salon.webp', '', 'Сушіння волосся'],
+    ['img/ph-hair-shine.webp', '', 'Волосся після процедури'],
+  ],
+  'endosphere-therapy': [
+    ['img/reel-endosfera-1.webp', 'img/reel-endosfera-1.mp4', 'Що таке ендосфера-терапія'],
+    ['img/ph-endo-thigh.webp', '', 'Ендосфера-терапія стегон'],
+    ['img/reel-endosfera-2.webp', 'img/reel-endosfera-2.mp4', 'Маніпула з мікросферами в роботі'],
+    ['img/ph-endo-hip.webp', '', 'Робота маніпулою по стегну'],
+    ['img/reel-endosfera-3.webp', 'img/reel-endosfera-3.mp4', 'Як проходить ендосфера-терапія'],
+    ['img/ph-endo-close.webp', '', 'Маніпула зблизька'],
+    ['img/reel-endosfera-4.webp', 'img/reel-endosfera-4.mp4', 'Ендосфера-терапія ніг і сідниць'],
+    ['img/ph-endo-arm.webp', '', 'Ендосфера-терапія рук'],
+    ['img/ph-endo-face.webp', '', 'Ендосфера-терапія шийної зони'],
+    ['img/ph-endo-back.webp', '', 'Ендосфера-терапія ніг'],
+  ],
+  'laser-hair-removal': [
+    ['img/reel-epil-1.webp', 'img/reel-epil-1.mp4', 'Як проходить лазерна епіляція'],
+    ['img/ph-epil-tattoo.webp', '', 'Лазерна епіляція рук'],
+    ['img/reel-epil-3.webp', 'img/reel-epil-3.mp4', 'Лазерна епіляція різних зон'],
+    ['img/ph-epil-leg.webp', '', 'Лазерна епіляція ніг'],
+    ['img/reel-epil-2.webp', 'img/reel-epil-2.mp4', 'Бритва, віск і лазер: порівняння'],
+    ['img/ph-epil-work.webp', '', 'Спеціалістка працює лазером'],
+    ['img/reel-epil-4.webp', 'img/reel-epil-4.mp4', 'Лазерна епіляція в Derm Hub'],
+    ['img/ph-epil-face.webp', '', 'Лазерна епіляція обличчя'],
+  ],
+  'trichoscopy': [
+    ['img/ph-trich-talk.webp', '', 'Трихоскопія на апараті FotoFinder'],
+    ['img/ph-trich-device.webp', '', 'Камера FotoFinder на шкірі голови'],
+    ['img/ph-trich-monitor.webp', '', 'Волосся під збільшенням на моніторі'],
+    ['img/ph-trich-close.webp', '', 'Трихоскопія зблизька'],
+    ['img/ph-trich-screen2.webp', '', 'Лікар показує результат на екрані'],
+    ['img/ph-trich-exam.webp', '', 'Огляд шкіри голови'],
+  ],
+  'comprehensive-consultation': [
+    ['img/reel-derm-1.webp', 'img/reel-derm-1.mp4', 'Огляд у дерматолога'],
+    ['img/ph-trich-doctor.webp', '', 'Огляд шкіри голови'],
+    ['img/reel-trich-1.webp', 'img/reel-trich-1.mp4', 'Трихоскопія на FotoFinder'],
+    ['img/ph-derm-face.webp', '', 'Огляд обличчя дерматоскопом'],
+    ['img/ph-trich-explain.webp', '', 'Лікар показує результат на екрані'],
+    ['img/ph-trich-monitor.webp', '', 'Волосся під збільшенням на моніторі'],
+  ],
+  'comprehensive-trichology-consultation': [
+    ['img/reel-trich-1.webp', 'img/reel-trich-1.mp4', 'Трихоскопія на FotoFinder'],
+    ['img/ph-trich-explain.webp', '', 'Лікар показує результат на екрані'],
+    ['img/reel-derm-1.webp', 'img/reel-derm-1.mp4', 'Огляд у дерматолога'],
+    ['img/ph-trich-doctor.webp', '', 'Огляд шкіри голови'],
+    ['img/ph-trich-monitor.webp', '', 'Волосся під збільшенням на моніторі'],
+    ['img/ph-derm-face.webp', '', 'Огляд обличчя дерматоскопом'],
+  ],
+};
+// Карусель є в кожній картці. Кадр можна записати рядком [заставка або фото, відео або '', підпис, кадрування] чи просто шляхом до файлу: 'img/x.webp', 'img/x.mp4'.
+// Немає кадрів у GAL — береться тимчасове фото зі старих текстів, немає й його — фото напрямку. Порожньої картки не буває.
+const isVid = f => /\.(mp4|webm|mov)$/i.test(f || '');
+const galOf = (slug, title, ab, ph, dirPh) => {
+  const g = GAL[slug] && GAL[slug].length ? GAL[slug] : ab.photo || ab.video ? [[ab.photo || '', ab.video || '', title, ab.pos]] : [ph || dirPh];
+  return g.map(x => { const [img, video, name, pos] = typeof x === 'string' ? (isVid(x) ? ['', x] : [x, '']) : x; return [img || '', video || '', name || title, ...pos ? [pos] : []]; });
+};
+// Старі адреси процедур (трансліт): посилання, які вже комусь надіслали, ведуть на нові
+const OLD_SLUG = {
+ "konsultatsiia-dermatoloha": "dermatologist-consultation",
+ "dermatoloh-dlia-ditei": "pediatric-dermatologist",
+ "kompleksna-konsultatsiia-trykholoha": "comprehensive-trichology-consultation",
+ "kompleksna-konsultatsiia": "comprehensive-consultation",
+ "vydalennia-novoutvoren": "dermatoscopy-lesion-removal",
+ "prokoliuvannia-vukh": "ear-piercing",
+ "konsultatsiia-trykholoha": "trichologist-consultation",
+ "trykhoskopiia": "trichoscopy",
+ "vnutrishnovohnyshcheva-iniektsiia": "intralesional-injections",
+ "mezoterapiia-volossia": "scalp-mesotherapy",
+ "sudyny-pihmentatsiia": "yellow-laser",
+ "mikroholkovyi-rf": "microneedling-rf",
+ "co2-shlifuvannia": "co2-laser-resurfacing",
+ "botulinoterapiia": "botulinum-therapy",
+ "biorevitalizatsiia": "biorevitalization",
+ "lipolityky": "lipolytics",
+ "plazmoterapiia": "plasma-therapy",
+ "blanshynh": "blanching",
+ "huby": "lip-filler",
+ "vylytsi-pidboriddia": "facial-contouring",
+ "konsultatsiia-kosmetoloha": "cosmetologist-consultation",
+ "chystka": "facial-cleansing",
+ "pilinhy": "peels",
+ "dohliad-volossia": "hair-treatment",
+ "prohramy-shkira-holovy": "scalp-treatment",
+ "endosfera": "endosphere-therapy",
+ "presoterapiia": "pressotherapy",
+ "lazerna-epiliatsiia": "laser-hair-removal",
+ "kolahenostymuliatsiia": "collagen-stimulation",
+ "dohliady": "facial-care"
+};
 const USED = new Set(), NEWPRICE = {};
 const DIRS = IN.map(d => ({ tab: d.tab, lead: d.lead, cards: d.items.map(([title, short, src, price, slug, who]) => {
   const srcs = src == null ? [] : [].concat(src); srcs.forEach(t => { if (!POOL[t]) throw 'нема в текстах: ' + t; USED.add(t); });
@@ -62,14 +258,14 @@ console.log('Не потрапило в новий список:', Object.keys(P
 const META = IN.map(d => [d.id, d.photo, d.pos]);
 const NEW_OF = {};
 const PR = DIRS.map((d, i) => ({ id: META[i][0], cta: { shape: 'inj' }[META[i][0]], tab: d.tab, lead: d.lead, photo: META[i][1], pos: META[i][2], cards: d.cards.map(c => {
-  if (c.fresh) { (NEW_OF[c.title] = NEW_OF[c.title] || []).push(c.title); return { cat: d.tab, slug: c.slug, title: c.title, who: c.who, from: c.price, short: c.short }; }
+  if (c.fresh) { (NEW_OF[c.title] = NEW_OF[c.title] || []).push(c.title); return { cat: d.tab, slug: c.slug, title: c.title, who: c.who, from: c.price, short: c.short, about: { text: c.short + '.', gal: galOf(c.slug, c.title, {}, null, META[i][1]) } }; }
   const src = Array.isArray(c.from[0]) ? c.from : [c.from], o = OLD[src[0][0]], split = src.length > 1 || src[0][1];
   (NEW_OF[src[0][0]] = NEW_OF[src[0][0]] || []).push(c.title);
   const groups = src.flatMap(([t, f]) => (OLD[t].groups || []).map(g => ({ ...g, rows: g.rows.filter(f || (() => true)) })).filter(g => g.rows.length));
   if (c.title === "Колагеностимуляція") groups.at(-1).h = "Біостимулятор";
   const { about: ab, title, short, cat, svc, ...rest } = o; for (const x of ['first', 'range', 'from', ...split ? ['cols3', 'matrix'] : []]) delete rest[x];
   return { ...rest, cat: d.tab, slug: c.slug, title: c.title, from: c.price, short: c.short, ...(groups.length ? { groups } : {}),
-    about: { text: c.text, title: c.title2 || 'З чим допомагає', list: c.list, foot: c.foot, steps: c.steps, result: c.result, afterTitle: c.after2, after: c.after, no: c.no, qa: c.qa, photo: ab.photo, pos: ab.pos, video: ab.video } };
+    about: { text: c.text, title: c.title2 || 'З чим допомагає', list: c.list, foot: c.foot, steps: c.steps, result: c.result, afterTitle: c.after2, after: c.after, no: c.no, qa: c.qa, gal: galOf(c.slug, c.title, ab || {}, o.ph, META[i][1]) } };
 }) }));
 const cards = PR.flatMap(d => d.cards);
 const EQ = JSON.parse(JSON.stringify(window.EQUIP || {})); for (const q of Object.values(EQ)) q.svc = q.svc.flatMap(t => { if (!NEW_OF[t]) throw 'EQUIP ' + t; return NEW_OF[t]; });
@@ -85,6 +281,8 @@ const two = n => String(n).padStart(2, '0');
 const ARW = '<i class="arw" aria-hidden="true"></i>';
 
 // 1. БЛОК ДЛЯ ГОЛОВНОЇ
+// фото, що зʼявляються при наведенні на напрямок (решта напрямків беруть фото з DIRS)
+const HOME_PH = { derm: ['img/f-duo.webp', '50% 31%'], hair: ['img/tile-hair.webp', '50% 50%'], inj: ['img/tile-inj.webp', '56% 50%'], rehab: ['img/ph-hair-steam.webp', '50% 35%'], body: ['img/presso-boot.webp', '50% 50%'] };
 const block = `<section class="wrap screen dr-sec" id="services">
   <div class="sec-head reveal">
     <div><h2 class="h-l">Послуги <span class="it">і ціни</span></h2><p class="dr-hint">Оберіть напрямок, щоб побачити процедури</p></div>
@@ -92,7 +290,7 @@ const block = `<section class="wrap screen dr-sec" id="services">
   </div>
   <div class="dr">
 ${PR.map((d, i) => `    <div class="dr-row" data-dir="${d.id}">
-      <span class="dr-ph" aria-hidden="true"><img src="${d.photo}" alt="" loading="lazy" decoding="async" style="object-position:${d.pos}"></span>
+      <span class="dr-ph" aria-hidden="true"><img src="${(HOME_PH[d.id] || [d.photo])[0]}" alt="" loading="lazy" decoding="async" style="object-position:${(HOME_PH[d.id] || [0, d.pos])[1]}"></span>
       <h3><button type="button" class="dr-btn" aria-expanded="false" aria-controls="dr-${d.id}"><span class="dr-n">${two(i + 1)}</span><span class="dr-t">${nb(d.tab)}</span><span class="dr-l">${nb(d.lead)}</span><span class="dr-x" aria-hidden="true"></span></button></h3>
       <div class="dr-body" id="dr-${d.id}" inert><div><div class="dr-in">
         <ul>${d.cards.map(c => `<li><a href="services.html#${c.slug}"><span>${nb(c.title)}</span><b>${price(c)}</b></a></li>`).join('')}</ul>
@@ -112,7 +310,7 @@ const ITALIC = 'all';   // 'few' — курсив лише на першому �
 h = h.replace('<html ', `<html data-it="${ITALIC}" `);
 const s0 = h.indexOf('<section class="wrap screen" id="services">'), s1 = h.indexOf('</section>', s0) + 10;
 const NOIDX = '<meta name="robots" content="noindex">\n';
-const POP = { 'RF Volnewmer': 'volnewmer', 'Консультація дерматолога': 'konsultatsiia-dermatoloha', 'Консультація трихолога': 'konsultatsiia-trykholoha', 'Чистки і Aquapure': 'aquapure', 'Ботулінотерапія': 'botulinoterapiia', 'Контурна пластика губ': 'huby' };
+const POP = { 'RF Volnewmer': 'volnewmer', 'Консультація дерматолога': 'dermatologist-consultation', 'Консультація трихолога': 'trichologist-consultation', 'Чистки і Aquapure': 'aquapure', 'Ботулінотерапія': 'botulinum-therapy', 'Контурна пластика губ': 'lip-filler' };
 let home = h.slice(0, s0) + block + '<div hidden><div id="svcTabs"></div><div id="svcPanels"></div></div>' + h.slice(s1);
 home = home.replace(/<a class="dir" href="#services" data-go="(\w+)">(.*?<b>)([^<]*)(<\/b>)/g, (m, g, a, t, e) => `<a class="dir" href="services.html#${POP[t] || g}">${a}${t}${e}`);
 home = home.replace(/(<link rel="stylesheet" href="css\/global\.css)[^"]*("[^>]*>)/, `$1?v=${V}$2\n<link rel="stylesheet" href="css/services.css?v=${V}">`)
@@ -125,7 +323,7 @@ const home$ = s => s.replace(/href="#(equipment|doctors|reviews|about|results|ca
 const headTag = h.slice(0, h.indexOf('</head>')).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<title>.*?<\/title>/, '<title>Послуги і ціни | Derm Hub, Бориспіль</title>')
   .replace(/(<link rel="canonical" href="[^"]*)"/, NOIDX + '$1services.html"').replace(/(<link rel="stylesheet" href="css\/global\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="css/services.css?v=${V}">`);
 // фото в порожніх місцях сітки: [файл, після якої картки, кадр, ширина]. Не ставити впритул до темної картки (праворуч чи під нею), можна по діагоналі. Замінити фото центру можна тут
-const SHOT = { derm: ['img/f-duo.webp', 5, '50% 31%', ''], hair: ['img/tricho-scope.webp', 2, '60% 40%', ''], device: ['img/dermapen.webp', 4, '60% 50%', 'w2'], inj: ['img/f-eyeinj.jpg', 5, '50% 35%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/f-gloves.webp', 4, '40% 45%', 'w2'] };
+const SHOT = { derm: ['img/f-duo.webp', 4, '50% 31%', ''], hair: ['img/tile-hair.webp', 2, '50% 50%', ''], device: ['img/ph-yellow-close.webp', 4, '50% 58%', 'w2'], inj: ['img/tile-inj.webp', 3, '50% 40%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/tile-care-gloves.webp', 4, '50% 63%', 'w2'] };
 const shot = id => { const s = SHOT[id]; return `<span class="sp-ph ${s[3]}" aria-hidden="true"><img src="${s[0]}" alt="" loading="lazy" decoding="async" style="object-position:${s[2]}"></span>`; };
 // «Як підібрати процедуру»: тексти кроків на перевірці в центру
 const HOW = [['Запис', 'Залиште заявку або напишіть у Telegram чи Viber. Адміністратор підкаже, до якого спеціаліста вам краще.'],
@@ -147,7 +345,7 @@ ${home$(cut('<header class="head"', '</header>'))}
   <h1 class="h-l">Послуги <span class="it">і ціни</span></h1>
   <p>Натисніть на процедуру, щоб побачити опис і повний прайс. Якщо не знаєте, що обрати, почніть із консультації.</p>
   <a class="btn btn-red btn-arrow" href="#booking">Записатися на візит${ARW}</a></div>
-  <div class="sp-vid"><video src="img/serum.mp4" poster="img/serum-poster.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>
+  <div class="sp-vid" aria-hidden="true">${['face', 'hair', 'body'].map(n => `<video src="img/top-${n}.mp4" poster="img/top-${n}.webp" muted loop playsinline preload="metadata"></video>`).join('')}</div></div>
 </section>
 <div class="sp-list">
 <nav class="sp-nav" aria-label="Напрямки"><div class="wrap"><div class="tabs" id="svcTabs">${PR.map((d, i) => `<a class="tab${i ? '' : ' on'}" data-tab="${d.id}" href="#${d.id}"><span>${esc(d.tab)}</span></a>`).join('')}</div>${cut('<div class="rail-nav tabs-nav"', '</div>')}</div></nav>
@@ -175,5 +373,6 @@ const part = (a, b) => { const i = R.indexOf(a), j = R.indexOf(b, i); if (i < 0 
 let det = part("  const esc = s =>", '  tabsEl.innerHTML = PRICES.map');
 const A = "Повний перелік уточнить лікар.</p></div>` : ''}</div></div>` : '';"; if (!det.includes(A)) throw 'how';
 det = det.replace(A, "Повний перелік уточнить лікар.</p></div>` : ''}</div>${ab.qa ? `<div class=\"d-qa\"><h4>Часті питання</h4>${ab.qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</div>` : '';");
-fs.writeFileSync('js/services.js', `// Згенеровано tools/build-services-proto.js (логіка сторінки: tools/services-page.js)\n(() => {\n${det}\n${fs.readFileSync('tools/services-page.js', 'utf8')}\n})();\n`);
-console.log('напрямків', PR.length, 'процедур', cards.length); for (const c of cards) console.log(' ', c.title, price(c));
+fs.writeFileSync('js/services.js', `// Згенеровано tools/build-services-proto.js (логіка сторінки: tools/services-page.js)\n(() => {\n${det}\n  const OLD_SLUG = ${JSON.stringify(OLD_SLUG)};\n${fs.readFileSync('tools/services-page.js', 'utf8')}\n})();\n`);
+console.log('напрямків', PR.length, 'процедур', cards.length); for (const k of Object.keys(GAL)) { if (!cards.some(c => c.slug === k)) throw 'GAL ' + k; for (const f of GAL[k].flatMap(r => typeof r === 'string' ? [r] : r.slice(0, 2))) if (f && !fs.existsSync(f)) throw 'нема файлу ' + f; }
+for (const c of cards) console.log(' ', c.title, price(c));

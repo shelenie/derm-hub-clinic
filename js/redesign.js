@@ -350,8 +350,28 @@ form.onsubmit = e => {
     : form.phone.value.replace(/\D/g, '').length < 10 ? [form.phone, 'Вкажіть номер телефону']
     : !form.consent.checked ? [form.consent, 'Потрібна згода на обробку даних'] : null;
   err.hidden = !bad; if (bad) { err.textContent = bad[1]; bad[0].focus(); return; }
-  form.querySelector('[type=submit] .bt').textContent = 'Заявку надіслано ✓ (демо)';
+  send(err);
 };
+// заявка → Google Таблиця + Telegram через Apps Script (tools/apps-script-booking.gs). Поки адреса порожня — демо.
+const BOOKING_URL = '';
+async function send(err) {
+  const btn = form.querySelector('[type=submit]'), label = btn.querySelector('.bt');
+  if (!BOOKING_URL) { label.textContent = 'Заявку надіслано ✓ (демо)'; return; }
+  const data = new URLSearchParams({
+    name: form.elements.name.value.trim(), phone: form.phone.value.trim(),
+    procedures: [...picked.children].map(li => { const s = li.querySelector('select'); return li.dataset.v + (s && s.value ? ' (' + PEOPLE[s.value] + ')' : ''); }).join('; '),
+    visit: picked.children.length > 1 ? document.querySelector('#visitMode .slot.on').textContent : ''
+  });
+  btn.disabled = true; label.textContent = 'Надсилаємо…';
+  try {
+    const r = await (await fetch(BOOKING_URL, { method: 'POST', body: data })).json();
+    if (!r.ok) throw new Error();
+    label.textContent = 'Заявку надіслано ✓';
+  } catch (e) {
+    btn.disabled = false; label.textContent = 'Надіслати заявку';
+    err.textContent = 'Не вдалося надіслати. Зателефонуйте нам: +380 68 606 52 69'; err.hidden = false;
+  }
+}
 
 // підписи зон: точки задані в пікселях фото (data-px/py) і перераховуються під object-fit:cover
 const heroImg = document.querySelector('.hero-frame>canvas, .hero-frame>img');
@@ -452,11 +472,19 @@ function navRing(nav, p) {
 
 // перетягування мишею — одне для всіх горизонтальних рядків (на дотик працює нативний скрол)
 function dragScroll(r) {
-  let x0 = 0, s0 = 0, down = false, moved = false;
+  let x0 = 0, s0 = 0, down = false, moved = false, lx = 0, lt = 0, vel = 0, glide = 0;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const to = x => r.scrollTo({ left: x, behavior: 'instant' });
+  const stop = () => { cancelAnimationFrame(glide); glide = 0; };
   r.classList.add('can-drag');
-  r.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; x0 = e.clientX; s0 = r.scrollLeft; });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); } if (moved) r.scrollLeft = s0 - dx; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => { r.classList.remove('drag'); moved = false; }, 0); });   // відпустили за межами рядка — наступний клік не губиться
+  r.addEventListener('pointerdown', e => { stop(); if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; x0 = lx = e.clientX; lt = e.timeStamp; vel = 0; s0 = r.scrollLeft; });
+  r.addEventListener('wheel', stop, { passive: true });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0, dt = e.timeStamp - lt; if (dt > 0) { vel = .7 * ((lx - e.clientX) / dt) + .3 * vel; lx = e.clientX; lt = e.timeStamp; } if (Math.abs(dx) > 5) { moved = true; r.classList.add('drag'); } if (moved) to(s0 - dx); });
+  addEventListener('pointerup', e => { if (!down) return; down = false; setTimeout(() => { r.classList.remove('drag'); moved = false; }, 0);   // відпустили за межами рядка — наступний клік не губиться
+    if (!moved || calm.matches || e.timeStamp - lt > 80) return;   // мишу зупинили перед тим, як відпустити, — накату немає
+    let pos = r.scrollLeft, v = Math.max(-2, Math.min(2, vel)), t = performance.now();   // накат по інерції: швидкість плавно гасне, без дотягування до картки
+    const tick = now => { const dt = Math.min(48, Math.max(0, now - t)); t = now; pos += v * dt; v *= Math.exp(-dt / 220); const max = r.scrollWidth - r.clientWidth; to(Math.max(0, Math.min(max, pos))); glide = Math.abs(v) > .02 && pos > 0 && pos < max ? requestAnimationFrame(tick) : 0; };
+    glide = requestAnimationFrame(tick); });
   r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   r.addEventListener('dragstart', e => e.preventDefault());
 }
@@ -505,15 +533,51 @@ const fitRv = () => document.querySelectorAll('.rv-shot img').forEach(im => {
 document.querySelectorAll('.rv-shot img').forEach(im => im.complete ? fitRv() : im.addEventListener('load', fitRv));
 addEventListener('resize', fitRv);
 
-// політика конфіденційності — поп-ап
-const pol = document.getElementById('privacy');
-if (pol) {
-  document.querySelectorAll('[data-privacy]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); pol.showModal ? pol.showModal() : pol.setAttribute('open', ''); document.documentElement.classList.add('modal-open'); }));
+// політика конфіденційності та умови користування — поп-апи
+['privacy', 'terms'].forEach(id => {
+  const pol = document.getElementById(id);
+  if (!pol) return;
+  document.querySelectorAll('[data-' + id + ']').forEach(a => a.addEventListener('click', e => { e.preventDefault(); pol.showModal ? pol.showModal() : pol.setAttribute('open', ''); document.documentElement.classList.add('modal-open'); }));
   const close = () => { pol.close ? pol.close() : pol.removeAttribute('open'); document.documentElement.classList.remove('modal-open'); };
   pol.querySelector('[data-close]').addEventListener('click', close);
   pol.addEventListener('click', e => { if (e.target === pol) close(); });
   pol.addEventListener('close', () => document.documentElement.classList.remove('modal-open'));
-}
+});
+
+// плашка cookie. Для України вимкнена: лічильники (коли впишемо номери) вмикаються без запитань.
+// Щоб питати згоду (напр., реклама на ЄС) — COOKIE_BANNER = true і поправити розділ 7 політики.
+// Переглянути вигляд: ?cookies в адресі.
+const COOKIE_BANNER = false;
+const GA_ID = '';         // Google Analytics, вигляду G-XXXXXXXXXX
+const PIXEL_ID = '';      // Meta Pixel, лише цифри
+(() => {
+  const KEY = 'dh-consent-1';   // додаємо новий вид трекінгу — міняємо номер, і згоду спитає ще раз
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const script = src => { const t = document.createElement('script'); t.async = true; t.src = src; document.head.append(t); };
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    if (GA_ID) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', GA_ID); script('https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
+    }
+    if (PIXEL_ID) {
+      const q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+      window._fbq = q; q.push = q; q.loaded = true; q.version = '2.0'; q.queue = [];
+      q('init', PIXEL_ID); q('track', 'PageView'); script('https://connect.facebook.net/en_US/fbevents.js');
+    }
+  };
+  const bar = document.createElement('aside'); bar.className = 'cookie'; bar.setAttribute('aria-label', 'Cookies'); bar.hidden = true;
+  bar.innerHTML = '<p>Ми можемо використовувати cookies для статистики відвідувань і реклами. <a href="#privacy">Докладніше</a></p><div><button type="button" class="ck-yes" data-yes>Приймаю</button><button type="button" class="ck-no" data-no>Відхилити</button></div>';
+  document.body.append(bar);
+  const choose = v => { const was = read(); try { localStorage.setItem(KEY, v); } catch (e) {} bar.hidden = true; if (v === 'yes') load(); else if (was === 'yes') location.reload(); };
+  bar.querySelector('[data-yes]').onclick = () => choose('yes');
+  bar.querySelector('[data-no]').onclick = () => choose('no');
+  bar.querySelector('a').onclick = e => { e.preventDefault(); document.querySelector('[data-privacy]').click(); };
+  if (COOKIE_BANNER) document.querySelectorAll('[data-cookies]').forEach(a => { a.hidden = false; a.onclick = e => { e.preventDefault(); bar.hidden = false; }; });
+  if (!COOKIE_BANNER || read() === 'yes') load();
+  if ((COOKIE_BANNER && !read()) || /[?&]cookies\b/.test(location.search)) bar.hidden = false;
+})();
 
 // хіро на скролі: поки прокручується розпірка, кадри відео перемотуються, точки йдуть за обличчям
 // трек носа по кадрах відео (24 fps, у просторі 2000 px)
@@ -601,33 +665,11 @@ if (isSeq) {
 // відгуки: розкласти картки по колонках; на планшеті й телефоні — одна стрічка
 { const box = document.querySelector('.rw');
   if (box) {
-    const items = [...box.children], isV = it => it.matches('.rw-v:not(.rw-ph)'); let now = 0;
-    // перебрати розкладки й узяти найкращу: низ без порожнечі, краї сусідніх карток не на одній лінії, відео на різній висоті
-    const best = (n, gap) => {
-      const H = items.map(it => it.offsetHeight); let seed = 7, top = null;
-      const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-      for (let t = 0; t < 12000; t++) {
-        const cols = Array.from({ length: n }, () => ({ h: 0, ids: [], ends: [] })), vy = []; let s = 0;
-        items.map((_, i) => [rnd(), i]).sort((a, b) => a[0] - b[0]).forEach(([, i]) => {
-          const v = isV(items[i]), c = cols.reduce((a, b) => b.h < a.h ? b : a);
-          if (v) vy.push([cols.indexOf(c), c.h, c.h + H[i], c.ids.length]);
-          c.ids.push(i); c.h += H[i] + gap; c.ends.push(c.h);
-        });
-        const hs = cols.map(c => c.h); s += Math.abs(Math.max(...hs) - Math.min(...hs) - 60) * 2;
-        cols.forEach((c, x) => { if (x) c.ends.forEach(e => cols[x - 1].ends.forEach(q => { const z = Math.abs(e - q); if (z < 44) s += 44 - z; })); });
-        vy.forEach((a, x) => vy.slice(x + 1).forEach(b => { const far = Math.max(a[1], b[1]) - Math.min(a[2], b[2]), dx = Math.abs(a[0] - b[0]);
-          if (dx < 2 && far < 40) s += 300 + (40 - far);   // у сусідніх колонках відео не стоять впритул
-          if (Math.abs(a[1] - b[1]) < 100) s += 60; }));
-        const vt = vy.map(v => v[1]).sort((a, b) => a - b);   // одне відео на самому верху, друге — нижче, після картки з текстом
-        s += Math.max(0, (vt[0] || 0) - 10) * 4 + Math.max(0, 180 - (vt[1] || 999)) * 4 + Math.max(0, (vt[1] || 0) - 480) * 3;
-        const mid = n === 4 ? [1, 2] : [1];   // колонки, над якими стоїть кнопка «Показати всі відгуки» (низ згорнутого блоку — 820px)
-        vy.forEach(v => { const o = Math.min(v[2], 830) - Math.max(v[1], 600); if (mid.includes(v[0]) && o > 0) s += 500 + o * 4; });
-        if (n === 4 && vy.length > 2) { const l = vy.reduce((a, b) => b[1] > a[1] ? b : a); s += (l[0] !== 3 ? 400 : 0) + (l[3] !== 2 ? 300 : 0) + (vy.reduce((x, y) => y[1] < x[1] ? y : x)[0] !== 2 ? 400 : 0); }   // третє відео — у четвертій колонці, третім
-        if (isV(items[cols[0].ids[0]])) s += 60;
-        if (!top || s < top.s) top = { s, cols: cols.map(c => c.ids) };
-      }
-      return top.cols;
-    };
+    const items = [...box.children]; let now = 0;
+    // місця всіх карток задала Олена; q0…q11 — текстові відгуки по порядку в розмітці
+    const PLAN = { 4: ['q0 endo q1 t05 q10', 'q2 q3 photo q4 aquapure', 'laser q5 t04 q6 q11', 'q7 hair q8 rf q9'],
+                   3: ['q0 endo q1 t05 q10 t04 q6', 'q2 q3 photo q4 aquapure q5 q9', 'laser q7 hair q8 rf q11'] };
+    const best = n => PLAN[n].map(c => c.split(' ').map(k => items.findIndex(it => it.dataset.slot === k)).filter(i => i >= 0));
     const sec = box.closest('section');
     const lay = () => {
       const n = innerWidth <= 900 ? 1 : innerWidth < 1120 ? 3 : 4;   // 4 колонки від 1120px
@@ -638,7 +680,7 @@ if (isSeq) {
       // ховаємо хвіст, лише коли в тексті понад 6 рядків (у стрічці — понад 9)
       items.forEach(it => { const q = it.querySelector('blockquote'); if (!q) return; const o = it.matches('.open');
         it.classList.remove('long'); it.classList.toggle('long', o || q.offsetHeight > parseFloat(getComputedStyle(q).lineHeight) * (n > 1 ? 6.5 : 9.5)); });
-      if (n > 1) { best(n, parseFloat(getComputedStyle(cols[0]).rowGap) || 16).forEach((ids, c) => cols[c].append(...ids.map(i => items[i]))); box.classList.add('set'); }
+      if (n > 1) { best(n).forEach((ids, c) => cols[c].append(...ids.map(i => items[i]))); box.classList.add('set'); }
     };
     lay(); addEventListener('resize', lay); document.fonts.ready.then(() => { now = 0; lay(); });
     // «Читати далі» розкриває текст у самій картці
@@ -652,18 +694,40 @@ if (isSeq) {
   }
 }
 
-// вікно з відеовідгуком: закривається кліком повз відео або Esc
+// вікно з відеовідгуком — як перегляд відео в послугах: хрестик, клік повз відео або Esc; стрілками гортаємо інші відгуки
 if (document.getElementById('reel')) { const root = document.documentElement, reel = document.getElementById('reel');   // на сторінці послуг відеовідгуків немає
-  const open = d => { d.showModal(); root.classList.add('modal-open'); };
-  reel.addEventListener('click', e => { if (e.target === reel) reel.close(); });
-  reel.addEventListener('close', () => root.classList.remove('modal-open'));
-  const v = reel.querySelector('video'), mouse = matchMedia('(hover:hover)').matches;
-  v.controls = !mouse;   // з мишкою кнопки видно, лише коли курсор на відео
-  if (mouse) { v.addEventListener('pointerenter', () => v.controls = true); v.addEventListener('pointerleave', () => v.controls = false); }
+  const v = reel.querySelector('video'), [prev, next] = reel.querySelectorAll('.rbtn'); let set = [], at = 0;
+  // поки відео вантажиться, стоїть його ж перший кадр (а не фото з картки) — перемикання без стрибка; кадри всього ряду підвантажуються при відкритті
+  const first = b => b.dataset.reel.replace('.mp4', '-first.webp');
+  const show = i => {
+    at = i; v.pause(); v.poster = first(set[i]); v.src = set[i].dataset.reel; v.muted = false;
+    prev.disabled = !i; next.disabled = i === set.length - 1; navRing(reel, (i + 1) / set.length);
+    reel.setAttribute('aria-label', set[i].getAttribute('aria-label'));
+    if (!reel.open) { reel.showModal(); root.classList.add('modal-open'); }
+    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  };
+  const go = d => { if (set[at + d]) show(at + d); };
+  prev.onclick = () => go(-1); next.onclick = () => go(1);
+  // гортання пальцем і мишею, як у вікні на «Послугах»
+  let sx = null, sy = 0;
+  reel.addEventListener('touchstart', e => { const t = e.touches[0]; sx = e.touches.length === 1 ? t.clientX : null; sy = t.clientY; }, { passive: true });
+  reel.addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); }, { passive: true });
+  let mx = null, moved = false; const slide = x => { v.style.transform = x ? `translateX(${x}px)` : ''; };
+  reel.addEventListener('pointerdown', e => { moved = false; if (e.pointerType !== 'mouse' || e.button || e.target.closest('button')) return; if (e.target === v && e.clientY > v.getBoundingClientRect().bottom - 80) return; mx = e.clientX; });   // смугу керування відео не чіпаємо
+  addEventListener('pointermove', e => { if (mx === null) return; const dx = e.clientX - mx; if (!moved && Math.abs(dx) < 6) return; moved = true; reel.classList.add('drag'); slide(dx * (set[at + (dx < 0 ? 1 : -1)] ? .6 : .15)); });
+  const drop = e => { if (mx === null) return; const dx = e.clientX - mx; mx = null; reel.classList.remove('drag'); slide(0); if (e.type === 'pointerup' && Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  reel.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  reel.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(d); } }, true);
+  reel.addEventListener('click', e => { if (e.target === reel || e.target.closest('.pol-x')) reel.close(); });
+  reel.addEventListener('close', () => { root.classList.remove('modal-open'); v.pause(); v.removeAttribute('src'); v.load(); });
   document.querySelectorAll('[data-reel]').forEach(b => b.addEventListener('click', () => {
-    v.src = b.dataset.reel; v.muted = false; open(reel); v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    set = [...b.closest('.rw, .team').querySelectorAll('[data-reel]')].sort((x, y) => { const p = x.getBoundingClientRect(), q = y.getBoundingClientRect(); return p.top - q.top || p.left - q.left; });   // порядок як на екрані: зверху вниз
+    set.forEach(x => { new Image().src = first(x); });
+    show(set.indexOf(b));
   }));
-  reel.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
+  // картка лікаря: клік по фото відкриває її відео (після перетягування клік гасить dragScroll)
+  document.querySelectorAll('.team .doc').forEach(d => { const b = d.querySelector('[data-reel]'), p = d.querySelector('.plus'); d.addEventListener('click', e => { if (e.target.closest('a,button')) return; const to = (e.target.closest('.plate') && p) || b; if (to) to.click(); }); });
 }
 
 // Хіро на телефоні й планшеті: відео (на комп'ютері — кадри на канвасі, відео не вантажиться).
@@ -715,7 +779,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(pref
     const lift = () => { if (cur.matches(':popover-open')) cur.hidePopover(); cur.showPopover(); }; lift();
     new MutationObserver(m => { if (m.some(x => x.target.open)) lift(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
   }
-  const HOT = 'a,button,select,label,summary,[role=button],.co .pt,.tab,.slot,#svcPanels .svc';
+  const HOT = 'a,button,select,label,summary,[role=button],.co .pt,.tab,.slot,#svcPanels .svc,.doc:has(.doc-play) .plate';
   const TXT = 'input:not([type=checkbox]):not([type=radio]),textarea';
   let hot = null, inv = false;   // на червоних кнопках курсор білий, інакше зливається
   // зовнішнє коло доганяє точку: точка завжди під мишею, коло підтягується з легкою затримкою й центрується на ній
@@ -1205,7 +1269,7 @@ pickText();
   const Z = ".res-row, .team", G = ".gal .rail:not(.fit)";   // G: карусель у вікні процедури, там плашка стоїть і над самими кадрами
   // стан плашки перераховуємо не лише при русі миші, а й при скролі, коли під курсором їде інша секція
   let px = -1, py = -1, raf = 0;
-  const upd = () => { raf = 0; if (px < 0) return; const t = document.elementFromPoint(px, py); cur.classList.toggle("drag", !!(t && (t.closest(G) || t.closest(Z) && !t.closest("a,button")))); };
+  const upd = () => { raf = 0; if (px < 0) return; const t = document.elementFromPoint(px, py); cur.classList.toggle("drag", !!(t && (t.closest(G) || t.closest(Z) && !t.closest("a,button,.doc:has(.doc-play) .plate")))); };
   const ask = () => { if (!raf) raf = requestAnimationFrame(upd); };
   addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; px = e.clientX; py = e.clientY; ask(); }, { passive: true });
   addEventListener("scroll", ask, { passive: true, capture: true });

@@ -316,7 +316,6 @@ for (const [a, b] of [
 const ITALIC = 'all';   // 'few' — курсив лише на першому екрані й у заявці; 'all' — як було
 h = h.replace('<html ', `<html data-it="${ITALIC}" `);
 const s0 = h.indexOf('<section class="wrap screen" id="services">'), s1 = h.indexOf('</section>', s0) + 10;
-const NOIDX = '<meta name="robots" content="noindex">\n';
 const POP = { 'RF Volnewmer': 'volnewmer', 'Консультація дерматолога': 'dermatologist-consultation', 'Консультація трихолога': 'trichologist-consultation', 'Чистки і Aquapure': 'aquapure', 'Ботулінотерапія': 'botulinum-therapy', 'Контурна пластика губ': 'lip-filler' };
 let home = h.slice(0, s0) + block + '<div hidden><div id="svcTabs"></div><div id="svcPanels"></div></div>' + h.slice(s1);
 home = home.replace(/<a class="dir" href="#services" data-go="(\w+)">(.*?<b>)([^<]*)(<\/b>)/g, (m, g, a, t, e) => `<a class="dir" href="services.html#${POP[t] || g}">${a}${t}${e}`);
@@ -328,7 +327,7 @@ fs.writeFileSync('index.html', home);
 const cut = (a, b) => { const i = h.indexOf(a), j = h.indexOf(b, i); if (i < 0 || j < 0) throw 'cut ' + a; return h.slice(i, j + b.length); };
 const home$ = s => s.replace(/href="#(equipment|doctors|reviews|about|results|care-plan)"/g, 'href="/#$1"').replace(/href="#services"/g, 'href="#top"').replace(/(<a class="brand" href=")#top"/g, '$1/#top"');
 const headTag = h.slice(0, h.indexOf('</head>')).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace(/<title>.*?<\/title>/, '<title>Послуги і ціни | Derm Hub, Бориспіль</title>')
-  .replace(/(<link rel="canonical" href="[^"]*)"/, NOIDX + '$1services.html"').replace(/(<link rel="stylesheet" href="css\/global\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="css/services.css?v=${V}">`);
+  .replace(/(<link rel="canonical" href="[^"]*)"/, '$1services.html"').replace(/(<link rel="stylesheet" href="css\/global\.css[^>]*>)/, `$1\n<link rel="stylesheet" href="css/services.css?v=${V}">`);
 // фото в порожніх місцях сітки: [файл, після якої картки, кадр, ширина]. Не ставити впритул до темної картки (праворуч чи під нею), можна по діагоналі. Замінити фото центру можна тут
 const SHOT = { derm: ['img/f-duo.webp', 4, '50% 31%', ''], hair: ['img/tile-hair.webp', 2, '50% 50%', ''], device: ['img/ph-yellow-close.webp', 4, '50% 58%', 'w2'], inj: ['img/tile-inj.webp', 3, '50% 40%', ''], shape: ['img/f-lips.jpg', 1, '50% 47%', 'odd'], care: ['img/tile-care-gloves.webp', 4, '50% 63%', 'w2'] };
 const shot = id => { const s = SHOT[id]; return `<span class="sp-ph ${s[3]}" aria-hidden="true"><img src="${s[0]}" alt="" loading="lazy" decoding="async" style="object-position:${s[2]}"></span>`; };
@@ -366,6 +365,7 @@ ${home$(cut('<section class="booking', '</section>'))}
 </main>
 ${home$(cut('<footer', '</footer>'))}
 ${cut('<dialog class="policy"', '</dialog>')}
+${cut('<dialog class="policy" id="terms"', '</dialog>')}
 ${cut('<a class="to-top"', '</a>')}
 <script src="js/prices-v2.js?v=${V}" defer></script>
 <script src="js/redesign.js?v=${V}" defer></script>

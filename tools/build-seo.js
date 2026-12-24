@@ -65,6 +65,6 @@ set(/<noscript id="seoPrices">[\s\S]*?<\/noscript>/, `<noscript id="seoPrices">$
 fs.writeFileSync(F('tools/home-src.html'), h);
 
 fs.writeFileSync(F('robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(F('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
+fs.writeFileSync(F('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n  <url><loc>${SITE}/services.html</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
 fs.writeFileSync(F('llms.txt'), `# Derm Hub\n\n> ${ABOUT}\n\n## Контакти\n\n- Адреса: вул. Шевченка, 37, Бориспіль, Київська область\n- Графік: щодня 10:00–20:00\n- Телефон: +380 68 606 52 69\n- Telegram: https://t.me/Doctors_AppointmentDERM_HUB\n- Instagram: https://www.instagram.com/derm_hub/\n- Сайт: ${SITE}/\n\n## Лікарі\n\n${DOCTORS.map(d => `- ${d.name}: ${d.role.toLowerCase()}`).join('\n')}\n\n## Послуги і ціни\n${groups.map(g => `\n### ${g.tab}\n\n${g.items.map(i => `- ${i.name}: ${money(i)}. ${i.desc}`).join('\n')}`).join('\n')}\n`);
 console.log('Готово:', SITE, '| послуг', groups.reduce((n, g) => n + g.items.length, 0), '| назва', TITLE.length, 'опис', DESC.length);

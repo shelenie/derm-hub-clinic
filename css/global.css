@@ -1176,10 +1176,14 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 .rw-v figcaption{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}
 .rw-v figcaption b{font-size:var(--fs-body)}.rw-v figcaption small{font-size:var(--fs-small);color:rgba(var(--white-rgb),.82)}
 .rw-v .rw-open{z-index:2}
+/* відео на картках лікарів і відкриття: кругла кнопка на плашці (стиль .plus); фото й плашка теж відкривають відео */
 .rw-ph::after{content:none}   /* просто фото серед відгуків */
-.rw-play{position:absolute;left:50%;top:50%;z-index:1;width:64px;height:64px;margin:calc(var(--sp-xl) * -1) 0 0 calc(var(--sp-xl) * -1);border-radius:50%;background:rgba(var(--dark-rgb),.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .25s,transform .25s}
-.rw-play::before{content:"";position:absolute;left:26px;top:21px;border-left:17px solid var(--white);border-block:11px solid transparent}
-@media (hover:hover){.rw-v:hover>img{transform:scale(1.04)}.rw-v:hover .rw-play{background:var(--red);transform:scale(1.06)}}
+/* одна кнопка «відтворити» на весь сайт (відгуки, галерея послуг, картки лікарів): розмір стрілок --ib, світле скло, при наведенні червоний */
+.rw-play,.doc .plate .plus.doc-play{width:var(--ib);height:var(--ib);display:grid;place-items:center;padding:0;border:1px solid rgba(var(--white-rgb),.45);border-radius:50%;background:rgba(var(--white-rgb),.2);-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);color:var(--white)}
+.rw-play{position:absolute;left:50%;top:50%;z-index:1;margin:calc(var(--ib) / -2) 0 0 calc(var(--ib) / -2);transition:background .25s,color .25s,scale .6s cubic-bezier(.19,1,.22,1)}
+.rw-play::before,.doc .plate .doc-play::before{content:"";margin-left:3px;border-left:12px solid currentColor;border-block:7px solid transparent}
+.doc .plate .doc-play{cursor:pointer}
+@media (hover:hover){.rw-v:hover>img{transform:scale(1.04)}.rw-v:hover .rw-play{background:var(--red);border-color:var(--red);scale:1.1}}
 @media (min-width:901px) and (max-width:1040px){.rw-c{padding:var(--sp-l)}.rw-c figcaption{gap:var(--sp-s)}.rw-c figcaption small{font-size:13px;letter-spacing:-.02em}}
 @media (min-width:701px) and (max-width:900px){.rw>figure{flex:none;width:calc((100% - var(--gut)) / 2);scroll-snap-align:start}#reviews .rail-nav-m{display:flex;justify-content:flex-end;margin-top:var(--sp-l)}}
 @media (max-width:900px){
@@ -1758,3 +1762,17 @@ html .footer .bigword{margin-top:var(--sp-4xl)}
 /* DERM HUB «Трава»: на час руху замість тексту видно canvas (js/redesign.js) */
 .bw-cv{position:absolute;max-width:none;pointer-events:none}
 html .footer .bigword.bw-on{color:transparent}
+/* галереї гортаються вільно: без «прилипання» до цілої картки, де відпустили — там і стоїть (плюс накат у dragScroll) */
+.team,.rail,.rw,.reviews,.res-row{scroll-snap-type:none!important}
+/* під час перетягування карток текст не виділяється (і розширення-перекладачі не вискакують) */
+.team,.rail,.rw{-webkit-user-select:none;user-select:none}
+/* плашка cookie (з'являється лише коли є що питати) та посилання в низу сайту */
+.cookie{position:fixed;left:var(--sp-m);bottom:var(--sp-m);z-index:90;width:max(50vw,560px);max-width:calc(100vw - 2 * var(--sp-m));display:flex;align-items:center;justify-content:space-between;gap:var(--sp-l);min-height:108px;padding:var(--sp-m) var(--sp-m) var(--sp-m) var(--sp-l);border-radius:var(--r-l);background:var(--cream-50);color:var(--ink2);box-shadow:0 10px 36px rgba(var(--dark-rgb),.2);font-size:12.5px;line-height:1.5}
+.cookie[hidden]{display:none}
+.cookie p{margin:0}.cookie a{color:var(--ink);text-decoration:underline}
+.cookie div{flex:none;display:flex;align-items:center;gap:var(--sp-xs)}
+.cookie button{font:inherit;font-weight:var(--fw-medium);border:0;border-radius:999px;cursor:pointer;min-height:36px;transition:background .2s,color .2s}
+.ck-yes{min-width:160px;background:var(--red);color:var(--white)}.ck-yes:hover{background:var(--ink)}
+.ck-no{padding:0 var(--sp-s,12px);background:none;color:var(--ink2)}.ck-no:hover{color:var(--red)}
+@media (max-width:640px){.cookie{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:none;flex-direction:column;align-items:stretch;gap:var(--sp-s);padding:var(--sp-m)}.ck-yes{flex:1}}
+.fb-legal-r a[hidden]{display:none}.fb-legal-r{display:flex;flex-wrap:wrap;gap:var(--sp-xs) var(--sp-m)}

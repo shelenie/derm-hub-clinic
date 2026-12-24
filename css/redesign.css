@@ -715,7 +715,7 @@ html{scroll-padding-top:var(--sp-4xl)}
 @media (max-width:640px){.fb-legal-r{flex-direction:column;gap:var(--sp-xs)}}
 /* поп-ап політики */
 .modal-open{overflow:hidden}
-.policy{width:min(760px,calc(100vw - 32px));max-height:min(84vh,860px);padding:0;border:0;border-radius:var(--r-l);background:var(--cream-50);color:var(--ink);box-shadow:0 30px 90px rgba(var(--dark-rgb),.3);display:none;flex-direction:column;overflow:hidden}
+.policy{width:min(900px,calc(100vw - 32px));height:min(92vh,980px);height:min(92dvh,980px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:var(--r-l);background:var(--cream-50);color:var(--ink);box-shadow:0 30px 90px rgba(var(--dark-rgb),.3);display:none;flex-direction:column;overflow:hidden}
 .policy[open]{display:flex}
 .policy::backdrop{background:rgba(var(--dark-rgb),.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .pol-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-m);padding:clamp(var(--sp-l),3vw,var(--sp-xl)) clamp(var(--sp-l),3vw,var(--sp-2xl)) var(--sp-m);border-bottom:1px solid var(--line)}

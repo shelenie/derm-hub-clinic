@@ -216,8 +216,8 @@ html[data-it="few"] body :is(h1,h2,.h-l,.h-m) .it:not(.hero-glass *,.booking *,.
 .doc:not(.doc-soon) .plate.plate{background:rgba(var(--white-rgb),.1);border:0;-webkit-backdrop-filter:blur(18px) saturate(130%) brightness(.66);backdrop-filter:blur(18px) saturate(130%) brightness(.66);box-shadow:none;color:var(--white);text-shadow:0 1px 2px rgba(var(--black-rgb),.2)}
 .doc:not(.doc-soon) .plate b{color:var(--white)}
 .doc:not(.doc-soon) .plate span{color:rgba(var(--white-rgb),.84)}
-.doc:not(.doc-soon) .plate .plus{background:var(--white);color:var(--ink)}
-.doc:not(.doc-soon) .plate .plus:hover{background:var(--red);color:var(--white)}
+.doc:not(.doc-soon) .plate .plus:not(.doc-play){background:var(--white);color:var(--ink)}
+.doc:not(.doc-soon):hover .plate .plus,.doc:not(.doc-soon) .plate .plus:hover{background:var(--red);border-color:var(--red);color:var(--white)}
 .doc .plate.plate{height:auto;min-height:calc(var(--sp-m)*2 + var(--fs-lead)*1.65 + var(--fs-small)*1.45*2);align-items:flex-start}
 
 /* ВІКНО ПОСЛУГИ: білий фон, бежеві плашки, живі дрібниці */
@@ -277,7 +277,7 @@ html[data-it="few"] body :is(h1,h2,.h-l,.h-m) .it:not(.hero-glass *,.booking *,.
 .gal-i.wide{aspect-ratio:4/3;max-width:100%}.gal-i.v.wide{aspect-ratio:16/9}   /* горизонтальні фото й відео */
 .d-about .gal-i :is(img,video){position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .gal-i:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
-@media (hover:hover){.gal-i:hover :is(img,video){transform:scale(1.04)}.gal-i:hover .rw-play{background:var(--red);transform:scale(1.06)}}
+@media (hover:hover){.gal-i:hover :is(img,video){transform:scale(1.04)}.gal-i:hover .rw-play{background:var(--red);border-color:var(--red);scale:1.1}}
 .gal-view img{display:none;max-width:var(--mw);max-height:var(--h);border-radius:var(--r-m);box-shadow:0 30px 90px rgba(var(--dark-rgb),.28)}
 .gal-view.is-pic img{display:block}.gal-view.is-pic video{display:none}
 .gal-view .pol-x{position:absolute;top:calc(var(--sp-s)*-1);right:calc(var(--sp-s)*-1);z-index:2;margin:0;background:var(--white)}

@@ -148,9 +148,15 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
       (ab.list ? `${ab.title ? `<h4>${esc(ab.title)}</h4>` : ''}<ul class="d-list">${ab.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
       (ab.foot ? `<p class="d-about-f">${esc(ab.foot)}</p>` : '') + `</div></div>` : '';
     // під цінами: як проходить, результат, догляд після, протипоказання
-    const how = ab && ab.steps ? `<div class="d-how"><h4>Як проходить</h4><ol class="d-steps">${ab.steps.map(([h, t]) => `<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join('')}</ol>` +
-      `<div class="d-facts">${[['Результат', ab.result], [ab.afterTitle || 'Після процедури', ab.after]].filter(x => x[1]).map(([h, t]) => `<div><h4>${h}</h4><p>${esc(t)}</p></div>`).join('')}` +
-      `${ab.no ? `<div><h4>Протипоказання</h4><ul>${ab.no.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="d-no">Повний перелік уточнить лікар.</p></div>` : ''}</div></div>` : '';
+    const val = v => Array.isArray(v) ? `<ul>${v.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(v)}</p>`;
+    const sect = a => (a.steps ? `<h4>${esc(a.stepsTitle || 'Як проходить')}</h4><ol class="d-steps">${a.steps.map(([h, t]) => `<li><b>${esc(h)}</b><p>${esc(t)}</p></li>`).join('')}</ol>` : '') +
+      `<div class="d-facts">${[...(a.facts || []), ['Результат', a.result], [a.afterTitle || 'Після процедури', a.after]].filter(x => x[1]).map(([h, t]) => `<div><h4>${esc(h)}</h4>${val(t)}</div>`).join('')}` +
+      `${a.no ? `<div><h4>Протипоказання</h4>${val(a.no)}<p class="d-no">${esc(a.noFoot || 'Повний перелік уточнить лікар.')}</p></div>` : ''}</div>`;
+    // more — друга процедура в тій самій картці (плазмотерапія і DermaPen)
+    const m = ab && ab.more;
+    const how = ab && (ab.steps || ab.facts) ? `<div class="d-how">${sect(ab)}</div>` +
+      (m ? `<div class="d-how d-more"><h4 class="d-more-h">${esc(m.h)}</h4><p>${esc(m.text)}</p><h5>${esc(m.title)}</h5><ul class="d-list">${m.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${sect(m)}</div>` : '') +
+      (ab.qa ? `<div class="d-how d-how-qa"><div class="d-qa"><h4>Часті питання</h4>${ab.qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div>` : '') : '';
     const notes = (c.notes || []).map(n => `<li>${esc(n)}</li>`).join('');
     return `<div class="d-head"><div><span class="cat">${esc(c.cat)}</span><h3>${esc(c.title)}</h3></div>` +
       `<div class="d-range">${hi && hi !== lo ? `${fmt(lo)} – ${fmt(hi)}` : `${FROM} ${fmt(lo)}`}&nbsp;${c.cur || CUR}</div></div>` + about + body + how +

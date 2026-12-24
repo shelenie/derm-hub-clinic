@@ -1,5 +1,5 @@
 // Збирає index.html (головна з блоком «8 напрямків») і services.html (сторінка послуг).
-// node tools/build-services-proto.js  — читає tools/home-src.html, js/prices.js, tools/services-texts-*.js. Головну правити в tools/home-src.html: index.html перезаписується.
+// node tools/build-services-proto.js  — читає tools/home-src.html, js/prices.js, tools/services-texts-*.js, tools/services-inna.js (найсвіжіше). Головну правити в tools/home-src.html: index.html перезаписується.
 const fs = require('fs'), path = require('path'); process.chdir(path.join(__dirname, '..'));
 const V = Date.now().toString(36);
 global.window = {}; eval(fs.readFileSync('js/prices.js', 'utf8'));
@@ -268,6 +268,13 @@ const PR = DIRS.map((d, i) => ({ id: META[i][0], cta: { shape: 'inj' }[META[i][0
     about: { text: c.text, title: c.title2 || 'З чим допомагає', list: c.list, foot: c.foot, steps: c.steps, result: c.result, afterTitle: c.after2, after: c.after, no: c.no, qa: c.qa, gal: galOf(c.slug, c.title, ab || {}, o.ph, META[i][1]) } };
 }) }));
 const cards = PR.flatMap(d => d.cards);
+// описи й ціни від Інни поверх старих
+for (const [slug, n] of Object.entries(require('./services-inna.js'))) {
+  const c = cards.find(x => x.slug === slug); if (!c) throw 'services-inna: ' + slug;
+  if (n.matrix) c.matrix = n.matrix; if (n.groups) c.groups = n.groups;
+  for (const [a, h] of Object.entries(n.heads || {})) { const g = c.groups.find(x => x.h === a); if (!g) throw 'heads ' + a; g.h = h; }
+  Object.assign(c.about, n.about);
+}
 const EQ = JSON.parse(JSON.stringify(window.EQUIP || {})); for (const q of Object.values(EQ)) q.svc = q.svc.flatMap(t => { if (!NEW_OF[t]) throw 'EQUIP ' + t; return NEW_OF[t]; });
 fs.writeFileSync('js/prices-v2.js', '// Згенеровано tools/build-services-proto.js\nwindow.PRICES = ' + JSON.stringify(PR, null, 1) + ';\nwindow.EQUIP = ' + JSON.stringify(EQ, null, 1) + ';\n');
 
@@ -370,9 +377,7 @@ fs.writeFileSync('services.html', page.replace(/css\/global\.css\?v=\w+/, 'css/g
 // 3. JS СТОРІНКИ: спільні частини беремо з redesign.js, щоб вікно процедури було таке саме
 const R = fs.readFileSync('js/redesign.js', 'utf8').replace(/\r\n/g, '\n');
 const part = (a, b) => { const i = R.indexOf(a), j = R.indexOf(b, i); if (i < 0 || j < 0) throw 'part ' + a; return R.slice(i, j); };
-let det = part("  const esc = s =>", '  tabsEl.innerHTML = PRICES.map');
-const A = "Повний перелік уточнить лікар.</p></div>` : ''}</div></div>` : '';"; if (!det.includes(A)) throw 'how';
-det = det.replace(A, "Повний перелік уточнить лікар.</p></div>` : ''}</div>${ab.qa ? `<div class=\"d-qa\"><h4>Часті питання</h4>${ab.qa.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : ''}</div>` : '';");
+const det = part("  const esc = s =>", '  tabsEl.innerHTML = PRICES.map');
 fs.writeFileSync('js/services.js', `// Згенеровано tools/build-services-proto.js (логіка сторінки: tools/services-page.js)\n(() => {\n${det}\n  const OLD_SLUG = ${JSON.stringify(OLD_SLUG)};\n${fs.readFileSync('tools/services-page.js', 'utf8')}\n})();\n`);
 console.log('напрямків', PR.length, 'процедур', cards.length); for (const k of Object.keys(GAL)) { if (!cards.some(c => c.slug === k)) throw 'GAL ' + k; for (const f of GAL[k].flatMap(r => typeof r === 'string' ? [r] : r.slice(0, 2))) if (f && !fs.existsSync(f)) throw 'нема файлу ' + f; }
 for (const c of cards) console.log(' ', c.title, price(c));

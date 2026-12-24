@@ -295,3 +295,15 @@ html[data-it="few"] body :is(h1,h2,.h-l,.h-m) .it:not(.hero-glass *,.booking *,.
 /* телефон: одна горизонтальна картка показана цілою, на всю ширину */
 @media (max-width:900px){.gal .rail.fit .gal-i.wide:only-child{width:100%;height:auto}}
 @media (max-width:700px){.gal-view{--h:min(76dvh,calc((100vw - 48px)*16/9));--mw:calc(100vw - 32px);translate:0 -36px}.gal-view .rbtn{top:calc(50% + var(--h)/2 + var(--sp-m));margin:0}.gal-view .gv-p{left:calc(50% - 58px);right:auto}.gal-view .gv-n{right:calc(50% - 58px);left:auto}}
+
+/* вікно послуги: 4 кроки в один рядок, 5 — у два; друга процедура в картці (DermaPen) */
+@media (min-width:901px){
+  .sp-modal .d-steps:has(>li:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sp-modal .d-steps:not(:has(>li:nth-child(4):last-child))>li:nth-child(3n)::after{right:0}
+}
+@media (max-width:900px){.sp-modal .d-steps li::after{right:0}}
+.sp-modal .d-how-qa{margin-top:0}
+.sp-modal .d-how h4.d-more-h{margin-bottom:var(--sp-m);font-size:clamp(28px,2.6vw,44px);line-height:1.05}
+.sp-modal .d-more>p{max-width:680px}
+.sp-modal .d-more h5{margin:var(--sp-l) 0 var(--sp-xs);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:var(--fw-medium)}
+.sp-modal .d-more .d-list{margin-bottom:var(--sp-3xl)}

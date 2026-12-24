@@ -1,0 +1,267 @@
+# згенеровано: node tools/build-cms.js
+media:
+  input: img/promo
+  output: /img/promo
+  rename: true
+  maxsize: 8MB
+  extensions: [jpg, jpeg, png, webp, mp4]
+content:
+  - name: promo
+    label: "Пропозиції на сайті"
+    type: file
+    path: content/promo.json
+    format: json
+    fields:
+      - name: offers
+        label: "Акції в прайсі"
+        type: object
+        list: true
+        fields:
+          - name: enabled
+            label: "Акція діє"
+            type: boolean
+          - name: service
+            label: "Процедура"
+            type: select
+            options:
+              values:
+                - { value: "Консультація дерматолога", label: "Консультація дерматолога" }
+                - { value: "Консультація дерматолога для дітей", label: "Консультація дерматолога для дітей" }
+                - { value: "Комплексна консультація", label: "Комплексна консультація" }
+                - { value: "Дерматоскопія та видалення утворень шкіри", label: "Дерматоскопія та видалення утворень шкіри" }
+                - { value: "Проколювання вух", label: "Проколювання вух" }
+                - { value: "Консультація трихолога з трихоскопією", label: "Консультація трихолога з трихоскопією" }
+                - { value: "Трихоскопія", label: "Трихоскопія" }
+                - { value: "Комплексна консультація", label: "Комплексна консультація" }
+                - { value: "Внутрішньовогнищеві ін’єкції", label: "Внутрішньовогнищеві ін’єкції" }
+                - { value: "Мезотерапія і плазмотерапія шкіри голови", label: "Мезотерапія і плазмотерапія шкіри голови" }
+                - { value: "RF-ліфтинг Volnewmer", label: "RF-ліфтинг Volnewmer" }
+                - { value: "Жовтий лазер Asclepion", label: "Жовтий лазер Asclepion" }
+                - { value: "Мікроголковий RF-ліфтинг", label: "Мікроголковий RF-ліфтинг" }
+                - { value: "Шліфування CO2 Medicalazer", label: "Шліфування CO2 Medicalazer" }
+                - { value: "Ботулінотерапія", label: "Ботулінотерапія" }
+                - { value: "Біоревіталізація", label: "Біоревіталізація" }
+                - { value: "Ліполітики", label: "Ліполітики" }
+                - { value: "Плазмотерапія обличчя та DermaPen", label: "Плазмотерапія обличчя та DermaPen" }
+                - { value: "Бланшинг", label: "Бланшинг" }
+                - { value: "Контурна пластика губ", label: "Контурна пластика губ" }
+                - { value: "Скульптурне моделювання, ліфтинг, філери", label: "Скульптурне моделювання, ліфтинг, філери" }
+                - { value: "Косметологічна консультація", label: "Косметологічна консультація" }
+                - { value: "Апаратна чистка AquaPure", label: "Апаратна чистка AquaPure" }
+                - { value: "Чистка обличчя та спини", label: "Чистка обличчя та спини" }
+                - { value: "Доглядові процедури та пілінги", label: "Доглядові процедури та пілінги" }
+                - { value: "Терапія волосся", label: "Терапія волосся" }
+                - { value: "Реабілітація шкіри голови", label: "Реабілітація шкіри голови" }
+                - { value: "TOKIO INKARAMI", label: "TOKIO INKARAMI" }
+                - { value: "Ендосфера-терапія", label: "Ендосфера-терапія" }
+                - { value: "Пресотерапія", label: "Пресотерапія" }
+                - { value: "Лазерна епіляція", label: "Лазерна епіляція" }
+          - name: text
+            label: "Тривалість або склад"
+            type: string
+            description: "Наприклад: 45 хвилин."
+          - name: price
+            label: "Ціна за акцією"
+            type: string
+            description: "Обовʼязково: без ціни акція не показується."
+          - name: note
+            label: "Рядок поруч із ціною"
+            type: text
+            description: "Подарунок або умова. Жирним: **у подарунок**."
+          - name: badge
+            label: "Додатковий рядок"
+            type: string
+            description: "Наприклад: −10%. Можна залишити порожнім."
+          - name: until
+            label: "Акція діє до (включно)"
+            type: date
+            description: "Після цієї дати акція зникає сама."
+      - name: popup
+        label: "Спливаюче вікно"
+        type: object
+        fields:
+          - name: enabled
+            label: "Показувати вікно"
+            type: boolean
+          - name: layout
+            label: "Як розташувати"
+            type: select
+            options:
+              values:
+                - { value: "media", label: "Лише фото або відео (натискають на нього)" }
+                - { value: "media-left", label: "Фото/відео зліва, текст і кнопка справа" }
+                - { value: "media-right", label: "Фото/відео справа, текст і кнопка зліва" }
+                - { value: "media-top", label: "Фото/відео зверху, текст і кнопка знизу" }
+                - { value: "media-bottom", label: "Текст і кнопка зверху, фото/відео знизу" }
+                - { value: "text", label: "Лише текст і кнопка" }
+                - { value: "auto", label: "Підібрати самому" }
+          - name: media
+            label: "Фото або відео"
+            type: file
+            description: "Будь-який формат кадру. Фото: JPG, PNG, WebP. Відео: MP4."
+            options:
+              extensions: [jpg, jpeg, png, webp, mp4]
+          - name: title
+            label: "Заголовок"
+            type: string
+          - name: text
+            label: "Опис під заголовком"
+            type: text
+            description: "Щоб виділити слова жирним, поставте дві зірочки з обох боків: **у подарунок**."
+          - name: price
+            label: "Ціна"
+            type: string
+            description: "Наприклад: 650 грн або від 300 €."
+          - name: note
+            label: "Рядок під ціною"
+            type: text
+            description: "Бонус або умова."
+          - name: badge
+            label: "Плашка"
+            type: string
+            description: "Наприклад: −10% або +15 хв у подарунок. Порожньо — без плашки."
+          - name: until
+            label: "Акція діє до (включно)"
+            type: date
+            description: "Показується окремою плашкою. Після цієї дати вікно вимикається саме."
+          - name: linkText
+            label: "Напис на кнопці"
+            type: string
+          - name: link
+            label: "Куди веде"
+            type: select
+            options:
+              values:
+                - { value: "#booking", label: "Заявка на запис" }
+                - { value: "/services.html#dermatologist-consultation", label: "Консультація дерматолога" }
+                - { value: "/services.html#pediatric-dermatologist", label: "Консультація дерматолога для дітей" }
+                - { value: "/services.html#comprehensive-consultation", label: "Комплексна консультація" }
+                - { value: "/services.html#dermatoscopy-lesion-removal", label: "Дерматоскопія та видалення утворень шкіри" }
+                - { value: "/services.html#ear-piercing", label: "Проколювання вух" }
+                - { value: "/services.html#trichologist-consultation", label: "Консультація трихолога з трихоскопією" }
+                - { value: "/services.html#trichoscopy", label: "Трихоскопія" }
+                - { value: "/services.html#comprehensive-trichology-consultation", label: "Комплексна консультація" }
+                - { value: "/services.html#intralesional-injections", label: "Внутрішньовогнищеві ін’єкції" }
+                - { value: "/services.html#scalp-mesotherapy", label: "Мезотерапія і плазмотерапія шкіри голови" }
+                - { value: "/services.html#volnewmer", label: "RF-ліфтинг Volnewmer" }
+                - { value: "/services.html#yellow-laser", label: "Жовтий лазер Asclepion" }
+                - { value: "/services.html#microneedling-rf", label: "Мікроголковий RF-ліфтинг" }
+                - { value: "/services.html#co2-laser-resurfacing", label: "Шліфування CO2 Medicalazer" }
+                - { value: "/services.html#botulinum-therapy", label: "Ботулінотерапія" }
+                - { value: "/services.html#biorevitalization", label: "Біоревіталізація" }
+                - { value: "/services.html#lipolytics", label: "Ліполітики" }
+                - { value: "/services.html#plasma-therapy", label: "Плазмотерапія обличчя та DermaPen" }
+                - { value: "/services.html#blanching", label: "Бланшинг" }
+                - { value: "/services.html#lip-filler", label: "Контурна пластика губ" }
+                - { value: "/services.html#facial-contouring", label: "Скульптурне моделювання, ліфтинг, філери" }
+                - { value: "/services.html#cosmetologist-consultation", label: "Косметологічна консультація" }
+                - { value: "/services.html#aquapure", label: "Апаратна чистка AquaPure" }
+                - { value: "/services.html#facial-cleansing", label: "Чистка обличчя та спини" }
+                - { value: "/services.html#peels", label: "Доглядові процедури та пілінги" }
+                - { value: "/services.html#hair-treatment", label: "Терапія волосся" }
+                - { value: "/services.html#scalp-treatment", label: "Реабілітація шкіри голови" }
+                - { value: "/services.html#tokio-inkarami", label: "TOKIO INKARAMI" }
+                - { value: "/services.html#endosphere-therapy", label: "Ендосфера-терапія" }
+                - { value: "/services.html#pressotherapy", label: "Пресотерапія" }
+                - { value: "/services.html#laser-hair-removal", label: "Лазерна епіляція" }
+          - name: customLink
+            label: "Інше посилання"
+            type: string
+            description: "Повна адреса з https://. Якщо заповнено, «Куди веде» не враховується."
+          - name: service
+            label: "Процедура, яка сама додається в заявку"
+            type: select
+            options:
+              values:
+                - { value: "Консультація дерматолога", label: "Консультація дерматолога" }
+                - { value: "Консультація дерматолога для дітей", label: "Консультація дерматолога для дітей" }
+                - { value: "Комплексна консультація", label: "Комплексна консультація" }
+                - { value: "Дерматоскопія та видалення утворень шкіри", label: "Дерматоскопія та видалення утворень шкіри" }
+                - { value: "Проколювання вух", label: "Проколювання вух" }
+                - { value: "Консультація трихолога з трихоскопією", label: "Консультація трихолога з трихоскопією" }
+                - { value: "Трихоскопія", label: "Трихоскопія" }
+                - { value: "Комплексна консультація", label: "Комплексна консультація" }
+                - { value: "Внутрішньовогнищеві ін’єкції", label: "Внутрішньовогнищеві ін’єкції" }
+                - { value: "Мезотерапія і плазмотерапія шкіри голови", label: "Мезотерапія і плазмотерапія шкіри голови" }
+                - { value: "RF-ліфтинг Volnewmer", label: "RF-ліфтинг Volnewmer" }
+                - { value: "Жовтий лазер Asclepion", label: "Жовтий лазер Asclepion" }
+                - { value: "Мікроголковий RF-ліфтинг", label: "Мікроголковий RF-ліфтинг" }
+                - { value: "Шліфування CO2 Medicalazer", label: "Шліфування CO2 Medicalazer" }
+                - { value: "Ботулінотерапія", label: "Ботулінотерапія" }
+                - { value: "Біоревіталізація", label: "Біоревіталізація" }
+                - { value: "Ліполітики", label: "Ліполітики" }
+                - { value: "Плазмотерапія обличчя та DermaPen", label: "Плазмотерапія обличчя та DermaPen" }
+                - { value: "Бланшинг", label: "Бланшинг" }
+                - { value: "Контурна пластика губ", label: "Контурна пластика губ" }
+                - { value: "Скульптурне моделювання, ліфтинг, філери", label: "Скульптурне моделювання, ліфтинг, філери" }
+                - { value: "Косметологічна консультація", label: "Косметологічна консультація" }
+                - { value: "Апаратна чистка AquaPure", label: "Апаратна чистка AquaPure" }
+                - { value: "Чистка обличчя та спини", label: "Чистка обличчя та спини" }
+                - { value: "Доглядові процедури та пілінги", label: "Доглядові процедури та пілінги" }
+                - { value: "Терапія волосся", label: "Терапія волосся" }
+                - { value: "Реабілітація шкіри голови", label: "Реабілітація шкіри голови" }
+                - { value: "TOKIO INKARAMI", label: "TOKIO INKARAMI" }
+                - { value: "Ендосфера-терапія", label: "Ендосфера-терапія" }
+                - { value: "Пресотерапія", label: "Пресотерапія" }
+                - { value: "Лазерна епіляція", label: "Лазерна епіляція" }
+      - name: banner
+        label: "Смужка над меню"
+        type: object
+        fields:
+          - name: enabled
+            label: "Показувати смужку"
+            type: boolean
+          - name: lead
+            label: "Жирні слова на початку"
+            type: string
+          - name: text
+            label: "Текст"
+            type: string
+            description: "Коротко: на телефоні вміщається два рядки."
+          - name: linkText
+            label: "Напис посилання"
+            type: string
+          - name: link
+            label: "Куди веде"
+            type: select
+            options:
+              values:
+                - { value: "#booking", label: "Заявка на запис" }
+                - { value: "/services.html#dermatologist-consultation", label: "Консультація дерматолога" }
+                - { value: "/services.html#pediatric-dermatologist", label: "Консультація дерматолога для дітей" }
+                - { value: "/services.html#comprehensive-consultation", label: "Комплексна консультація" }
+                - { value: "/services.html#dermatoscopy-lesion-removal", label: "Дерматоскопія та видалення утворень шкіри" }
+                - { value: "/services.html#ear-piercing", label: "Проколювання вух" }
+                - { value: "/services.html#trichologist-consultation", label: "Консультація трихолога з трихоскопією" }
+                - { value: "/services.html#trichoscopy", label: "Трихоскопія" }
+                - { value: "/services.html#comprehensive-trichology-consultation", label: "Комплексна консультація" }
+                - { value: "/services.html#intralesional-injections", label: "Внутрішньовогнищеві ін’єкції" }
+                - { value: "/services.html#scalp-mesotherapy", label: "Мезотерапія і плазмотерапія шкіри голови" }
+                - { value: "/services.html#volnewmer", label: "RF-ліфтинг Volnewmer" }
+                - { value: "/services.html#yellow-laser", label: "Жовтий лазер Asclepion" }
+                - { value: "/services.html#microneedling-rf", label: "Мікроголковий RF-ліфтинг" }
+                - { value: "/services.html#co2-laser-resurfacing", label: "Шліфування CO2 Medicalazer" }
+                - { value: "/services.html#botulinum-therapy", label: "Ботулінотерапія" }
+                - { value: "/services.html#biorevitalization", label: "Біоревіталізація" }
+                - { value: "/services.html#lipolytics", label: "Ліполітики" }
+                - { value: "/services.html#plasma-therapy", label: "Плазмотерапія обличчя та DermaPen" }
+                - { value: "/services.html#blanching", label: "Бланшинг" }
+                - { value: "/services.html#lip-filler", label: "Контурна пластика губ" }
+                - { value: "/services.html#facial-contouring", label: "Скульптурне моделювання, ліфтинг, філери" }
+                - { value: "/services.html#cosmetologist-consultation", label: "Косметологічна консультація" }
+                - { value: "/services.html#aquapure", label: "Апаратна чистка AquaPure" }
+                - { value: "/services.html#facial-cleansing", label: "Чистка обличчя та спини" }
+                - { value: "/services.html#peels", label: "Доглядові процедури та пілінги" }
+                - { value: "/services.html#hair-treatment", label: "Терапія волосся" }
+                - { value: "/services.html#scalp-treatment", label: "Реабілітація шкіри голови" }
+                - { value: "/services.html#tokio-inkarami", label: "TOKIO INKARAMI" }
+                - { value: "/services.html#endosphere-therapy", label: "Ендосфера-терапія" }
+                - { value: "/services.html#pressotherapy", label: "Пресотерапія" }
+                - { value: "/services.html#laser-hair-removal", label: "Лазерна епіляція" }
+          - name: customLink
+            label: "Інше посилання"
+            type: string
+            description: "Повна адреса з https://. Якщо заповнено, «Куди веде» не враховується."
+          - name: until
+            label: "Показувати до (включно)"
+            type: date

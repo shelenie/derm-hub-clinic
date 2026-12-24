@@ -2631,8 +2631,7 @@ window.PRICES = [
    {
     "ph": "img/cta-hair.webp",
     "who": [
-     "oksana",
-     "tanya"
+     "oksana"
     ],
     "groups": [
      {
@@ -2764,8 +2763,7 @@ window.PRICES = [
    {
     "ph": "img/tricho-scope.webp",
     "who": [
-     "oksana",
-     "tanya"
+     "oksana"
     ],
     "groups": [
      {

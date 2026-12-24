@@ -196,7 +196,7 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
     b.addEventListener('click', () => {
       const list = q.list || ab.list, src = q.photo || (im ? im.getAttribute('src') : ab.photo), pos = q.photo ? q.pos : im ? im.style.objectPosition : ab.pos;
       const at = pos ? ` style="object-position:${pos}"` : '';
-      openModal(`<div class="eq-g">${q.video ? `<video class="eq-ph" src="${q.video}" poster="${src}" autoplay muted loop playsinline controls></video>` : `<img class="eq-ph" src="${src}" alt=""${at}>`}<div class="eq-t"><h3>${esc(q.title || name)}</h3>` +
+      openModal(`<div class="eq-g">${q.video ? `<video class="eq-ph" src="${q.video}" poster="${src}" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>` : `<img class="eq-ph" src="${src}" alt=""${at}>`}<div class="eq-t"><h3>${esc(q.title || name)}</h3>` +
         q.parts.map(([h, t]) => `<h4>${esc(h)}</h4><p>${esc(t)}</p>`).join('') +
         (list ? `<h4>${esc(q.listTitle || 'Для чого')}</h4><ul class="d-list">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
         '<h4>Ціни</h4>' + q.svc.map(s => { const c = find(s).c; return `<button type="button" class="eq-row" data-price="${esc(s)}"><span>${esc(s)}</span><b>${FROM} ${fmt(c.first || span(c).lo)}&nbsp;${c.cur || CUR}</b><small class="eq-all">усі ціни</small><i class="arw" aria-hidden="true"></i></button>`; }).join('') +
@@ -286,11 +286,14 @@ const PEOPLE = { tanya: 'Заєнц Тетяна', nastya: 'Тарабан Ан�
   oksana: 'Оксана', lida: 'Ліда', alina: 'Аліна' };
 const DOCTORS = ['tanya', 'nastya'];
 const OTHER = 'Ще не знаю, потрібна порада лікаря';
+const GIFT = 'Подарунковий сертифікат', GIFT_SUMS = [2000, 3000, 4000, 5000, 10000], GIFT_KINDS = ['Електронний', 'Паперовий'];
 const pick = document.getElementById('pick'), pickBtn = pick.querySelector('.dd-btn'), pickList = document.getElementById('pickList'), picked = document.getElementById('picked');
-const whoOf = {}; PRICES.forEach(t => t.cards.forEach(c => whoOf[c.title] = c.who || DOCTORS)); whoOf[OTHER] = [];
+const whoOf = {}; PRICES.forEach(t => t.cards.forEach(c => whoOf[c.title] = c.who || DOCTORS)); whoOf[OTHER] = []; whoOf[GIFT] = [];
+// кого підкаже адміністратор, коли в процедури ніхто не вказаний (who порожній): у трихореабілітації й на «Естетиці тіла» спеціаліста, решта — лікаря
+const BY_SPEC = new Set(PRICES.filter(t => t.tab === 'Трихореабілітація' || t.tab === 'Естетика тіла').flatMap(t => t.cards.map(c => c.title)));
 let prefer = '';   // лікар, до якого натиснули «+» у картці
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-[['', [OTHER]], ...PRICES.map(t => [t.tab, t.cards.map(c => c.title)])].forEach(([tab, titles]) => {
+[['', [OTHER, GIFT]], ...PRICES.map(t => [t.tab, t.cards.map(c => c.title)])].forEach(([tab, titles]) => {
   if (tab) pickList.append(el('p', 'dd-h', tab));
   titles.filter(v => !pickList.querySelector('input[value="' + v.replace(/"/g, '') + '"]')).forEach(v => { const l = el('label', 'dd-opt'), i = el('input'); i.type = 'checkbox'; i.value = v; l.append(i, el('span', '', v)); pickList.append(l); });
 });
@@ -300,19 +303,42 @@ const pickOpen = on => { pick.classList.toggle('open', on); pickBtn.setAttribute
 pickBtn.onclick = () => pickOpen(!pick.classList.contains('open'));
 pickDone.onclick = () => { pickOpen(false); pickBtn.focus(); };
 pick.onkeydown = e => { if (e.key === 'Escape') { pickOpen(false); pickBtn.focus(); } };
+// подарунковий сертифікат: один вибір на двох — секція #gift і рядок у заявці показують те саме
+const gift = { sum: 3000, kind: GIFT_KINDS[0] }, giftSec = document.getElementById('gift');
+const uah = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0грн';
+const setGift = o => {
+  Object.assign(gift, o);
+  if (giftSec) {
+    giftSec.querySelectorAll('[name=giftSum]').forEach(i => { i.checked = +i.value === gift.sum; });
+    giftSec.querySelectorAll('[name=giftKind]').forEach(i => { i.checked = i.value === gift.kind; });
+    const out = document.getElementById('giftSum'), t = uah(gift.sum);
+    if (out.textContent !== t) { out.textContent = t; if (out.animate) out.animate([{ opacity: 0 }, { opacity: 1 }], 350); }
+  }
+  picked.querySelectorAll('.picked-gift select').forEach(x => { const v = String(gift[x.dataset.k]); if (x.value !== v) { x.value = v; x.dispatchEvent(new Event('change')); } });
+};
+if (giftSec) giftSec.addEventListener('change', e => setGift(e.target.name === 'giftSum' ? { sum: +e.target.value } : { kind: e.target.value }));
 const pickText = () => {
-  const n = picked.children.length;
-  pickBtn.firstChild.textContent = n ? 'Додати ще' : 'Оберіть процедури';
+  const n = [...picked.children].filter(x => x.dataset.v !== GIFT).length;   // сертифікат не процедура: лікаря й кількість візитів не стосується
+  pickBtn.firstChild.textContent = picked.children.length ? 'Додати ще' : 'Оберіть зі списку';
   // лікар, обраний через «+» у картці: видно в полі «Спеціаліст», прибирається хрестиком
   const sp = document.querySelector('#specHint .spec-p'); sp.replaceChildren(); sp.classList.toggle('on', !!prefer);
   if (prefer) { const x = el('button', 'picked-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Прибрати лікаря: ' + PEOPLE[prefer]); x.onclick = () => { prefer = ''; pickText(); }; sp.append(el('span', '', PEOPLE[prefer]), x); }
   else sp.textContent = 'Спершу оберіть процедуру';
   // обрано лікаря — у списку лише ті процедури, які він проводить (і «Ще не знаю»); заголовки груп без процедур ховаємо
-  boxes.forEach(b => { b.closest('.dd-opt').hidden = !!prefer && b.value !== OTHER && !whoOf[b.value].includes(prefer); });
-  pickList.querySelectorAll('.dd-h').forEach(h => { let n = h.nextElementSibling, any = false; while (n && n.classList.contains('dd-opt')) { if (!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
+  boxes.forEach(b => { b.closest('.dd-opt').hidden = !!prefer && b.value !== OTHER && b.value !== GIFT && !whoOf[b.value].includes(prefer); });
+  pickList.querySelectorAll('.dd-h:not(.dd-h-sale)').forEach(h => { let n = h.nextElementSibling, any = false; while (n && n.classList.contains('dd-opt')) { if (!n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
   document.getElementById('visitMode').hidden = n < 2;
-  document.getElementById('specHint').hidden = n > 0;
+  document.getElementById('specHint').hidden = picked.children.length > 0;
+  syncOffers();
 };
+// пункти групи «Акції»: позначений той, що стоїть у заявці; обрано лікаря — лише його процедури
+function syncOffers() {
+  pickList.querySelectorAll('input[data-offer]').forEach(i => {
+    i.checked = [...picked.children].some(li => li.dataset.v === i.dataset.offer && li.dataset.sale === i.dataset.sale);
+    i.closest('.dd-opt').hidden = !!prefer && !whoOf[i.dataset.offer].includes(prefer);
+  });
+  const h = pickList.querySelector('.dd-h-sale'); if (h) h.hidden = ![...pickList.querySelectorAll('input[data-offer]')].some(i => !i.closest('.dd-opt').hidden);
+}
 const setPick = (v, on) => {
   const box = boxes.find(b => b.value === v); if (!box) return;
   box.checked = on;
@@ -321,23 +347,47 @@ const setPick = (v, on) => {
   else if (!row) {
     const li = el('li'), x = el('button', 'picked-x', '×'); li.dataset.v = v; x.type = 'button'; x.setAttribute('aria-label', 'Прибрати: ' + v); x.onclick = () => setPick(v, false);
     li.append(el('b', '', v));
-    if (whoOf[v].length) {
+    if (v === GIFT) {
+      const w = el('div', 'picked-gift');
+      [['sum', 'Номінал', GIFT_SUMS.map(n => [uah(n), n])], ['kind', 'Формат', GIFT_KINDS.map(k => [k, k])]].forEach(([key, label, opts]) => {
+        const s = el('select'); s.dataset.k = key; s.setAttribute('aria-label', label + ' сертифіката'); opts.forEach(([t, x]) => s.add(new Option(t, x))); s.value = gift[key];
+        w.append(s); makeDD(s); s.addEventListener('change', () => { const x = key === 'sum' ? +s.value : s.value; if (gift[key] !== x) setGift({ [key]: x }); });
+      });
+      li.className = 'is-gift'; li.append(w);
+    } else if (whoOf[v].length) {
       const s = el('select'); s.setAttribute('aria-label', 'Спеціаліст: ' + v);
       s.add(new Option('Порадить адміністратор', ''));
       whoOf[v].forEach(p => s.add(new Option(PEOPLE[p], p)));
       if (whoOf[v].includes(prefer)) s.value = prefer;
       li.append(s); makeDD(s);
-    } else li.append(el('span', 'picked-n', 'Лікаря підкаже адміністратор'));
+    } else li.append(el('span', 'picked-n', (BY_SPEC.has(v) ? 'Спеціаліста' : 'Лікаря') + ' підкаже адміністратор'));
     li.append(x); picked.append(li);
   }
   pickText();
 };
-pickList.onchange = e => setPick(e.target.value, e.target.checked);
+pickList.onchange = e => {
+  const i = e.target, svc = i.dataset.offer;
+  if (!svc) return setPick(i.value, i.checked);
+  const on = i.checked; setPick(svc, on); if (on) markSale(svc, i.dataset.sale, i.dataset.saleShort);
+};
+// запис саме на акцію: позначка в рядку заявки; прибрали процедуру — зникла й акція
+const markSale = (v, full, short) => {
+  const li = [...picked.children].find(r => r.dataset.v === v); if (!li) return;
+  li.dataset.sale = full;
+  const b = li.querySelector('b'); b.querySelector('.picked-sale')?.remove(); b.append(el('small', 'picked-sale', 'Акція: ' + short));
+  syncOffers();
+};
+// що саме за акцією — одним рядком з content/promo.json
+const saleData = d => { const t = v => String(v || '').replace(/\*\*/g, '').trim(), join = a => a.map(t).filter(Boolean).join(', ');
+  return { sale: join([d.text, d.price, d.note, d.badge]), saleShort: join([d.text, d.price]) }; };
+// «Часті питання»: клік будь-де поза відкритим питанням згортає його
+document.addEventListener('click', e => { document.querySelectorAll('.d-qa details[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
 // «+» на послузі чи лікарі → одразу у форму
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-svc]'), d = e.target.closest('[data-doc]');
   if (s) setPick(s.dataset.svc, true);
-  if (d) { prefer = Object.keys(PEOPLE).find(k => PEOPLE[k] === d.dataset.doc) || ''; if (prefer) [...picked.children].forEach(li => { if (li.dataset.v !== OTHER && !whoOf[li.dataset.v].includes(prefer)) setPick(li.dataset.v, false); }); pickText(); }
+  if (s && s.dataset.sale) markSale(s.dataset.svc, s.dataset.sale, s.dataset.saleShort);
+  if (d) { prefer = Object.keys(PEOPLE).find(k => PEOPLE[k] === d.dataset.doc) || ''; if (prefer) [...picked.children].forEach(li => { if (li.dataset.v !== OTHER && li.dataset.v !== GIFT && !whoOf[li.dataset.v].includes(prefer)) setPick(li.dataset.v, false); }); pickText(); }
 });
 // один візит / різні дні
 const setOn = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-checked', on); };
@@ -346,30 +396,59 @@ modes.forEach(b => b.onclick = () => modes.forEach(x => setOn(x, x === b)));
 form.onsubmit = e => {
   e.preventDefault();
   const err = form.querySelector('.form-err');
-  const bad = !picked.children.length ? [pickBtn, 'Оберіть процедуру або «Ще не знаю»']
+  const bad = !picked.children.length ? [pickBtn, 'Оберіть процедуру, сертифікат або «Ще не знаю»']
     : form.phone.value.replace(/\D/g, '').length < 10 ? [form.phone, 'Вкажіть номер телефону']
     : !form.consent.checked ? [form.consent, 'Потрібна згода на обробку даних'] : null;
-  err.hidden = !bad; if (bad) { err.textContent = bad[1]; bad[0].focus(); return; }
+  clearErr(err);
+  if (bad) { showErr(err, bad[0], bad[1]); bad[0].focus(); return; }
   send(err);
 };
+// підказка стоїть одразу під полем, якого бракує, і зникає, щойно людина щось виправила
+const showErr = (err, field, text) => {
+  const host = field && field.closest('.agree, .field');
+  if (host) { host.append(err); field.setAttribute('aria-invalid', 'true'); } else form.querySelector('[type=submit]').before(err);
+  err.textContent = text; err.hidden = false;
+};
+const clearErr = err => { err.hidden = true; form.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid')); };
+const dropErr = () => { const err = form.querySelector('.form-err'); if (err && !err.hidden) clearErr(err); };
+form.addEventListener('input', dropErr); form.addEventListener('change', dropErr);
+new MutationObserver(dropErr).observe(document.getElementById('picked'), { childList: true });
 // заявка → Google Таблиця + Telegram через Apps Script (tools/apps-script-booking.gs). Поки адреса порожня — демо.
-const BOOKING_URL = '';
+const BOOKING_URL = 'https://script.google.com/macros/s/AKfycbzv2zbvZ57WCnq7g_lOZwvU7sY3F6dbLbIs4bhbd94wFUVxE3C3Wd7mG68UHvG7kS6RQw/exec';
+// після відправки: замість полів — «Дякуємо», а за кілька секунд повертається чиста форма
+function showDone(label) {
+  const box = el('div', 'form-done'), mark = el('span', 'fd-mark'); box.setAttribute('role', 'status'); box.tabIndex = -1;
+  mark.setAttribute('aria-hidden', 'true'); mark.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  box.append(mark); form.append(box); form.classList.add('sent');
+  setTimeout(() => box.append(el('p', 'fd-h', 'Дякуємо'), el('p', 'fd-s', 'Заявку надіслано')), 60);   // текст зʼявляється вже в живій зоні: його озвучить читач екрана
+  box.focus({ preventScroll: true }); mark.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  setTimeout(() => {
+    [...picked.children].forEach(li => setPick(li.dataset.v, false));
+    form.reset(); prefer = ''; setGift({ sum: 3000, kind: GIFT_KINDS[0] }); if (modes[0]) modes[0].click(); pickText();
+    const btn = form.querySelector('[type=submit]'); btn.disabled = false; label.textContent = 'Надіслати заявку';
+    form.classList.remove('sent'); box.remove();
+  }, 6000);
+}
 async function send(err) {
   const btn = form.querySelector('[type=submit]'), label = btn.querySelector('.bt');
   if (!BOOKING_URL) { label.textContent = 'Заявку надіслано ✓ (демо)'; return; }
+  const procs = [...picked.children].filter(li => li.dataset.v !== GIFT);
   const data = new URLSearchParams({
     name: form.elements.name.value.trim(), phone: form.phone.value.trim(),
-    procedures: [...picked.children].map(li => { const s = li.querySelector('select'); return li.dataset.v + (s && s.value ? ' (' + PEOPLE[s.value] + ')' : ''); }).join('; '),
-    visit: picked.children.length > 1 ? document.querySelector('#visitMode .slot.on').textContent : ''
+    procedures: procs.map(li => li.dataset.v).join('\n'),
+    doctors: procs.some(li => li.querySelector('select')?.value) ? procs.map(li => PEOPLE[li.querySelector('select')?.value] || '—').join('\n') : '',   // рядок у рядок із процедурами
+    sale: procs.filter(li => li.dataset.sale).map(li => li.dataset.v + ': ' + li.dataset.sale).join('\n'),
+    visit: procs.length > 1 ? document.querySelector('#visitMode .slot.on').textContent : '',
+    gift: picked.children.length > procs.length ? uah(gift.sum) + ', ' + gift.kind.toLowerCase() : ''
   });
   btn.disabled = true; label.textContent = 'Надсилаємо…';
   try {
     const r = await (await fetch(BOOKING_URL, { method: 'POST', body: data })).json();
     if (!r.ok) throw new Error();
-    label.textContent = 'Заявку надіслано ✓';
+    showDone(label);
   } catch (e) {
     btn.disabled = false; label.textContent = 'Надіслати заявку';
-    err.textContent = 'Не вдалося надіслати. Зателефонуйте нам: +380 68 606 52 69'; err.hidden = false;
+    showErr(err, null, 'Не вдалося надіслати. Зателефонуйте нам: +380 68 606 52 69');
   }
 }
 
@@ -419,6 +498,7 @@ if (isSeq) { if (calm) setTimeout(() => { zoneReady = true; }, 1600); } else set
 
 // поява секцій
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.gift-t, .gift-v, .gift-i, h1.h-l, .sp-dh, .sp-hh').forEach(el => el.classList.add('reveal'));   // ті самі плавні появи, що й в інших заголовків
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // мобільне меню
@@ -577,6 +657,142 @@ const PIXEL_ID = '';      // Meta Pixel, лише цифри
   if (COOKIE_BANNER) document.querySelectorAll('[data-cookies]').forEach(a => { a.hidden = false; a.onclick = e => { e.preventDefault(); bar.hidden = false; }; });
   if (!COOKIE_BANNER || read() === 'yes') load();
   if ((COOKIE_BANNER && !read()) || /[?&]cookies\b/.test(location.search)) bar.hidden = false;
+})();
+
+// відео: без «Зберегти відео як…» у контекстному меню
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('video,.reel,.offer-m')) e.preventDefault(); });
+
+// банер над меню: вміст у content/promo.json. ?promo показує його, навіть якщо вимкнений чи закритий (для перегляду)
+const PROMO = fetch('/content/promo.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
+const PROMO_URL = /^(https:\/\/|\/(?!\/)|#)/, PROMO_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+const say = v => String(v || '').trim(), kyivToday = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Kyiv' });
+const promoDate = u => `Діє до ${u.slice(8, 10)}.${u.slice(5, 7)}`;
+// чинні акції (content/promo.json → offers) — окрема група в списку форми, перед напрямками
+PROMO.then(({ offers }) => {
+  const live = (offers || []).filter(d => d && d.enabled !== false && say(d.price) && !(say(d.until) && kyivToday() > say(d.until).slice(0, 10)) && whoOf[say(d.service)]);
+  if (!live.length) return;
+  pickList.querySelector('.dd-h').before(el('p', 'dd-h dd-h-sale', 'Акції'), ...live.map(d => {
+    const l = el('label', 'dd-opt'), i = el('input'), s = saleData(d); i.type = 'checkbox'; i.dataset.offer = say(d.service); Object.assign(i.dataset, s);
+    l.append(i, el('span', '', say(d.service) + ': ' + s.saleShort)); return l;
+  }));
+  syncOffers();
+});
+const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
+(async () => {
+  const d = (await PROMO).banner; if (!d) return;
+  const root = document.documentElement, force = QS.has('promo');
+  const lead = say(d.lead), text = say(d.text), linkText = say(d.linkText), until = say(d.until).slice(0, 10), url = say(d.customLink) || say(d.link);
+  const today = kyivToday(), key = [lead, text, linkText, url].join('|');   // дата «до» включно, за київським часом
+  let closed = ''; try { closed = localStorage.getItem('dh-promo'); } catch {}
+  if (!(lead || text) || !force && (!d.enabled || until && today > until || closed === key)) return;
+  const bar = document.createElement('aside'), p = document.createElement('p'); bar.className = 'promo'; bar.setAttribute('aria-label', 'Пропозиція');
+  if (lead) { const b = document.createElement('b'); b.textContent = lead; p.append(b, ' '); }
+  p.append(text, ' ');
+  if (linkText && PROMO_URL.test(url)) { const a = promoLink(document.createElement('a'), url); a.textContent = linkText; p.append(a); }
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'promo-x'; x.setAttribute('aria-label', 'Закрити пропозицію');
+  x.innerHTML = PROMO_X;
+  bar.append(p, x); (document.getElementById('top') || document.body).prepend(bar);
+  let h = 0; const top = () => { const pin = h > 0 && getComputedStyle(bar).position === 'sticky'; root.classList.toggle('promo-pin', pin); root.classList.toggle('promo-top', !pin && scrollY < h); if (pin) root.style.setProperty('--promo-b', Math.max(0, bar.getBoundingClientRect().bottom) + 'px'); };
+  const size = () => { const n = bar.offsetHeight; if (n === h) return; h = n; root.style.setProperty('--promo', h + 'px'); root.classList.toggle('has-promo', h > 0); top(); dispatchEvent(new Event('resize')); };
+  size(); const ro = new ResizeObserver(size); ro.observe(bar); addEventListener('scroll', top, { passive: true });
+  x.onclick = () => { try { localStorage.setItem('dh-promo', key); } catch {} ro.disconnect(); bar.style.display = 'none'; size(); bar.remove(); };
+})();
+
+// спливаюче вікно: content/promo.json, розділ popup (редагується в Pages CMS, поля — у .pages.yml). media — фото або відео будь-якого формату, нічого не обрізаємо.
+// layout: media-left | media-right | media-top | media-bottom — медіа й текст із кнопкою; media — лише медіа, воно саме є кнопкою; text — лише текст; auto — горизонтальне зверху, решта зліва.
+// перегляд: ?popup; на localhost ще &layout=…, &media=/img/файл, &badge=−10% — приміряти інший варіант
+(async () => {
+  const d = (await PROMO).popup; if (!d) return;
+  const force = QS.has('popup'); if (!force && !/^\/(index(\.html)?)?$/.test(location.pathname)) return;   // вікно лише на головній
+  const test = k => location.hostname === 'localhost' && QS.get(k) || '';
+  const [src, service, title, text, price, note, badge, linkText] = [test('media') || d.media, d.service, d.title, d.text, d.price, d.note, test('badge') || d.badge, d.linkText].map(say);
+  let layout = test('layout') || say(d.layout) || 'auto'; if (layout === 'media' && !src) layout = 'text';
+  const until = say(d.until).slice(0, 10), url = say(d.customLink) || say(d.link), key = [layout, src, title, text, price, note, badge, url].join('|');
+  let seen = {}; try { seen = JSON.parse(localStorage.getItem('dh-popup')) || {}; } catch {}
+  if (layout === 'media' ? !src : !(title || text || price)) return;
+  if (!force && (!d.enabled || until && kyivToday() > until || seen.key === key && Date.now() - seen.at < 7 * 864e5)) return;   // закрив — тиждень не турбуємо; нова пропозиція показується одразу
+  const mk = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
+  const rich = (c, x) => { const p = mk('p', c); x.split('**').forEach((s, i) => p.append(i % 2 ? mk('b', '', s) : s)); return p; };   // **слова** — жирним
+  const box = mk('dialog', 'offer'), x = mk('button', 'pol-x'); x.type = 'button'; x.setAttribute('aria-label', 'Закрити'); x.innerHTML = PROMO_X;
+  box.tabIndex = -1; box.setAttribute('aria-label', [title, price].filter(Boolean).join(', ') || 'Пропозиція');
+  const link = PROMO_URL.test(url), book = a => { if (service && url === '#booking') { a.dataset.svc = service; if (say(d.price)) Object.assign(a.dataset, saleData(d)); } return a; };   // service — процедура одразу стає в заявку
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, isVid = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(src), solo = layout === 'media';
+  let med = null, wrap = null;
+  if (src && layout !== 'text') {
+    med = mk(isVid ? 'video' : 'img'); wrap = link ? book(promoLink(mk('a', 'offer-m'), url)) : mk('div', 'offer-m');
+    if (link && solo) wrap.setAttribute('aria-label', [title, linkText || 'Записатися'].filter(Boolean).join('. '));
+    else if (link) { wrap.tabIndex = -1; wrap.setAttribute('aria-hidden', 'true'); }
+    if (isVid) { med.muted = med.playsInline = true; med.preload = 'auto'; med.onended = () => setTimeout(() => { if (box.open) med.play().catch(() => {}); }, 3000); }   // останній кадр стоїть 3 с, щоб дочитати
+    else med.alt = '';
+    wrap.append(med); box.append(wrap);
+  }
+  if (!solo) {
+    const t = mk('div', 'offer-t'), tags = mk('div', 'offer-tags');
+    if (badge) tags.append(mk('span', 'offer-b', badge));
+    if (until) t.append(mk('p', 'eyebrow', promoDate(until)));
+    if (title) t.append(mk('h2', '', title));
+    if (text) t.append(rich('offer-d', text));
+    if (price) t.append(mk('p', 'offer-c', price));
+    if (note) t.append(rich('offer-n', note));
+    const foot = mk('div', 'offer-go');   // низ вікна: плашки й кнопка
+    if (tags.children.length) foot.append(tags);
+    if (link && linkText) { const a = book(promoLink(mk('a', 'btn btn-red btn-arrow', linkText), url)), i = mk('i', 'arw'); i.setAttribute('aria-hidden', 'true'); a.append(i); foot.append(a); }
+    if (foot.children.length) t.append(foot);
+    box.append(t);
+  }
+  box.append(x); document.body.append(box);
+  const place = r => { const l = layout === 'auto' ? (r > 1.25 ? 'media-top' : 'media-left') : layout; box.classList.add('is-' + (med ? l : 'text')); };
+  x.onclick = () => box.close();
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('a')) box.close(); });
+  // за атрибутом open, а не за подією close: подія може запізнитися, і закриття не запам'ятається
+  new MutationObserver(() => { if (box.open) return; document.documentElement.classList.remove('modal-open'); try { localStorage.setItem('dh-popup', JSON.stringify({ key, at: Date.now() })); } catch {} box.remove(); }).observe(box, { attributes: true, attributeFilter: ['open'] });
+  // не перебиваємо: чекаємо, якщо відкрите інше вікно чи меню або людина вже біля заявки
+  const busy = () => { const b = document.getElementById('booking'), r = b && b.getBoundingClientRect(); return document.hidden || document.querySelector('dialog[open],.head.open') || r && r.top < innerHeight * .8 && r.bottom > 0; };
+  const show = () => {
+    if (busy()) return setTimeout(show, 3000);
+    box.showModal(); box.focus(); document.documentElement.classList.add('modal-open');   // фокус на саме вікно, щоб браузер не обводив фото чи кнопку лінією
+    if (!isVid || !med) return;
+    if (calm) { med.currentTime = Math.max(0, med.duration - .1) || 0; return; }
+    med.play().catch(() => {});
+    // є звук — показуємо одну кнопку, щоб його ввімкнути
+    med.addEventListener('timeupdate', function chk() {
+      if (med.currentTime < .4) return; med.removeEventListener('timeupdate', chk);
+      if (!(med.webkitAudioDecodedByteCount || med.mozHasAudio || med.audioTracks && med.audioTracks.length)) return;
+      const m = mk('button', 'offer-v'); m.type = 'button'; const say2 = () => { m.textContent = med.muted ? 'Увімкнути звук' : 'Вимкнути звук'; }; say2();
+      m.onclick = () => { med.muted = !med.muted; say2(); }; box.append(m);
+    });
+  };
+  // медіа вантажимо не одразу, щоб не гальмувати сторінку; не завантажилось — лишається вікно з текстом
+  setTimeout(async () => {
+    let r = 1;
+    if (med) try {
+      await new Promise((ok, no) => { med[isVid ? 'onloadedmetadata' : 'onload'] = ok; med.onerror = no; med.src = src; });
+      r = (med.videoWidth || med.naturalWidth) / (med.videoHeight || med.naturalHeight); if (!r) throw 0;
+      box.style.setProperty('--r', r.toFixed(4));
+    } catch { if (solo) return box.remove(); wrap.remove(); med = null; }
+    place(r);
+    setTimeout(show, force ? 100 : 3000);
+  }, force ? 100 : 4000);
+})();
+
+// відеовідгуки: короткий уривок без звуку крутиться, лише поки плитка на екрані; клік відкриває повне відео з початку
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData) || !window.IntersectionObserver) return;
+  const seen = new Set(), modal = document.getElementById('reel');
+  const sync = v => { if (seen.has(v) && !(modal && modal.open)) v.play().catch(() => {}); else v.pause(); };
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    const v = x.target.querySelector(':scope > video');
+    if (x.isIntersecting) { if (!v.src) v.src = v.dataset.src; seen.add(v); } else seen.delete(v);
+    sync(v);
+  }), { threshold: .5 });
+  document.querySelectorAll('.rw-v [data-reel*="img/rv-"]').forEach(b => {
+    const tile = b.closest('.rw-v'), img = tile.querySelector('img'), v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+    v.dataset.src = b.dataset.reel.replace(/\.mp4.*$/, '-prev.mp4?v=2'); v.style.objectPosition = img.style.objectPosition;
+    v.onplaying = () => v.classList.add('on');
+    img.after(v); io.observe(tile);
+  });
+  if (modal) new MutationObserver(() => seen.forEach(sync)).observe(modal, { attributes: true, attributeFilter: ['open'] });
 })();
 
 // хіро на скролі: поки прокручується розпірка, кадри відео перемотуються, точки йдуть за обличчям
@@ -762,7 +978,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const par = () => {
     queued = false;
     const H = innerHeight;
-    if (book) { const r = book.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) book.style.setProperty('--py', (cl((r.top + r.height / 2 - H / 2) / H, -1.2, 1.2) * -150).toFixed(1) + 'px'); }
+    if (book) { const r = book.getBoundingClientRect(); if (r.bottom > -100 && r.top < H + 100) book.style.setProperty('--py', (cl(r.top / H, -1.2, 1.2) * -150).toFixed(1) + 'px'); }
     if (big) { const r = big.getBoundingClientRect(), top0 = r.top - (big._by || 0) * r.height / 100; const hv = r.height + Math.min(0, parseFloat(getComputedStyle(big).marginBottom) || 0), k = cl((H - top0) / (hv * 0.95), 0, 1); big._by = (1 - k) * 55; big.style.setProperty('--by', big._by.toFixed(1) + '%'); }   // hv — видима висота: низ рядка ховається під край футера
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(par); } };

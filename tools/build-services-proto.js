@@ -268,6 +268,9 @@ const PR = DIRS.map((d, i) => ({ id: META[i][0], cta: { shape: 'inj' }[META[i][0
     about: { text: c.text, title: c.title2 || 'З чим допомагає', list: c.list, foot: c.foot, steps: c.steps, result: c.result, afterTitle: c.after2, after: c.after, no: c.no, qa: c.qa, gal: galOf(c.slug, c.title, ab || {}, o.ph, META[i][1]) } };
 }) }));
 const cards = PR.flatMap(d => d.cards);
+// кабінет трихореабілітації й тіло — спеціалісти, усе інше — лікарі (рішення Олени, 24.12.2026)
+const SPEC = ['oksana', 'lida', 'alina'];
+for (const d of PR) if (d.tab === 'Трихореабілітація' || d.tab === 'Естетика тіла') for (const c of d.cards) c.who = (c.who || []).filter(k => SPEC.includes(k));
 // описи й ціни від Інни поверх старих
 for (const [slug, n] of Object.entries(require('./services-inna.js'))) {
   const c = cards.find(x => x.slug === slug); if (!c) throw 'services-inna: ' + slug;

@@ -151,7 +151,7 @@ html .sp-nav .tabs-nav .rbtn{width:var(--ib-s);height:var(--ib-s)}
   .sp-note{display:block;margin-top:var(--sp-2xl);padding:var(--sp-l)}.sp-note :is(h3,p){padding:0}.sp-note p{margin-top:var(--sp-s)}
 }
 /* заявка стає врівень із верхом екрана */
-.sp #booking{scroll-margin-top:calc(var(--sp-4xl)*-1)}
+.sp #booking{scroll-margin-top:0}
 /* ПРОБА 19.12: курсив лише на першому екрані й у заявці. Відкат: ITALIC = 'all' у tools/build-services-proto.js */
 html[data-it="few"] body :is(h1,h2,.h-l,.h-m) .it:not(.hero-glass *,.booking *,.sp-top *){font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;color:inherit!important}
 /* вікно: нижня панель стоїть поза прокруткою, тому завжди на одній висоті */
@@ -307,3 +307,21 @@ html[data-it="few"] body :is(h1,h2,.h-l,.h-m) .it:not(.hero-glass *,.booking *,.
 .sp-modal .d-more>p{max-width:680px}
 .sp-modal .d-more h5{margin:var(--sp-l) 0 var(--sp-xs);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:var(--fw-medium)}
 .sp-modal .d-more .d-list{margin-bottom:var(--sp-3xl)}
+/* акція: позначка в правому верхньому куті картки; заголовок обтікає її лише в першому рядку */
+.sp-sale{position:absolute;top:var(--sp-m);right:var(--sp-m);padding:3px 10px;border-radius:var(--r-pill);background:var(--red);color:var(--white);font-size:12px;line-height:1.4;transition:background .25s ease .14s,color .25s ease .14s}
+.sp-c.has-sale h3{hyphens:auto;overflow-wrap:break-word}
+.sp-c.has-sale h3::before{content:"";float:right;width:56px;height:1.2em}
+@media (hover:hover){.sp-c:hover .sp-sale{background:var(--white);color:var(--red)}}
+/* блок акції у вікні процедури */
+.d-sale{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--sp-l) var(--sp-3xl);align-items:end;margin:var(--sp-l) 0;padding:var(--sp-xl);border-radius:var(--r-l);background:var(--brown);color:var(--white)}
+.d-sale p{margin:0}
+.ds-h{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-m)}
+.ds-tag{padding:var(--sp-2xs) var(--sp-m);border-radius:var(--r-pill);background:var(--red);font-size:var(--fs-small);line-height:1.6}
+.d-sale .eyebrow{color:rgba(var(--white-rgb),.78)}
+.d-sale .ds-t{font-size:20px;font-weight:var(--fw-light)}
+.d-sale .ds-c{font-size:clamp(44px,4vw,56px);font-weight:var(--fw-medium);line-height:1.1;letter-spacing:var(--ls-head);white-space:nowrap}
+.d-sale .ds-n{font-size:20px;font-weight:var(--fw-light);line-height:1.5;white-space:pre-line;text-wrap:balance}
+.d-sale .ds-n b{font-weight:var(--fw-medium)}
+@media (max-width:700px){.d-sale{grid-template-columns:minmax(0,1fr);gap:var(--sp-m);padding:var(--sp-l)}.d-sale .ds-n{font-size:var(--fs-body)}}
+.d-sale .ds-go{justify-self:end;margin-bottom:var(--sp-2xs)}
+@media (max-width:700px){.d-sale .ds-go{justify-self:start;margin:var(--sp-xs) 0 0}}

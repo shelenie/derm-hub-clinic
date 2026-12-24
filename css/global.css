@@ -16,7 +16,7 @@
 .booking.screen{margin-top:calc(var(--space-section) / 2);padding-block:var(--space-inner)}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--sp-l) var(--sp-2xl);margin-bottom:var(--space-head)}
 .sec-head p{max-width:420px;line-height:1.6}
-.ab-docs{margin-top:var(--space-section);scroll-margin-top:calc(var(--head) + var(--sp-l))}
+.ab-docs{margin-top:var(--space-section);scroll-margin-top:var(--sp-4xl)}
 .ab-docs .sec-head{margin-bottom:var(--space-head)}
    /* «До і після» → відгуки: як між секціями */
 .footer{padding-top:var(--space-inner)}
@@ -915,7 +915,7 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
 .picked>li>b{grid-column:1;grid-row:1}
 .picked>li>:nth-child(2){grid-column:2;grid-row:1;width:calc(100% - 36px - var(--sp-s))}   /* вибір лікаря — з лінії другої колонки, як «Телефон» і «У різні дні»; × у кінці рядка */
 .picked>li>.picked-x{grid-column:2;grid-row:1;justify-self:end}
-.picked-n{font-size:var(--fs-small);line-height:1.4;padding-inline:var(--sp-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* текст у рядку, з тим самим відступом, що й у виборі лікаря */
+.picked-n{font-size:var(--fs-small);line-height:1.4;padding-inline:var(--sp-m);text-wrap:balance}   /* текст у рядку, з тим самим відступом, що й у виборі лікаря */
 .picked-x{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(var(--white-rgb),.08);color:var(--white);font:inherit;font-size:20px;line-height:1;cursor:pointer}
 .picked-x:hover{background:rgba(var(--white-rgb),.18)}
 .slots.two{grid-template-columns:repeat(2,1fr)}
@@ -1172,6 +1172,7 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 .rw-v{aspect-ratio:4/5;background:var(--brown);color:var(--white)}
 .rw-v.tall{aspect-ratio:5/8}.rw-v.mid{aspect-ratio:5/7}
 .rw-v>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rw-v>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .4s,transform .8s cubic-bezier(.2,.7,.2,1)}.rw-v>video.on{opacity:1}
 .rw-v::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,transparent,rgba(var(--dark-rgb),.78))}
 .rw-v figcaption{position:absolute;left:24px;right:24px;bottom:22px;z-index:1}
 .rw-v figcaption b{font-size:var(--fs-body)}.rw-v figcaption small{font-size:var(--fs-small);color:rgba(var(--white-rgb),.82)}
@@ -1183,7 +1184,7 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
 .rw-play{position:absolute;left:50%;top:50%;z-index:1;margin:calc(var(--ib) / -2) 0 0 calc(var(--ib) / -2);transition:background .25s,color .25s,scale .6s cubic-bezier(.19,1,.22,1)}
 .rw-play::before,.doc .plate .doc-play::before{content:"";margin-left:3px;border-left:12px solid currentColor;border-block:7px solid transparent}
 .doc .plate .doc-play{cursor:pointer}
-@media (hover:hover){.rw-v:hover>img{transform:scale(1.04)}.rw-v:hover .rw-play{background:var(--red);border-color:var(--red);scale:1.1}}
+@media (hover:hover){.rw-v:hover>img,.rw-v:hover>video{transform:scale(1.04)}.rw-v:hover .rw-play{background:var(--red);border-color:var(--red);scale:1.1}}
 @media (min-width:901px) and (max-width:1040px){.rw-c{padding:var(--sp-l)}.rw-c figcaption{gap:var(--sp-s)}.rw-c figcaption small{font-size:13px;letter-spacing:-.02em}}
 @media (min-width:701px) and (max-width:900px){.rw>figure{flex:none;width:calc((100% - var(--gut)) / 2);scroll-snap-align:start}#reviews .rail-nav-m{display:flex;justify-content:flex-end;margin-top:var(--sp-l)}}
 @media (max-width:900px){

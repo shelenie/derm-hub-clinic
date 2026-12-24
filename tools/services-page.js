@@ -10,7 +10,7 @@
   const inner = modal.querySelector('.svc-detail'); let pushed = false;
   // карусель рілсів і фото (about.gal): стрілки з колом і перетягування ті самі, що на головній; натиснули — відкривається повний розмір
   const view = document.createElement('dialog'); view.className = 'reel gal-view'; view.setAttribute('aria-label', 'Перегляд');
-  view.innerHTML = '<video playsinline controls loop preload="none"></video><img alt="" draggable="false"><button type="button" class="pol-x" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+  view.innerHTML = '<video playsinline controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback loop preload="none"></video><img alt="" draggable="false"><button type="button" class="pol-x" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
     '<button type="button" class="rbtn gv-p" aria-label="Попереднє"><i class="arw arw-l" aria-hidden="true"></i></button><button type="button" class="rbtn gv-n" aria-label="Наступне"><i class="arw" aria-hidden="true"></i></button>';
   document.body.append(view);
   const [vid, pic, , vPrev, vNext] = view.children; let set = [], ars = [], at = 0;
@@ -69,11 +69,37 @@
       set = live.map(k => g[k]); ars = live.map(k => ar[k]); view.classList.toggle('one', set.length < 2); view.style.setProperty('--ar', Math.max(...live.map(k => ar[k]))); show(live.indexOf(i));
     });
   };
+  // акція з content/promo.json (поля спливаючого вікна): позначка в прайсі й блок у процедурі; після дати «до» зникає сама
+  // акції (content/promo.json → offers): їх може бути кілька, зокрема кілька на одну процедуру
+  let sales = [];
+  const saleBlock = () => {
+    const head = inner.querySelector('.d-head'); if (!head || inner.querySelector('.d-sale')) return;
+    head.after(...sales.filter(s => s.slug === location.hash.slice(1)).map(({ title, d }) => {
+      const mk = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
+      const box = mk('div', 'd-sale'), top = mk('div', 'ds-h'), l = mk('div', 'ds-l'), r = mk('div', 'ds-r');
+      const add = (to, cls, text) => { if (!say(text)) return; const p = mk('p', cls); say(text).split('**').forEach((s, i) => p.append(i % 2 ? mk('b', '', s) : s)); to.append(p); };
+      top.append(mk('span', 'ds-tag', 'Акція')); add(top, 'eyebrow', say(d.until) && promoDate(say(d.until)));
+      add(l, 'ds-t', d.text); add(l, 'ds-c', d.price); add(r, 'ds-n', d.note); add(r, 'ds-n', d.badge);
+      const go = mk('a', 'btn btn-red btn-arrow ds-go'), arw = mk('i', 'arw');
+      go.href = '#booking'; go.dataset.svc = title; Object.assign(go.dataset, saleData(d));
+      arw.setAttribute('aria-hidden', 'true'); go.append(mk('span', '', 'Записатися'), arw);
+      box.append(top, l, r, go);
+      return box;
+    }));
+  };
+  PROMO.then(({ offers }) => {
+    (offers || []).forEach(d => {
+      if (!d || d.enabled === false || !say(d.price) || say(d.until) && kyivToday() > say(d.until).slice(0, 10)) return;
+      const c = Object.values(by).find(c => c.title === say(d.service)); if (c) sales.push({ title: c.title, slug: c.slug, d });
+    });
+    new Set(sales.map(s => s.slug)).forEach(slug => document.querySelectorAll(`.sp-c[data-slug="${slug}"]`).forEach(a => { const s = document.createElement('span'); s.className = 'sp-sale'; s.textContent = 'Акція'; a.classList.add('has-sale'); a.prepend(s); }));
+    saleBlock();
+  });
   const sync = () => {
     fixOld();
     const c = by[location.hash.slice(1)];
     if (!c) { if (modal.open) modal.close(); return; }
-    inner.innerHTML = detail(c); gallery(c); modal.querySelector(':scope > .d-foot')?.remove(); modal.append(inner.querySelector('.d-foot')); modal.querySelector('.cat').textContent = c.cat; modal.setAttribute('aria-label', c.title);
+    inner.innerHTML = detail(c); gallery(c); saleBlock(); modal.querySelector(':scope > .d-foot')?.remove(); modal.append(inner.querySelector('.d-foot')); modal.querySelector('.cat').textContent = c.cat; modal.setAttribute('aria-label', c.title);
     if (!modal.open) modal.showModal(); inner.scrollTop = 0; html.classList.add('modal-open');
   };
   modal.addEventListener('close', () => {

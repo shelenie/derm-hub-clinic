@@ -13,9 +13,6 @@ function doPost(e) {
   if (phone.replace(/\D/g, '').length < 10) return reply(false);
 
   var row = [cut(p.name), phone, cut(p.procedures), cut(p.doctors), cut(p.sale), cut(p.visit), cut(p.gift)];
-  var who = row[3].split('\n');
-  var procs = row[2].split('\n').map(function (v, i) { return v && who[i] && who[i] !== '—' ? v + ' (' + who[i] + ')' : v; }).join('\n');
-  var note = [row[0], phone, procs, row[4] ? 'АКЦІЯ. ' + row[4] : '', row[5], row[6] ? 'Подарунковий сертифікат: ' + row[6] : ''];
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -37,7 +34,7 @@ function doPost(e) {
 
   // заявка вже в таблиці: якщо Telegram не відповів, людині помилку не показуємо
   try {
-    var sent = sendTelegram('Нова заявка з сайту\n' + note.filter(String).join('\n'));
+    var sent = sendTelegram(message(row));
     if (!sent.ok) console.error('Telegram: ' + sent.description);
   } catch (err) {
     console.error('Telegram: не вдалося надіслати сповіщення'); // без тексту помилки: у ньому адреса з токеном
@@ -45,12 +42,28 @@ function doPost(e) {
   return reply(true);
 }
 
+// повідомлення адміністраторам: хто, телефон, кожна процедура окремо зі своїм виконавцем і акцією
+var DOCTORS = /Заєнц|Тарабан/;
+function message(row) {
+  var esc = function (v) { return v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+  var name = row[0], phone = row[1], who = row[3].split('\n'), sales = row[4].split('\n'), visit = row[5], gift = row[6];
+  var out = ['🔔 <b>Нова заявка з сайту</b>', '', '👤 ' + esc(name || 'Без імені'), '📞 ' + esc(phone)];
+  row[2].split('\n').filter(String).forEach(function (proc, i) {
+    out.push('', '▪️ <b>' + esc(proc) + '</b>');
+    if (who[i] && who[i] !== '—') out.push((DOCTORS.test(who[i]) ? 'Лікар: ' : 'Спеціаліст: ') + esc(who[i]));
+    sales.forEach(function (s) { if (s.indexOf(proc + ': ') === 0) out.push('🔥 Акція: ' + esc(s.slice(proc.length + 2))); });
+  });
+  if (visit) out.push('', '🗓 ' + esc(visit));
+  if (gift) out.push('', '🎁 <b>Подарунковий сертифікат</b>', esc(gift));
+  return out.join('\n');
+}
+
 // шле повідомлення в групу. Якщо Telegram перевів групу в супергрупу, ID міняється: запам'ятовуємо новий і шлемо ще раз
 function sendTelegram(text) {
   var props = PropertiesService.getScriptProperties();
   var send = function (chat) {
     var res = UrlFetchApp.fetch('https://api.telegram.org/bot' + props.getProperty('TG_TOKEN') + '/sendMessage',
-      { method: 'post', payload: { chat_id: chat, text: text }, muteHttpExceptions: true });
+      { method: 'post', payload: { chat_id: chat, text: text, parse_mode: 'HTML' }, muteHttpExceptions: true });
     return JSON.parse(res.getContentText());
   };
   var out = send(props.getProperty('TG_CHAT') || '');

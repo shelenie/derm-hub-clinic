@@ -393,11 +393,22 @@ document.addEventListener('click', e => {
 const setOn = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-checked', on); };
 const modes = [...document.querySelectorAll('#visitMode .slot')];
 modes.forEach(b => b.onclick = () => modes.forEach(x => setOn(x, x === b)));
+// телефон: +380 уже стоїть. Нуль після нього прибираємо, «097…» з автозаповнення перетворюємо; інший код країни («+48…») не чіпаємо
+const fixPhone = v => {
+  if (v.lastIndexOf('+') > 0) v = v.slice(v.lastIndexOf('+'));   // свій номер із «+» набрали чи вставили після +380
+  if (v.startsWith('+380')) return '+380' + v.slice(4).replace(/\D/g, '').replace(/^380(?=\d{9})/, '').replace(/^0+/, '').slice(0, 9);
+  const d = v.replace(/\D/g, '');
+  if (d.startsWith('0') && !v.startsWith('+')) return '+380' + d.slice(1, 10);
+  return /^380\d{9}$/.test(v) ? '+' + v : v;
+};
+const tidyPhone = () => { const v = fixPhone(form.phone.value); if (v !== form.phone.value) form.phone.value = v; };
+form.phone.addEventListener('input', tidyPhone); form.phone.addEventListener('change', tidyPhone);
+form.phone.addEventListener('blur', () => { if (form.phone.value.replace(/\D/g, '') === '') form.phone.value = '+380'; });
 form.onsubmit = e => {
   e.preventDefault();
   const err = form.querySelector('.form-err');
   const bad = !picked.children.length ? [pickBtn, 'Оберіть процедуру, сертифікат або «Ще не знаю»']
-    : form.phone.value.replace(/\D/g, '').length < 10 ? [form.phone, 'Вкажіть номер телефону']
+    : form.phone.value.replace(/\D/g, '').length < (form.phone.value.startsWith('+380') ? 12 : 10) ? [form.phone, 'Вкажіть номер телефону']
     : !form.consent.checked ? [form.consent, 'Потрібна згода на обробку даних'] : null;
   clearErr(err);
   if (bad) { showErr(err, bad[0], bad[1]); bad[0].focus(); return; }

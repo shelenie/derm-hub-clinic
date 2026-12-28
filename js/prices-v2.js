@@ -3223,7 +3223,10 @@ window.PRICES = [
     }
    },
    {
-    "who": [],
+    "who": [
+     "lida",
+     "alina"
+    ],
     "groups": [
      {
       "h": "Одна процедура",

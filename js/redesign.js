@@ -702,7 +702,7 @@ const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target
   if (linkText && PROMO_URL.test(url)) { const a = promoLink(document.createElement('a'), url); a.textContent = linkText; p.append(a); }
   const x = document.createElement('button'); x.type = 'button'; x.className = 'promo-x'; x.setAttribute('aria-label', 'Закрити пропозицію');
   x.innerHTML = PROMO_X;
-  bar.append(p, x); (document.getElementById('top') || document.body).prepend(bar);
+  bar.append(p, x); (document.querySelector('.hero') || document.body).prepend(bar);
   let h = 0; const top = () => { const pin = h > 0 && getComputedStyle(bar).position === 'sticky'; root.classList.toggle('promo-pin', pin); root.classList.toggle('promo-top', !pin && scrollY < h); if (pin) root.style.setProperty('--promo-b', Math.max(0, bar.getBoundingClientRect().bottom) + 'px'); };
   const size = () => { const n = bar.offsetHeight; if (n === h) return; h = n; root.style.setProperty('--promo', h + 'px'); root.classList.toggle('has-promo', h > 0); top(); dispatchEvent(new Event('resize')); };
   size(); const ro = new ResizeObserver(size); ro.observe(bar); addEventListener('scroll', top, { passive: true });

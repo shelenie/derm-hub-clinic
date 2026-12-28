@@ -271,6 +271,8 @@ const cards = PR.flatMap(d => d.cards);
 // кабінет трихореабілітації й тіло — спеціалісти, усе інше — лікарі (рішення Олени, 24.12.2026)
 const SPEC = ['oksana', 'lida', 'alina'];
 for (const d of PR) if (d.tab === 'Трихореабілітація' || d.tab === 'Естетика тіла') for (const c of d.cards) c.who = (c.who || []).filter(k => SPEC.includes(k));
+// пресотерапію проводять Лідія й Аліна (Олена, 24.12.2026)
+for (const c of cards) if (c.title === 'Пресотерапія') c.who = ['lida', 'alina'];
 // описи й ціни від Інни поверх старих
 for (const [slug, n] of Object.entries(require('./services-inna.js'))) {
   const c = cards.find(x => x.slug === slug); if (!c) throw 'services-inna: ' + slug;

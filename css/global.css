@@ -882,7 +882,7 @@ html[data-theme] h3,.tabs .tab{letter-spacing:var(--ls-head-s)}
   .hero-glass{justify-content:safe center;padding-top:calc(var(--head) + var(--sp-2xl));
     background:linear-gradient(160deg,rgba(var(--dark-rgb),.26),rgba(var(--dark-rgb),.18) 55%,rgba(var(--dark-rgb),.12));-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%)}
   .hero-frame .hero-glass .lead{font-size:16px!important;line-height:1.5!important}
-  .hero-frame .hero-glass .eyebrow,.hero-frame .hero-glass .eyebrow .eb-d{font-size:10px}   /* надзаголовок не перебиває заголовок */
+  .hero-frame .hero-glass .eyebrow,.hero-frame .hero-glass .eyebrow .eb-d{font-size:11px}   /* надзаголовок не перебиває заголовок */
   .hero-frame>.hero-mob:not(.land){object-position:50% 22%}   /* вертикальне відео: обличчя вище */
 }
 /* Хіро на невеликих ноутбуках (901–1180): надзаголовок переноситься в межах скла, підзаголовок і плашки зон менші */
@@ -1398,15 +1398,24 @@ html.v-pyr #care-plan .pyr-copy .muted{margin-top:var(--sp-l)}
 @media (max-width:900px){
   html.v-pyr #care-plan .ab-pyr{display:flex;flex-direction:column;align-items:stretch}
   .pyr{order:2;margin-top:var(--sp-xl);padding:0!important}
-  .pyr-fig{max-width:min(540px,calc(100% - 270px));margin-inline:auto}
-  .pyr-p.on{transform:scaleX(1.03)}
-  .pyr-t.top{padding-bottom:var(--sp-xs)}
 }
-@media (max-width:700px){
-  .pyr-t.top b{display:none}
-  .pyr-fig{aspect-ratio:1/1}
-  .pyr-t{width:calc(var(--w) * 84%)}
-  .pyr-t:not(.top) svg,.pyr-t[data-k="3"] .pyr-d{display:none}
+.pyr-l{display:none}
+/* телефон і планшет: у поверхах лише номери; назви, описи й частота — списком (на планшеті поруч) */
+@media (min-width:701px) and (max-width:900px){.pyr{flex-direction:row;align-items:flex-start;gap:var(--sp-2xl)}.pyr>*{flex:1 1 0;min-width:0}.pyr-l.pyr-l{margin-top:0}.pyr-l li:first-child{border-top:0;padding-top:0}}
+@media (max-width:900px){
+  .pyr-fig{max-width:none;aspect-ratio:8/5}.pyr-p.on{transform:none}
+  .pyr-t>*,.pyr-b,.pyr-b2{display:none}
+  .pyr-t::before{content:attr(data-n);font-size:18px;color:var(--ink3);transition:color .4s}
+  .pyr-t.on::before{color:var(--red)}
+  .pyr-t.top{padding-bottom:2px}
+  .pyr-l{display:block;margin:var(--sp-xl) 0 0;padding:0;list-style:none}
+  .pyr-l li{display:flex;gap:var(--sp-m);padding:var(--sp-m) 0;border-top:1px solid var(--line-card)}
+  .pyr-l i{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line-card);border-radius:50%;font-style:normal;font-size:15px;color:var(--red);transition:background .4s,color .4s,border-color .4s}
+  .pyr-l .on i{background:var(--red);border-color:var(--red);color:var(--white)}
+  .pyr-l div{display:flex;flex-direction:column;gap:var(--sp-2xs);padding-top:2px}
+  .pyr-l b{font-weight:var(--fw-medium);font-size:18px;line-height:1.35}
+  .pyr-l span{font-size:var(--fs-small);line-height:1.5;color:var(--ink2)}
+  .pyr-l em{font-style:normal;font-size:var(--fs-small);line-height:1.5;color:var(--red-d)}
 }
 
 /* ПРАЙС: наведення як у референсі — інші рядки сіріють, назва трохи зсувається, фото процедури розкривається від нижньої лінії рядка вгору й униз рівно на два рядки (розміри рахує скрипт) */

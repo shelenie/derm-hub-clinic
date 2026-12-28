@@ -19,7 +19,7 @@ const banner = [
 const popup = [
   field('enabled', 'Показувати вікно', 'boolean'),
   select('layout', 'Як розташувати', [['media', 'Лише фото або відео (натискають на нього)'], ['media-left', 'Фото/відео зліва, текст і кнопка справа'], ['media-right', 'Фото/відео справа, текст і кнопка зліва'], ['media-top', 'Фото/відео зверху, текст і кнопка знизу'], ['media-bottom', 'Текст і кнопка зверху, фото/відео знизу'], ['text', 'Лише текст і кнопка'], ['auto', 'Підібрати самому']]),
-  `      - name: media\n        label: "Фото або відео"\n        type: file\n        description: "Будь-який формат кадру. Фото: JPG, PNG, WebP. Відео: MP4."\n        options:\n          extensions: [jpg, jpeg, png, webp, mp4]`,
+  `      - name: media\n        label: "Фото або відео"\n        type: file\n        description: "Будь-який формат кадру. Фото: JPG, PNG, WebP. Відео: MP4."\n        options:\n          extensions: [jpg, jpeg, png, webp, mp4]\n      - name: poster\n        label: "Кадр для відео"\n        type: image\n        description: "Потрібен лише для відео: його бачать, коли телефон в енергозбереженні й не запускає відео. Найкраще кадр, де видно весь текст. Порожньо — покажемо заголовок, ціну й кнопку."`,
   field('title', 'Заголовок', 'string'),
   field('text', 'Опис під заголовком', 'text', 'Щоб виділити слова жирним, поставте дві зірочки з обох боків: **у подарунок**.'),
   field('price', 'Ціна', 'string', 'Наприклад: 650 грн або від 300 €.'),

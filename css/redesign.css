@@ -1070,7 +1070,7 @@ html.has-promo .hero-frame{height:max(calc(100svh - var(--promo)),600px)}
 .gc-b span{position:absolute;left:0;right:0;bottom:7.5%;font-weight:var(--fw-light);font-size:1.7em}
 .gc-b svg{position:absolute;z-index:1;width:62%;right:-19%;top:-13%;overflow:visible;animation:gc-ring 24s linear infinite}@keyframes gc-ring{to{rotate:1turn}}.gc-b text{fill:var(--red);font-size:17px}
 @media (max-width:900px){.gift-t,.gift-v{grid-column:1/-1}.gift-v{--w:min(44vw,330px);margin-top:var(--space-inner);max-width:620px;width:100%;margin-inline:auto}}
-@media (max-width:640px){.gift-v{--w:58vw}.gc-a{left:0}.gc-b{right:-6%}.gift-f>div{column-gap:var(--sp-l)}.gift-i{grid-template-columns:1fr}#bookForm .picked-gift>select{padding-inline:var(--sp-s) 30px;font-size:var(--fs-small);background-position:right 8px center}#bookForm .picked-gift .dd-btn{padding-inline:var(--sp-s) var(--sp-xs);gap:0}.gift-go .btn{width:100%}}
+@media (max-width:640px){.gift-sum>div{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start}.gift-v{--w:58vw}.gc-a{left:0}.gc-b{right:-6%}.gift-f>div{column-gap:var(--sp-l)}.gift-i{grid-template-columns:1fr}#bookForm .picked-gift>select{padding-inline:var(--sp-s) 30px;font-size:var(--fs-small);background-position:right 8px center}#bookForm .picked-gift .dd-btn{padding-inline:var(--sp-s) var(--sp-xs);gap:0}.gift-go .btn{width:100%}}
 
 /* спливаюче вікно з пропозицією: вміст — content/promo.json, розділ popup */
 /* вікно пропозиції. --r — пропорції фото чи відео (ставить скрипт), --mw — ширина медіа, --vh — доступна висота. Жодних ліній між медіа й текстом */
@@ -1139,7 +1139,7 @@ html .booking::before,.booking .book-bg{position:fixed;inset:-180px 0 auto;width
 .form .form-err{display:block;position:relative;margin:0;padding-left:28px;font-size:var(--fs-small);line-height:1.4;color:var(--white)}
 .form .form-err[hidden]{display:none}
 .form .form-err::before{position:absolute;left:6px;top:.3em;margin:0}
-.form .agree{flex-wrap:wrap}.form .agree .form-err{flex-basis:100%}
+.form .agree{flex-wrap:wrap}.form .agree>span:not(.form-err){flex:1 1 0;min-width:0}.form .agree .form-err{flex-basis:100%}
 .form .field>.form-err{margin-top:var(--sp-xs);padding-left:18px}.form .field>.form-err::before{left:0}
 .form [aria-invalid=true]{border-color:var(--red)}
 .picked-sale{display:block;margin-top:var(--sp-2xs);font-size:var(--fs-small);font-weight:var(--fw-light);color:rgba(var(--white-rgb),.8)}
@@ -1153,3 +1153,9 @@ html .booking::before,.booking .book-bg{position:fixed;inset:-180px 0 auto;width
 .fd-s{margin-top:calc(var(--sp-s) - var(--sp-l))!important;font-size:clamp(18px,1.4vw,21px);color:rgba(var(--white-rgb),.8)}
 @keyframes fd-in{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.form-done{animation:none}}
+/* відкрите меню: кнопка «вгору» не лежить поверх */
+body:has(.head.open) .to-top{opacity:0;pointer-events:none}
+/* телефон: картки обладнання без риски й лапок; надзаголовок хіро — двома рівними рядками, без крапки в кінці */
+.eb-r{display:none}
+@media (max-width:640px){.tile .rule{display:none}.tile ul li::before{content:none}}
+@media (max-width:900px){.eb-s{display:none}.eb-r{display:inline}}

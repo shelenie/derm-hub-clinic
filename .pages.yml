@@ -101,6 +101,10 @@ content:
             description: "Будь-який формат кадру. Фото: JPG, PNG, WebP. Відео: MP4."
             options:
               extensions: [jpg, jpeg, png, webp, mp4]
+          - name: poster
+            label: "Кадр для відео"
+            type: image
+            description: "Потрібен лише для відео: його бачать, коли телефон в енергозбереженні й не запускає відео. Найкраще кадр, де видно весь текст. Порожньо — покажемо заголовок, ціну й кнопку."
           - name: title
             label: "Заголовок"
             type: string

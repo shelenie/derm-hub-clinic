@@ -12,6 +12,7 @@
     "enabled": true,
     "layout": "media",
     "media": "/img/promo/presso.mp4",
+    "poster": "/img/promo/presso-poster.webp",
     "title": "Пресотерапія",
     "text": "45 хвилин",
     "price": "650 грн",

@@ -13,13 +13,13 @@ const QS = new URLSearchParams(location.search);
   const pts = (y, w) => [W / 2 - w / 2, y, W / 2 + w / 2, y];
   const svg = D.map((_, k) => { const { t, b } = geo(k), wt = t / H * W, wb = b / H * W, [x1, , x2] = pts(t, wt), [x3, , x4] = pts(b, wb);
     return `<polygon class="pyr-p" data-k="${k}" points="${x3},${b} ${x1},${t} ${x2},${t} ${x4},${b}" vector-effect="non-scaling-stroke"/>`; }).join('');
-  const tiers = D.map((s, k) => { const { t, b, m } = geo(k); return `<button type="button" class="pyr-t${k === N - 1 ? ' top' : ''}" data-k="${k}" style="--k:${k};top:${t / H * 100}%;height:${(b - t) / H * 100}%;--w:${m / H}" aria-label="${s.n}. ${s.b}: ${s.d}. ${s.f}">${s.ic}<b>${s.b}</b>${k === N - 1 ? '' : `<span class="pyr-d">${s.d}</span>`}</button>`; }).join('');
+  const tiers = D.map((s, k) => { const { t, b, m } = geo(k); return `<button type="button" class="pyr-t${k === N - 1 ? ' top' : ''}" data-k="${k}" data-n="${+s.n}" style="--k:${k};top:${t / H * 100}%;height:${(b - t) / H * 100}%;--w:${m / H}" aria-label="${s.n}. ${s.b}: ${s.d}. ${s.f}">${s.ic}<b>${s.b}</b>${k === N - 1 ? '' : `<span class="pyr-d">${s.d}</span>`}</button>`; }).join('');
   const badges = D.map((s, k) => { const { m } = geo(k), r = k % 2, x = 50 + (r ? 1 : -1) * m / H * 50;
     const sp = s.f.search(/[:,]/), f1 = sp > 0 ? s.f.slice(0, sp) : s.f, f2 = sp > 0 ? s.f.slice(sp) : '';   // «Щодня: ранок і вечір» можна розділити на дві плашки
     return `<i class="pyr-b ${r ? 'r' : 'l'}" data-k="${k}" data-x="${x}" style="--k:${k};--x:${x}%;top:${m / H * 100}%" aria-hidden="true"><span class="pb-n">${+s.n}</span><span class="pb-f"><span><span class="f1">${f1}</span><span class="f2">${f2}</span></span></span></i>` +
       (f2 ? `<i class="pyr-b2 ${r ? 'l' : 'r'}" data-k="${k}" style="--k:${k};--x:${100 - x}%;top:${m / H * 100}%" aria-hidden="true"><span class="pb-f"><span><span class="ft">${f2.replace(/^[:,]\s*/, '')}</span></span></span></i>` : ''); }).join('');
   const pyr = document.createElement('div'); pyr.className = 'pyr';
-  pyr.innerHTML = `<div class="pyr-fig"><svg class="pyr-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>${tiers}${badges}</div>`;
+  pyr.innerHTML = `<div class="pyr-fig"><svg class="pyr-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>${tiers}${badges}</div><ol class="pyr-l">${D.map((s, k) => `<li data-k="${k}"><i aria-hidden="true">${+s.n}</i><div><b>${s.b}</b><span>${s.d}</span><em>${s.f}</em></div></li>`).join('')}</ol>`;   // .pyr-l — телефон: у поверхах лише номери, описи списком нижче
   ab.append(pyr);
   const fig = pyr.firstChild;
   // на комп'ютері вершина піраміди стоїть на рівні заголовка «Кроки догляду»
@@ -39,7 +39,7 @@ const QS = new URLSearchParams(location.search);
   const lay = () => { align(); side(); };
   lay(); addEventListener('resize', lay); document.fonts && document.fonts.ready.then(lay);
   let cur = -1, timer = 0, hold = false;
-  const set = k => { if (k === cur) return; cur = k; fig.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('on', +e.dataset.k === k)); };
+  const set = k => { if (k === cur) return; cur = k; pyr.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('on', +e.dataset.k === k)); };
   const auto = () => { clearTimeout(timer); if (!hold) timer = setTimeout(() => { set((cur + 1) % N); auto(); }, 2800); };
   fig.querySelectorAll('.pyr-t').forEach(t => { const k = +t.dataset.k;
     t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hold = true; clearTimeout(timer); set(k); } });
@@ -716,7 +716,7 @@ const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target
   const d = (await PROMO).popup; if (!d) return;
   const force = QS.has('popup'); if (!force && !/^\/(index(\.html)?)?$/.test(location.pathname)) return;   // вікно лише на головній
   const test = k => location.hostname === 'localhost' && QS.get(k) || '';
-  const [src, service, title, text, price, note, badge, linkText] = [test('media') || d.media, d.service, d.title, d.text, d.price, d.note, test('badge') || d.badge, d.linkText].map(say);
+  const [src, still, service, title, text, price, note, badge, linkText] = [test('media') || d.media, test('media') ? '' : d.poster, d.service, d.title, d.text, d.price, d.note, test('badge') || d.badge, d.linkText].map(say);
   let layout = test('layout') || say(d.layout) || 'auto'; if (layout === 'media' && !src) layout = 'text';
   const until = say(d.until).slice(0, 10), url = say(d.customLink) || say(d.link), key = [layout, src, title, text, price, note, badge, url].join('|');
   let seen = {}; try { seen = JSON.parse(localStorage.getItem('dh-popup')) || {}; } catch {}
@@ -737,7 +737,7 @@ const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target
     else med.alt = '';
     wrap.append(med); box.append(wrap);
   }
-  if (!solo) {
+  const words = () => {
     const t = mk('div', 'offer-t'), tags = mk('div', 'offer-tags');
     if (badge) tags.append(mk('span', 'offer-b', badge));
     if (until) t.append(mk('p', 'eyebrow', promoDate(until)));
@@ -749,9 +749,9 @@ const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target
     if (tags.children.length) foot.append(tags);
     if (link && linkText) { const a = book(promoLink(mk('a', 'btn btn-red btn-arrow', linkText), url)), i = mk('i', 'arw'); i.setAttribute('aria-hidden', 'true'); a.append(i); foot.append(a); }
     if (foot.children.length) t.append(foot);
-    box.append(t);
-  }
-  box.append(x); document.body.append(box);
+    x.before(t);
+  };
+  box.append(x); if (!solo) words(); document.body.append(box);
   const place = r => { const l = layout === 'auto' ? (r > 1.25 ? 'media-top' : 'media-left') : layout; box.classList.add('is-' + (med ? l : 'text')); };
   x.onclick = () => box.close();
   box.addEventListener('click', e => { if (e.target === box || e.target.closest('a')) box.close(); });
@@ -759,12 +759,21 @@ const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target
   new MutationObserver(() => { if (box.open) return; document.documentElement.classList.remove('modal-open'); try { localStorage.setItem('dh-popup', JSON.stringify({ key, at: Date.now() })); } catch {} box.remove(); }).observe(box, { attributes: true, attributeFilter: ['open'] });
   // не перебиваємо: чекаємо, якщо відкрите інше вікно чи меню або людина вже біля заявки
   const busy = () => { const b = document.getElementById('booking'), r = b && b.getBoundingClientRect(); return document.hidden || document.querySelector('dialog[open],.head.open') || r && r.top < innerHeight * .8 && r.bottom > 0; };
+  // відео не запустилось (енергозбереження на iPhone забороняє автозапуск) або не завантажилось: стоїть кадр із poster, без нього — вікно з текстом
+  const toText = () => { if (!(title || text || price)) return false; wrap.remove(); med = null; box.className = 'offer'; if (solo) words(); place(1); return true; };
+  const toStill = async () => {
+    if (!med || !isVid || med.tagName === 'IMG') return;
+    const i = mk('img'); i.alt = ''; i.src = still;
+    try { if (!still) throw 0; await i.decode(); med.replaceWith(i); med = i; box.style.setProperty('--r', (i.naturalWidth / i.naturalHeight).toFixed(4)); }
+    catch { if (!toText()) med.controls = true; }
+  };
   const show = () => {
     if (busy()) return setTimeout(show, 3000);
     box.showModal(); box.focus(); document.documentElement.classList.add('modal-open');   // фокус на саме вікно, щоб браузер не обводив фото чи кнопку лінією
-    if (!isVid || !med) return;
+    if (!isVid || !med || med.tagName === 'IMG') return;
     if (calm) { med.currentTime = Math.max(0, med.duration - .1) || 0; return; }
-    med.play().catch(() => {});
+    if (test('noplay')) return toStill();   // localhost: ?popup&noplay=1 — приміряти без автозапуску
+    med.play().catch(e => { if (e.name !== 'AbortError') toStill(); });
     // є звук — показуємо одну кнопку, щоб його ввімкнути
     med.addEventListener('timeupdate', function chk() {
       if (med.currentTime < .4) return; med.removeEventListener('timeupdate', chk);
@@ -777,11 +786,12 @@ const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target
   setTimeout(async () => {
     let r = 1;
     if (med) try {
-      await new Promise((ok, no) => { med[isVid ? 'onloadedmetadata' : 'onload'] = ok; med.onerror = no; med.src = src; });
+      await new Promise((ok, no) => { med[isVid ? 'onloadedmetadata' : 'onload'] = ok; med.onerror = no; setTimeout(no, 8000); med.src = src; });
       r = (med.videoWidth || med.naturalWidth) / (med.videoHeight || med.naturalHeight); if (!r) throw 0;
       box.style.setProperty('--r', r.toFixed(4));
-    } catch { if (solo) return box.remove(); wrap.remove(); med = null; }
-    place(r);
+    } catch { if (isVid) await toStill(); if (!med || med.tagName !== 'IMG' || !isVid) { if (med && !toText()) return box.remove(); r = 0; } else r = med.naturalWidth / med.naturalHeight; }
+    if (r) place(r);
+    if (r && isVid && med.tagName === 'VIDEO') await new Promise(ok => { if (med.readyState > 2) return ok(); med.addEventListener('canplay', ok, { once: true }); setTimeout(() => { if (still) med.poster = still; ok(); }, 3000); });   // не показуємо порожнє вікно, доки немає першого кадру
     setTimeout(show, force ? 100 : 3000);
   }, force ? 100 : 4000);
 })();

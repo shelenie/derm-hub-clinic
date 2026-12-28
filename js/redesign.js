@@ -721,7 +721,7 @@ const promoLink = (a, url) => { a.href = url; if (/^https/.test(url)) { a.target
   const until = say(d.until).slice(0, 10), url = say(d.customLink) || say(d.link), key = [layout, src, title, text, price, note, badge, url].join('|');
   let seen = {}; try { seen = JSON.parse(localStorage.getItem('dh-popup')) || {}; } catch {}
   if (layout === 'media' ? !src : !(title || text || price)) return;
-  if (!force && (!d.enabled || until && kyivToday() > until || seen.key === key && Date.now() - seen.at < 7 * 864e5)) return;   // закрив — тиждень не турбуємо; нова пропозиція показується одразу
+  if (!force && (!d.enabled || until && kyivToday() > until || seen.key === key && Date.now() - seen.at < 3 * 864e5)) return;   // закрив — три дні не турбуємо; нова пропозиція показується одразу
   const mk = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
   const rich = (c, x) => { const p = mk('p', c); x.split('**').forEach((s, i) => p.append(i % 2 ? mk('b', '', s) : s)); return p; };   // **слова** — жирним
   const box = mk('dialog', 'offer'), x = mk('button', 'pol-x'); x.type = 'button'; x.setAttribute('aria-label', 'Закрити'); x.innerHTML = PROMO_X;

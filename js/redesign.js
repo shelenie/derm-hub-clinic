@@ -179,7 +179,7 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
   const modal = document.createElement('dialog'); modal.className = 'svc-modal';
   modal.innerHTML = '<div class="sm-bar"><span class="cat"></span><button type="button" class="pol-x" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="svc-detail"></div>';
   document.body.append(modal);
-  modal.addEventListener('close', () => { document.documentElement.classList.remove('modal-open'); modal.querySelector('.svc-detail').innerHTML = ''; });
+  modal.addEventListener('close', () => { if (modal.open) return; document.documentElement.classList.remove('modal-open'); modal.querySelector('.svc-detail').innerHTML = ''; });
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.pol-x, a[href="#booking"]')) modal.close(); });
   const openModal = (html, cat, title, eq) => {
     const inner = modal.querySelector('.svc-detail'); modal.classList.toggle('eq', eq);
@@ -196,13 +196,30 @@ Promise.all([document.fonts.load('500 20px "Playfair Display"'), document.fonts.
     b.addEventListener('click', () => {
       const list = q.list || ab.list, src = q.photo || (im ? im.getAttribute('src') : ab.photo), pos = q.photo ? q.pos : im ? im.style.objectPosition : ab.pos;
       const at = pos ? ` style="object-position:${pos}"` : '';
-      openModal(`<div class="eq-g">${q.video ? `<video class="eq-ph" src="${q.video}" poster="${src}" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>` : `<img class="eq-ph" src="${src}" alt=""${at}>`}<div class="eq-t"><h3>${esc(q.title || name)}</h3>` +
+      openModal(`<div class="eq-g">${q.video ? `<video class="eq-ph" src="${q.video}" poster="${src}" autoplay muted loop playsinline controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>` : q.gal && q.gal.length > 1 ? eqGal(q.gal, src, pos) : `<img class="eq-ph" src="${src}" alt=""${at}>`}<div class="eq-t"><h3>${esc(q.title || name)}</h3>` +
         q.parts.map(([h, t]) => `<h4>${esc(h)}</h4><p>${esc(t)}</p>`).join('') +
         (list ? `<h4>${esc(q.listTitle || 'Для чого')}</h4><ul class="d-list">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '') +
         '<h4>Ціни</h4>' + q.svc.map(s => { const c = find(s).c; return `<button type="button" class="eq-row" data-price="${esc(s)}"><span>${esc(s)}</span><b>${FROM} ${fmt(c.first || span(c).lo)}&nbsp;${c.cur || CUR}</b><small class="eq-all">усі ціни</small><i class="arw" aria-hidden="true"></i></button>`; }).join('') +
         `<a class="btn btn-red btn-arrow" href="#booking" data-svc="${esc(q.svc[0])}"><span>Записатися</span><i class="arw" aria-hidden="true"></i></a></div></div>`, tile.querySelector('.tag').textContent, q.title || name, true);
+      const rn = modal.querySelector('.eq-gal .rail-nav'); if (rn) navRing(rn, 1 / modal._eq.g.length);   // кола навколо стрілок — одразу
     });
   });
+  // фото апарата у вікні: стрілки, палець, клавіші ← →
+  const eqGal = (gal, src, pos) => {
+    const g = [[src, '', pos], ...gal.filter(x => x[0] !== src)]; modal._eq = { g, i: 0 };
+    return `<div class="eq-gal"><img class="eq-ph" src="${src}" alt=""${pos ? ` style="object-position:${pos}"` : ''}><div class="rail-nav"><button type="button" class="rbtn" data-eqd="-1" aria-label="Попереднє фото" disabled><i class="arw arw-l" aria-hidden="true"></i></button><button type="button" class="rbtn" data-eqd="1" aria-label="Наступне фото"><i class="arw" aria-hidden="true"></i></button></div></div>`;
+  };
+  const eqGo = d => {
+    const s = modal._eq, box = modal.querySelector('.eq-gal'); if (!s || !box || !s.g[s.i + d]) return;
+    s.i += d; const [f, name, p] = s.g[s.i], im = box.querySelector('img'), [a, b] = box.querySelectorAll('.rbtn');
+    im.src = f; im.alt = name; im.style.objectPosition = p || ''; a.disabled = !s.i; b.disabled = s.i === s.g.length - 1; navRing(box.querySelector('.rail-nav'), (s.i + 1) / s.g.length);
+    const n = s.g[s.i + 1]; if (n) new Image().src = n[0];
+  };
+  modal.addEventListener('click', e => { const b = e.target.closest('[data-eqd]'); if (b) eqGo(+b.dataset.eqd); });
+  modal.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && modal.querySelector('.eq-gal')) { e.preventDefault(); eqGo(d); } });
+  let ex = null, ey = 0;
+  modal.addEventListener('touchstart', e => { ex = e.target.closest('.eq-gal') && e.touches.length === 1 ? e.touches[0].clientX : null; ey = e.touches[0].clientY; }, { passive: true });
+  modal.addEventListener('touchend', e => { if (ex === null) return; const t = e.changedTouches[0], dx = t.clientX - ex, dy = t.clientY - ey; ex = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) eqGo(dx < 0 ? 1 : -1); }, { passive: true });
   modal.addEventListener('click', e => {
     const r = e.target.closest('.eq-row'); if (!r) return;
     const f = find(r.dataset.price), phone = innerWidth <= 700;
@@ -283,7 +300,7 @@ tabsNav();
 // Хто що виконує — поле who у js/prices.js
 const form = document.getElementById('bookForm');
 const PEOPLE = { tanya: 'Заєнц Тетяна', nastya: 'Тарабан Анастасія',
-  oksana: 'Оксана', lida: 'Ліда', alina: 'Аліна' };
+  oksana: 'Лелюк Оксана', lida: 'Цапок Лідія', alina: 'Оленич Аліна' };
 const DOCTORS = ['tanya', 'nastya'];
 const OTHER = 'Ще не знаю, потрібна порада лікаря';
 const GIFT = 'Подарунковий сертифікат', GIFT_SUMS = [2000, 3000, 4000, 5000, 10000], GIFT_KINDS = ['Електронний', 'Паперовий'];
@@ -933,35 +950,47 @@ if (isSeq) {
 
 // вікно з відеовідгуком — як перегляд відео в послугах: хрестик, клік повз відео або Esc; стрілками гортаємо інші відгуки
 if (document.getElementById('reel')) { const root = document.documentElement, reel = document.getElementById('reel');   // на сторінці послуг відеовідгуків немає
-  const v = reel.querySelector('video'), [prev, next] = reel.querySelectorAll('.rbtn'); let set = [], at = 0;
+  const v = reel.querySelector('video'), pic = reel.querySelector('img'), [prev, next] = reel.querySelectorAll('.rbtn'); let set = [], at = 0, loop = false;
   // поки відео вантажиться, стоїть його ж перший кадр (а не фото з картки) — перемикання без стрибка; кадри всього ряду підвантажуються при відкритті
-  const first = b => b.dataset.reel.replace('.mp4', '-first.webp');
+  const first = s => s.replace('.mp4', '-first.webp');
   const show = i => {
-    at = i; v.pause(); v.poster = first(set[i]); v.src = set[i].dataset.reel; v.muted = false;
-    prev.disabled = !i; next.disabled = i === set.length - 1; navRing(reel, (i + 1) / set.length);
-    reel.setAttribute('aria-label', set[i].getAttribute('aria-label'));
+    const { src, img, name } = set[i];   // src — відео, img — фото (data-pics у картці центру: після відео гортаються фото)
+    at = i; v.pause(); reel.classList.toggle('is-pic', !!img); reel.style.setProperty('--ar', loop ? 1.5 : .5625);
+    if (img) { v.removeAttribute('src'); v.load(); pic.src = img; pic.alt = name; } else { v.poster = first(src); v.src = src; v.muted = false; }
+    [1, 2].forEach(d => { const n = set[i + d]; if (n && n.img) new Image().src = n.img; });
+    if (loop && set.at(i - 1).img) new Image().src = set.at(i - 1).img;
+    prev.disabled = !loop && !i; next.disabled = !loop && i === set.length - 1; navRing(reel, (i + 1) / set.length);
+    reel.setAttribute('aria-label', name);
     if (!reel.open) { reel.showModal(); root.classList.add('modal-open'); }
-    v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    if (!img) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
   };
-  const go = d => { if (set[at + d]) show(at + d); };
+  const to = d => loop ? (at + d + set.length) % set.length : at + d;   // фото центру йдуть по колу: з першого «назад» — на останнє
+  const go = d => { if (set[to(d)]) show(to(d)); };
   prev.onclick = () => go(-1); next.onclick = () => go(1);
   // гортання пальцем і мишею, як у вікні на «Послугах»
   let sx = null, sy = 0;
   reel.addEventListener('touchstart', e => { const t = e.touches[0]; sx = e.touches.length === 1 ? t.clientX : null; sy = t.clientY; }, { passive: true });
   reel.addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); }, { passive: true });
-  let mx = null, moved = false; const slide = x => { v.style.transform = x ? `translateX(${x}px)` : ''; };
+  let mx = null, moved = false; const slide = x => [v, pic].forEach(n => { n.style.transform = x ? `translateX(${x}px)` : ''; });
   reel.addEventListener('pointerdown', e => { moved = false; if (e.pointerType !== 'mouse' || e.button || e.target.closest('button')) return; if (e.target === v && e.clientY > v.getBoundingClientRect().bottom - 80) return; mx = e.clientX; });   // смугу керування відео не чіпаємо
-  addEventListener('pointermove', e => { if (mx === null) return; const dx = e.clientX - mx; if (!moved && Math.abs(dx) < 6) return; moved = true; reel.classList.add('drag'); slide(dx * (set[at + (dx < 0 ? 1 : -1)] ? .6 : .15)); });
+  addEventListener('pointermove', e => { if (mx === null) return; const dx = e.clientX - mx; if (!moved && Math.abs(dx) < 6) return; moved = true; reel.classList.add('drag'); slide(dx * (set[to(dx < 0 ? 1 : -1)] ? .6 : .15)); });
   const drop = e => { if (mx === null) return; const dx = e.clientX - mx; mx = null; reel.classList.remove('drag'); slide(0); if (e.type === 'pointerup' && Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   reel.addEventListener('click', e => { if (moved) { moved = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   reel.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(d); } }, true);
-  reel.addEventListener('click', e => { if (e.target === reel || e.target.closest('.pol-x')) reel.close(); });
+  reel.addEventListener('click', e => {   // клік повз кадр закриває вікно, а промах поруч зі стрілкою (до 60 px) гортає
+    if (e.target.closest('.pol-x')) return reel.close();
+    if (e.target !== reel) return;
+    const near = [...reel.querySelectorAll('.rbtn')].findIndex(b => { const r = b.getBoundingClientRect(); return r.width && e.clientX > r.left - 60 && e.clientX < r.right + 60 && e.clientY > r.top - 60 && e.clientY < r.bottom + 60; });
+    if (near < 0) reel.close(); else go(near ? 1 : -1);
+  });
   reel.addEventListener('close', () => { root.classList.remove('modal-open'); v.pause(); v.removeAttribute('src'); v.load(); });
   document.querySelectorAll('[data-reel]').forEach(b => b.addEventListener('click', () => {
-    set = [...b.closest('.rw, .team').querySelectorAll('[data-reel]')].sort((x, y) => { const p = x.getBoundingClientRect(), q = y.getBoundingClientRect(); return p.top - q.top || p.left - q.left; });   // порядок як на екрані: зверху вниз
-    set.forEach(x => { new Image().src = first(x); });
-    show(set.indexOf(b));
+    const btns = [...b.closest('.rw, .team').querySelectorAll('[data-reel]')].sort((x, y) => { const p = x.getBoundingClientRect(), q = y.getBoundingClientRect(); return p.top - q.top || p.left - q.left; });   // порядок як на екрані: зверху вниз
+    loop = !!b.dataset.pics;   // картка центру гортається окремо, відео спеціалістів — окремо
+    set = btns.filter(x => loop ? x === b : !x.dataset.pics).flatMap(x => [{ b: x, src: x.dataset.reel, name: x.getAttribute('aria-label') }, ...(x.dataset.pics || '').split(';').filter(Boolean).map(p => { const [img, name] = p.split('|'); return { img, name }; })]);
+    set.forEach(x => { if (x.src) new Image().src = first(x.src); });
+    show(set.findIndex(x => x.b === b));
   }));
   // картка лікаря: клік по фото відкриває її відео (після перетягування клік гасить dragScroll)
   document.querySelectorAll('.team .doc').forEach(d => { const b = d.querySelector('[data-reel]'), p = d.querySelector('.plus'); d.addEventListener('click', e => { if (e.target.closest('a,button')) return; const to = (e.target.closest('.plate') && p) || b; if (to) to.click(); }); });

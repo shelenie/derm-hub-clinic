@@ -4,7 +4,7 @@ window.PRICES = [
   "id": "derm",
   "tab": "Дерматологія",
   "lead": "Діагностика і лікування шкіри обличчя та тіла у дорослих та дітей, перевірка і видалення утворень.",
-  "photo": "img/derm-face.jpg",
+  "photo": "img/ph-derm-face.webp",
   "pos": "50% 34%",
   "cards": [
    {
@@ -104,7 +104,7 @@ window.PRICES = [
     }
    },
    {
-    "ph": "img/consult.webp",
+    "ph": "img/ph-derm-face.webp",
     "matrix": {
      "cols": [
       "Тарабан Анастасія",
@@ -165,9 +165,19 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/consult.webp",
+       "img/ph-centre-5836.webp",
        "",
-       "Консультація дерматолога для дітей"
+       "Кабінет лікаря"
+      ],
+      [
+       "img/ph-derm-face.webp",
+       "",
+       "Огляд дерматоскопом"
+      ],
+      [
+       "img/ph-centre-5771.webp",
+       "",
+       "Кабінет лікаря з апаратами"
       ]
      ]
     }
@@ -415,9 +425,19 @@ window.PRICES = [
      "text": "Делікатне проколювання вушок для дітей від 2 років та дорослих. У Derm Hub ми проводимо проколювання вух за допомогою професійних систем STUDEX. Ви можете обрати класичну систему або сучасну беззвучну, яка особливо підходить для маленьких дітей, чутливих до гучних звуків.",
      "gal": [
       [
-       "img/f-gloves.webp",
+       "img/ph-centre-5474.webp",
        "",
-       "Проколювання вух"
+       "Кабінет косметології"
+      ],
+      [
+       "img/ph-centre-5466.webp",
+       "",
+       "Кушетка в кабінеті"
+      ],
+      [
+       "img/ph-centre-5478.webp",
+       "",
+       "Кабінет косметології"
       ]
      ],
      "steps": [
@@ -473,7 +493,7 @@ window.PRICES = [
   "id": "hair",
   "tab": "Трихологія",
   "lead": "Діагностика шкіри голови та волосся на апараті FotoFinder, відновлення та стимуляція.",
-  "photo": "img/tricho-scope.webp",
+  "photo": "img/ph-trich-doctor.webp",
   "pos": "60% 40%",
   "cards": [
    {
@@ -778,7 +798,7 @@ window.PRICES = [
     }
    },
    {
-    "ph": "img/f-eyeinj.jpg",
+    "ph": "img/ph-blanshynh-syringe.webp",
     "groups": [
      {
       "h": "Препарат центру",
@@ -830,9 +850,14 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/f-eyeinj.jpg",
+       "img/ph-blanshynh-syringe.webp",
        "",
-       "Внутрішньовогнищеві ін’єкції"
+       "Шприц із препаратом"
+      ],
+      [
+       "img/ph-trich-doctor.webp",
+       "",
+       "Огляд шкіри голови"
       ]
      ],
      "noFoot": "Повний перелік протипоказань визначить лікар на консультації."
@@ -923,9 +948,19 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/plasma.webp",
+       "img/ph-plazma-tube2.webp",
        "",
-       "Мезотерапія і плазмотерапія шкіри голови"
+       "Пробірка з плазмою"
+      ],
+      [
+       "img/ph-trich-doctor.webp",
+       "",
+       "Огляд шкіри голови"
+      ],
+      [
+       "img/ph-blanshynh-syringe.webp",
+       "",
+       "Шприц із препаратом"
       ]
      ]
     }
@@ -936,7 +971,7 @@ window.PRICES = [
   "id": "device",
   "tab": "Апаратна косметологія",
   "lead": "Лазер і радіочастоти працюють із судинами, пігментом, щільністю шкіри без ін’єкцій.",
-  "photo": "img/dir-device.webp",
+  "photo": "img/ph-volnewmer-mark.webp",
   "pos": "50% 50%",
   "cards": [
    {
@@ -1090,9 +1125,39 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/ph-volnewmer.webp",
+       "img/reel-volnewmer-1.webp",
+       "img/reel-volnewmer-1.mp4",
+       "Лікар проводить RF-ліфтинг Volnewmer"
+      ],
+      [
+       "img/ph-volnewmer-work1.webp",
        "",
-       "RF-ліфтинг Volnewmer"
+       "Лікар працює на апараті Volnewmer"
+      ],
+      [
+       "img/reel-volnewmer-2.webp",
+       "img/reel-volnewmer-2.mp4",
+       "Як проходить RF-ліфтинг Volnewmer"
+      ],
+      [
+       "img/ph-volnewmer-work3.webp",
+       "",
+       "Процедура Volnewmer у кабінеті"
+      ],
+      [
+       "img/reel-volnewmer-3.webp",
+       "img/reel-volnewmer-3.mp4",
+       "Обробка обличчя на Volnewmer"
+      ],
+      [
+       "img/ph-volnewmer-work2.webp",
+       "",
+       "RF-ліфтинг обличчя"
+      ],
+      [
+       "img/ph-volnewmer-work4.webp",
+       "",
+       "Лікар працює на апараті Volnewmer"
       ]
      ]
     }
@@ -1207,6 +1272,11 @@ window.PRICES = [
        "img/reel-yellow-3.webp",
        "img/reel-yellow-3.mp4",
        "Що можна усунути жовтим лазером"
+      ],
+      [
+       "img/ph-yellow-p6450.webp",
+       "",
+       "Лікар працює жовтим лазером"
       ]
      ]
     }
@@ -1312,11 +1382,6 @@ window.PRICES = [
        "img/reel-rf-2.webp",
        "img/reel-rf-2.mp4",
        "Як проходить процедура"
-      ],
-      [
-       "img/ph-rf-device.webp",
-       "",
-       "Апарат для RF-ліфтингу"
       ],
       [
        "img/reel-rf-3.webp",
@@ -1433,10 +1498,9 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/derm-face.jpg",
+       "img/ph-co2-5941.webp",
        "",
-       "Шліфування CO2 Medicalazer",
-       "50% 36%"
+       "Лазер CO2 Medicalaser у кабінеті"
       ]
      ]
     }
@@ -1447,7 +1511,7 @@ window.PRICES = [
   "id": "inj",
   "tab": "Ін’єкційна косметологія",
   "lead": "Якість шкіри, зволоження, зморшки.",
-  "photo": "img/f-eyeinj.jpg",
+  "photo": "img/ph-blanshynh-syringe.webp",
   "pos": "50% 35%",
   "cards": [
    {
@@ -1564,10 +1628,14 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/f-duo.webp",
+       "img/derm-face.jpg",
        "",
-       "Ботулінотерапія",
-       "50% 30%"
+       "Точки на обличчі"
+      ],
+      [
+       "img/ph-blanshynh-syringe.webp",
+       "",
+       "Шприц із препаратом"
       ]
      ]
     }
@@ -1730,7 +1798,12 @@ window.PRICES = [
       [
        "img/serum-poster.webp",
        "img/serum.mp4",
-       "Біоревіталізація"
+       "Крапля сироватки"
+      ],
+      [
+       "img/ph-blanshynh-syringe.webp",
+       "",
+       "Шприц із препаратом"
       ]
      ]
     }
@@ -1798,9 +1871,9 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/f-eyeinj.jpg",
+       "img/ph-blanshynh-syringe.webp",
        "",
-       "Ліполітики"
+       "Шприц із препаратом"
       ]
      ]
     }
@@ -2033,7 +2106,7 @@ window.PRICES = [
   "cta": "inj",
   "tab": "Контурна пластика",
   "lead": "Губи, вилиці, підборіддя.",
-  "photo": "img/f-lips.jpg",
+  "photo": "img/ph-huby-work.webp",
   "pos": "50% 30%",
   "cards": [
    {
@@ -2205,10 +2278,14 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/f-mona.jpg",
+       "img/ph-huby-work.webp",
        "",
-       "Скульптурне моделювання, ліфтинг, філери",
-       "50% 35%"
+       "Введення філера"
+      ],
+      [
+       "img/ph-blanshynh-syringe.webp",
+       "",
+       "Шприц із препаратом"
       ]
      ]
     }
@@ -2219,7 +2296,7 @@ window.PRICES = [
   "id": "care",
   "tab": "Доглядові процедури",
   "lead": "Чиста, зволожена шкіра без ін’єкцій.",
-  "photo": "img/f-gloves.webp",
+  "photo": "img/ph-aquapure-work.webp",
   "pos": "50% 45%",
   "cards": [
    {
@@ -2271,10 +2348,14 @@ window.PRICES = [
      "after": "Візьміть або сфотографуйте засоби, якими користуєтеся. Лікар скаже, які з них залишити.",
      "gal": [
       [
-       "img/f-goldgrid.webp",
+       "img/ph-centre-5771.webp",
        "",
-       "Косметологічна консультація",
-       "50% 30%"
+       "Кабінет лікаря з апаратами"
+      ],
+      [
+       "img/ph-centre-5836.webp",
+       "",
+       "Кабінет лікаря"
       ]
      ]
     }
@@ -2347,10 +2428,9 @@ window.PRICES = [
        "Етапи чистки AquaPure"
       ],
       [
-       "img/ph-aquapure-device.webp",
+       "img/ph-aquapure-work.webp",
        "",
-       "Апарат AquaPure з розчинами",
-       "50% 15%"
+       "Лікар проводить чистку AquaPure"
       ],
       [
        "img/reel-aquapure-2.webp",
@@ -2358,19 +2438,19 @@ window.PRICES = [
        "Насадки AquaPure в роботі"
       ],
       [
-       "img/ph-aquapure-work.webp",
+       "img/ph-aquapure-p6360.webp",
        "",
-       "Лікар проводить чистку AquaPure"
+       "Чистка обличчя на AquaPure"
       ],
       [
-       "img/ph-aquapure-heads.webp",
+       "img/ph-aquapure-p6373.webp",
        "",
-       "Насадки апарата AquaPure"
+       "Чистка обличчя на AquaPure"
       ],
       [
-       "img/ph-aquapure-bottles.webp",
+       "img/ph-aquapure-p6371.webp",
        "",
-       "Розчини для чистки AquaPure"
+       "Чистка обличчя на AquaPure"
       ]
      ]
     }
@@ -2625,11 +2705,11 @@ window.PRICES = [
   "id": "rehab",
   "tab": "Трихореабілітація",
   "lead": "Відновлення здоров’я шкіри голови та покращення стану волосся.",
-  "photo": "img/cta-hair.webp",
+  "photo": "img/ph-hair-steam.webp",
   "pos": "50% 40%",
   "cards": [
    {
-    "ph": "img/cta-hair.webp",
+    "ph": "img/ph-hair-wash2.webp",
     "who": [
      "oksana"
     ],
@@ -2718,14 +2798,9 @@ window.PRICES = [
        "Догляд за волоссям і результат"
       ],
       [
-       "img/ph-hair-wash2.webp",
+       "img/ph-hair-comb.webp",
        "",
-       "Миття й масаж шкіри голови"
-      ],
-      [
-       "img/reel-hair-2.webp",
-       "img/reel-hair-2.mp4",
-       "Догляд за волоссям по етапах"
+       "Розчісування волосся після догляду"
       ],
       [
        "img/ph-hair-salon.webp",
@@ -2733,24 +2808,14 @@ window.PRICES = [
        "Сушіння волосся"
       ],
       [
-       "img/ph-hair-comb.webp",
-       "",
-       "Розчісування волосся після догляду"
-      ],
-      [
-       "img/ph-hair-dry.webp",
-       "",
-       "Спеціалістка сушить волосся"
-      ],
-      [
        "img/ph-hair-dryer.webp",
        "",
        "Сушіння феном зі щіткою"
       ],
       [
-       "img/ph-hair-mirror.webp",
+       "img/ph-hair-dry.webp",
        "",
-       "Парова процедура в залі"
+       "Спеціалістка сушить волосся"
       ],
       [
        "img/ph-hair-shine.webp",
@@ -2761,7 +2826,7 @@ window.PRICES = [
     }
    },
    {
-    "ph": "img/tricho-scope.webp",
+    "ph": "img/ph-centre-6284.webp",
     "who": [
      "oksana"
     ],
@@ -2876,35 +2941,20 @@ window.PRICES = [
        "Парова процедура в залі"
       ],
       [
+       "img/ph-hair-p6178.webp",
+       "",
+       "Робота з волоссям"
+      ],
+      [
        "img/ph-hair-chair.webp",
        "",
        "Робота з волоссям у кріслі"
-      ],
-      [
-       "img/ph-hair-comb.webp",
-       "",
-       "Розчісування волосся після догляду"
-      ],
-      [
-       "img/ph-hair-dryer.webp",
-       "",
-       "Сушіння феном зі щіткою"
-      ],
-      [
-       "img/ph-hair-salon.webp",
-       "",
-       "Сушіння волосся"
-      ],
-      [
-       "img/ph-hair-shine.webp",
-       "",
-       "Волосся після процедури"
       ]
      ]
     }
    },
    {
-    "ph": "img/f-drip.webp",
+    "ph": "img/ph-tokio-line.webp",
     "who": [
      "oksana"
     ],
@@ -3017,29 +3067,9 @@ window.PRICES = [
        "Волосся після процедури"
       ],
       [
-       "img/reel-hair-2.webp",
-       "img/reel-hair-2.mp4",
-       "Догляд за волоссям по етапах"
-      ],
-      [
        "img/ph-tokio-shelf.webp",
        "",
        "Лінійка Tokio Inkarami в залі"
-      ],
-      [
-       "img/ph-hair-wash2.webp",
-       "",
-       "Миття й масаж шкіри голови"
-      ],
-      [
-       "img/ph-scalp-steam.webp",
-       "",
-       "Парова процедура"
-      ],
-      [
-       "img/ph-hair-dryer.webp",
-       "",
-       "Сушіння феном зі щіткою"
       ]
      ]
     }
@@ -3050,7 +3080,7 @@ window.PRICES = [
   "id": "body",
   "tab": "Естетика тіла",
   "lead": "Апаратний масаж, лазерна епіляція, лімфодренаж.",
-  "photo": "img/presso-spa.webp",
+  "photo": "img/ph-endo-thigh.webp",
   "pos": "50% 45%",
   "cards": [
    {
@@ -3327,9 +3357,19 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/presso-boot.webp",
+       "img/presso-spa.webp",
        "",
-       "Пресотерапія"
+       "Сеанс пресотерапії"
+      ],
+      [
+       "img/ph-presso-6160.webp",
+       "",
+       "Апарат і костюм для пресотерапії"
+      ],
+      [
+       "img/ph-presso-6166.webp",
+       "",
+       "Апарат для пресотерапії зблизька"
       ]
      ]
     }
@@ -3599,6 +3639,16 @@ window.PRICES = [
        "img/ph-epil-face.webp",
        "",
        "Лазерна епіляція обличчя"
+      ],
+      [
+       "img/ph-epil-p6343.webp",
+       "",
+       "Лазерна епіляція ніг"
+      ],
+      [
+       "img/ph-epil-p6388.webp",
+       "",
+       "Спеціалістка працює лазером"
       ]
      ]
     }
@@ -3609,6 +3659,7 @@ window.PRICES = [
 window.EQUIP = {
  "fotofinder": {
   "title": "FotoFinder і трихоскопія",
+  "photo": "img/ph-trich-screen2.webp",
   "svc": [
    "Консультація дерматолога",
    "Консультація трихолога з трихоскопією"
@@ -3633,12 +3684,51 @@ window.EQUIP = {
    "Багато родимок",
    "Випадає волосся",
    "Свербить шкіра голови"
+  ],
+  "gal": [
+   [
+    "img/ph-trich-screen2.webp",
+    "Лікар показує результат на екрані"
+   ],
+   [
+    "img/ph-trich-monitor.webp",
+    "Волосся під збільшенням на моніторі"
+   ],
+   [
+    "img/ph-derm-face.webp",
+    "Огляд обличчя камерою FotoFinder"
+   ],
+   [
+    "img/ph-trich-device.webp",
+    "Камера FotoFinder на шкірі голови"
+   ],
+   [
+    "img/ph-trich-exam.webp",
+    "Огляд шкіри голови"
+   ],
+   [
+    "img/ph-trich-close.webp",
+    "Трихоскопія зблизька"
+   ],
+   [
+    "img/ph-trich-p6421.webp",
+    "Огляд шкіри голови камерою"
+   ],
+   [
+    "img/ph-trich-talk.webp",
+    "Трихоскопія на FotoFinder"
+   ],
+   [
+    "img/ph-trich-explain.webp",
+    "Лікар пояснює результат"
+   ]
   ]
  },
  "volnewmer": {
   "svc": [
    "RF-ліфтинг Volnewmer"
   ],
+  "photo": "img/ph-volnewmer-5902.webp",
   "parts": [
    [
     "Що це",
@@ -3647,6 +3737,28 @@ window.EQUIP = {
    [
     "Як проходить",
     "Насадку прикладають до шкіри. Вона гріє глибокі шари, а водяне охолодження захищає поверхню. Зони і кількість імпульсів підбирають на консультації."
+   ]
+  ],
+  "gal": [
+   [
+    "img/ph-volnewmer-5902.webp",
+    "Апарат Volnewmer"
+   ],
+   [
+    "img/ph-volnewmer-5892.webp",
+    "Екран і маніпули Volnewmer"
+   ],
+   [
+    "img/ph-volnewmer-5891.webp",
+    "Насадка Volnewmer зблизька"
+   ],
+   [
+    "img/ph-volnewmer-5888.webp",
+    "Апарат Volnewmer"
+   ],
+   [
+    "img/ph-volnewmer-5894.webp",
+    "Апарат Volnewmer"
    ]
   ]
  },
@@ -3665,6 +3777,40 @@ window.EQUIP = {
     "Як проходить",
     "Лікар проходить лазером по потрібних ділянках. Шкіра після процедури не травмується."
    ]
+  ],
+  "gal": [
+   [
+    "img/ph-yellow-5865.webp",
+    "Жовтий лазер Asclepion у кабінеті"
+   ],
+   [
+    "img/ph-yellow-5867.webp",
+    "Захисні окуляри для роботи з лазером"
+   ],
+   [
+    "img/ph-yellow-5878.webp",
+    "Лазер Asclepion QuadroStar PRO зблизька"
+   ],
+   [
+    "img/ph-yellow-5864.webp",
+    "Жовтий лазер Asclepion QuadroStar PRO"
+   ],
+   [
+    "img/ph-yellow-5866.webp",
+    "Жовтий лазер Asclepion QuadroStar PRO"
+   ],
+   [
+    "img/ph-yellow-5869.webp",
+    "Жовтий лазер Asclepion QuadroStar PRO"
+   ],
+   [
+    "img/ph-yellow-5874.webp",
+    "Жовтий лазер Asclepion QuadroStar PRO"
+   ],
+   [
+    "img/ph-yellow-5880.webp",
+    "Жовтий лазер Asclepion QuadroStar PRO"
+   ]
   ]
  },
  "epilation": {
@@ -3680,6 +3826,32 @@ window.EQUIP = {
    [
     "Як проходить",
     "Лазером проходять по зоні, волосся потім випадає поступово. Волоски ростуть не одночасно, тому потрібен курс, а не одна процедура."
+   ]
+  ],
+  "gal": [
+   [
+    "img/ph-epil-6159.webp",
+    "Апарат FENIX для лазерної епіляції"
+   ],
+   [
+    "img/ph-epil-6149.webp",
+    "Маніпула лазера"
+   ],
+   [
+    "img/ph-epil-6139.webp",
+    "Апарат FENIX для лазерної епіляції"
+   ],
+   [
+    "img/ph-epil-6142.webp",
+    "Апарат FENIX для лазерної епіляції"
+   ],
+   [
+    "img/ph-epil-6146.webp",
+    "Апарат FENIX для лазерної епіляції"
+   ],
+   [
+    "img/ph-epil-6152.webp",
+    "Апарат FENIX для лазерної епіляції"
    ]
   ]
  },
@@ -3697,10 +3869,29 @@ window.EQUIP = {
     "Як проходить",
     "Лазер діє точками, а між ними лишається неушкоджена шкіра: вона допомагає загоєнню. Догляд після процедури пояснить лікар."
    ]
+  ],
+  "gal": [
+   [
+    "img/ph-co2-5941.webp",
+    "Лазер CO2 Medicalaser у кабінеті"
+   ],
+   [
+    "img/ph-co2-5935.webp",
+    "Маніпула CO2 лазера"
+   ],
+   [
+    "img/ph-co2-5939.webp",
+    "Екран лазера Medicalaser"
+   ],
+   [
+    "img/ph-co2-5929.webp",
+    "Лазер CO2 Medicalaser"
+   ]
   ]
  },
  "tricho": {
   "title": "Трихореабілітаційний кабінет",
+  "photo": "img/ph-centre-6282.webp",
   "svc": [
    "Реабілітація шкіри голови",
    "Терапія волосся",
@@ -3717,12 +3908,60 @@ window.EQUIP = {
     "З чого почати",
     "З консультації трихолога. Він з’ясує причину і підбере процедури."
    ]
+  ],
+  "gal": [
+   [
+    "img/ph-scalp-6260.webp",
+    "Зона миття й догляду за шкірою голови"
+   ],
+   [
+    "img/ph-centre-6269.webp",
+    "Зона миття й догляду за шкірою голови"
+   ],
+   [
+    "img/ph-centre-6282.webp",
+    "Зона миття й догляду за шкірою голови"
+   ],
+   [
+    "img/ph-centre-6288.webp",
+    "Зона миття й догляду за шкірою голови"
+   ],
+   [
+    "img/ph-centre-6232.webp",
+    "Зал для догляду за волоссям"
+   ],
+   [
+    "img/ph-centre-6243.webp",
+    "Зал для догляду за волоссям"
+   ],
+   [
+    "img/ph-centre-6253.webp",
+    "Зал для догляду за волоссям"
+   ],
+   [
+    "img/ph-centre-6262.webp",
+    "Зал для догляду за волоссям"
+   ],
+   [
+    "img/ph-centre-6264.webp",
+    "Зал для догляду за волоссям"
+   ],
+   [
+    "img/ph-centre-6290.webp",
+    "Зал для догляду за волоссям"
+   ],
+   [
+    "img/ph-centre-6293.webp",
+    "Зал для догляду за волоссям"
+   ],
+   [
+    "img/ph-centre-6294.webp",
+    "Зал для догляду за волоссям"
+   ]
   ]
  },
  "rf": {
   "title": "Мікроголковий RF-ліфтинг",
-  "photo": "img/f-lips.jpg",
-  "pos": "50% 30%",
   "svc": [
    "Мікроголковий RF-ліфтинг"
   ],
@@ -3734,6 +3973,32 @@ window.EQUIP = {
    [
     "Як проходить",
     "Тонкі голки входять у шкіру і прогрівають її зсередини. Курс — 4–6 візитів."
+   ]
+  ],
+  "gal": [
+   [
+    "img/ph-rf-5910.webp",
+    "Апарат для мікроголкового RF-ліфтингу в кабінеті"
+   ],
+   [
+    "img/ph-rf-device.webp",
+    "Апарат для RF-ліфтингу"
+   ],
+   [
+    "img/ph-rf-5918.webp",
+    "Маніпула апарата зблизька"
+   ],
+   [
+    "img/ph-rf-5914.webp",
+    "Апарат для мікроголкового RF-ліфтингу"
+   ],
+   [
+    "img/ph-rf-5919.webp",
+    "Апарат для мікроголкового RF-ліфтингу"
+   ],
+   [
+    "img/ph-rf-5922.webp",
+    "Апарат для мікроголкового RF-ліфтингу"
    ]
   ]
  },
@@ -3751,6 +4016,40 @@ window.EQUIP = {
     "Як проходить",
     "Спеціаліст веде по шкірі валиком зі сферами. Можна почати з пробного сеансу, далі є курси на 5 і 10 сеансів."
    ]
+  ],
+  "gal": [
+   [
+    "img/ph-endo-6119.webp",
+    "Апарат для ендосфера-терапії"
+   ],
+   [
+    "img/ph-endo-6127.webp",
+    "Мікросфери маніпули зблизька"
+   ],
+   [
+    "img/ph-endo-6133.webp",
+    "Маніпула апарата"
+   ],
+   [
+    "img/ph-endo-6116.webp",
+    "Апарат для ендосфера-терапії"
+   ],
+   [
+    "img/ph-endo-6121.webp",
+    "Апарат для ендосфера-терапії"
+   ],
+   [
+    "img/ph-endo-6128.webp",
+    "Апарат для ендосфера-терапії"
+   ],
+   [
+    "img/ph-endo-6132.webp",
+    "Апарат для ендосфера-терапії"
+   ],
+   [
+    "img/ph-endo-6136.webp",
+    "Апарат для ендосфера-терапії"
+   ]
   ]
  },
  "presso": {
@@ -3766,6 +4065,111 @@ window.EQUIP = {
    [
     "Як проходить",
     "Ви вдягаєте спеціальний костюм, він почергово наповнюється повітрям і м’яко стискає різні ділянки тіла. Сеанс триває 30, 45 або 60 хвилин."
+   ]
+  ],
+  "gal": [
+   [
+    "img/ph-presso-6160.webp",
+    "Апарат і костюм для пресотерапії"
+   ],
+   [
+    "img/ph-presso-6166.webp",
+    "Апарат для пресотерапії зблизька"
+   ],
+   [
+    "img/ph-presso-6167.webp",
+    "Апарат для пресотерапії"
+   ],
+   [
+    "img/ph-presso-6170.webp",
+    "Апарат для пресотерапії"
+   ],
+   [
+    "img/ph-presso-6175.webp",
+    "Апарат для пресотерапії"
+   ],
+   [
+    "img/ph-presso-6176.webp",
+    "Апарат для пресотерапії"
+   ]
+  ]
+ },
+ "aquapure": {
+  "title": "AquaPure",
+  "svc": [
+   "Апаратна чистка AquaPure"
+  ],
+  "parts": [
+   [
+    "Що це",
+    "Апарат чистить пори водою й сироватками, без видавлювання."
+   ],
+   [
+    "Як проходить",
+    "Насадка з м’яким вакуумом збирає себум, чорні цятки й відмерлі клітини. Потім апарат допомагає активним речовинам проникнути в шкіру, тонізує її мікрострумами й заспокоює холодом."
+   ]
+  ],
+  "gal": [
+   [
+    "img/ph-aquapure-6225.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-device.webp",
+    "Апарат AquaPure з розчинами",
+    "50% 15%"
+   ],
+   [
+    "img/ph-aquapure-heads.webp",
+    "Насадки апарата AquaPure"
+   ],
+   [
+    "img/ph-aquapure-bottles.webp",
+    "Розчини для чистки AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6220.webp",
+    "Насадки AquaPure зблизька"
+   ],
+   [
+    "img/ph-aquapure-6217.webp",
+    "Змінні насадки AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6195.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6201.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6206.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6207.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6210.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6212.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6213.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6218.webp",
+    "Апарат AquaPure"
+   ],
+   [
+    "img/ph-aquapure-6229.webp",
+    "Апарат AquaPure"
    ]
   ]
  },
@@ -3800,6 +4204,50 @@ window.EQUIP = {
    "Зневоднена шкіра",
    "Втрата об’єму",
    "Нечіткий овал обличчя"
+  ],
+  "gal": [
+   [
+    "img/ph-blanshynh-syringe.webp",
+    "Підготовка до ін’єкції"
+   ],
+   [
+    "img/plasma.webp",
+    "Пробірки з плазмою",
+    "46% 50%"
+   ],
+   [
+    "img/serum-poster.webp",
+    "Крапля сироватки",
+    "60% 50%"
+   ],
+   [
+    "img/derm-face.jpg",
+    "Розмітка точок на обличчі"
+   ],
+   [
+    "img/ph-huby-smile2.webp",
+    "Контурна пластика губ"
+   ],
+   [
+    "img/f-eyeinj.jpg",
+    "Ін’єкція в зоні очей"
+   ],
+   [
+    "img/ph-plazma-tube.webp",
+    "Пробірка для плазмотерапії"
+   ],
+   [
+    "img/cta-inj.webp",
+    "Ін’єкційна косметологія"
+   ],
+   [
+    "img/f-mona.jpg",
+    "Розмітка обличчя"
+   ],
+   [
+    "img/f-statue.webp",
+    "Контур губ"
+   ]
   ]
  }
 };

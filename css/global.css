@@ -1146,6 +1146,9 @@ html .btn.btn.btn.btn.btn,html .more-btn.more-btn.more-btn,.dd-done.dd-done{font
   /* Reels: вертикальне відео 9:16, завжди вміщається у вікно */
   video.eq-ph{aspect-ratio:9/16;max-height:calc(100dvh - 220px);width:auto;max-width:100%;margin-inline:auto}
 }
+/* обладнання: фото апарата гортаються */
+.eq-gal{position:relative}.eq-gal .rail-nav{display:flex;justify-content:flex-end;margin:var(--sp-s) 0 0}
+@media (min-width:701px){.eq-gal{position:sticky;top:clamp(32px,4vw,56px)}.eq-gal .eq-ph{position:static;max-height:calc(100dvh - 240px)}}
 /* контакти: Telegram, Viber та Instagram в один рядок */
 @media (min-width:901px){.fc-list{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}}
 @media (min-width:901px) and (max-width:1040px){.ba-sec .case .case-cap{padding-inline:var(--sp-m)}.case-cap b{font-size:15px;letter-spacing:-.01em}.case-cap small{letter-spacing:-.02em}}
@@ -1786,3 +1789,14 @@ html .footer .bigword.bw-on{color:transparent}
 .ck-no{padding:0 var(--sp-s,12px);background:none;color:var(--ink2)}.ck-no:hover{color:var(--red)}
 @media (max-width:640px){.cookie{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:none;flex-direction:column;align-items:stretch;gap:var(--sp-s);padding:var(--sp-m)}.ck-yes{flex:1}}
 .fb-legal-r a[hidden]{display:none}.fb-legal-r{display:flex;flex-wrap:wrap;gap:var(--sp-xs) var(--sp-m)}
+
+/* FotoFinder на телефоні: інший кадр, монітор праворуч */
+@media (max-width:700px){#equipment [data-eq=fotofinder] img{object-position:100% 52% !important}}
+
+/* Картка контактів — біла на бежевому фоні; вікна на головній — білі, як вікна процедур на сторінці послуг */
+html .foot-card{background:var(--white)}
+html .svc-modal,html .svc-modal .svc-detail{background:var(--white)}
+html .svc-modal::after{background:linear-gradient(180deg,rgba(var(--white-rgb),0),var(--white))}
+html .svc-modal .d-list li{background:var(--cream)}
+html .svc-modal .pol-x{background:var(--cream)}
+html .svc-modal .pol-x:hover{background:var(--red)}

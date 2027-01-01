@@ -65,7 +65,12 @@
     '<button type="button" class="rbtn gv-p" aria-label="Попереднє"><i class="arw arw-l" aria-hidden="true"></i></button><button type="button" class="rbtn gv-n" aria-label="Наступне"><i class="arw" aria-hidden="true"></i></button>';
   document.body.append(view);
   const [vid, pic, , vPrev, vNext] = view.children; let set = [], ars = [], at = 0;
-  view.addEventListener('click', e => { if (e.target === view || e.target.closest('.pol-x')) view.close(); });
+  view.addEventListener('click', e => {   // клік повз кадр закриває вікно, а промах поруч зі стрілкою (до 60 px) гортає
+    if (e.target.closest('.pol-x')) return view.close();
+    if (e.target !== view) return;
+    const near = [...view.querySelectorAll('.rbtn')].findIndex(b => { const r = b.getBoundingClientRect(); return r.width && e.clientX > r.left - 60 && e.clientX < r.right + 60 && e.clientY > r.top - 60 && e.clientY < r.bottom + 60; });
+    if (near < 0) view.close(); else go(near ? 1 : -1);
+  });
   // звук зупиняємо за атрибутом open, а не за подією close: подія може запізнитися, коли вкладка не у фокусі
   new MutationObserver(() => { if (!view.open) { vid.pause(); vid.removeAttribute('src'); vid.load(); } }).observe(view, { attributes: true, attributeFilter: ['open'] });
   const show = i => {

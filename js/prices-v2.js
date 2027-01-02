@@ -1628,8 +1628,8 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/derm-face-poster.webp",
-       "img/derm-face.mp4",
+       "img/derm-face-2-poster.webp",
+       "img/derm-face-2.mp4",
        "Точки на обличчі"
       ],
       [

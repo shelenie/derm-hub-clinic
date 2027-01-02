@@ -75,7 +75,7 @@ const GAL = {
     ['img/ph-blanshynh-syringe.webp', '', 'Шприц із препаратом'],
   ],
   'botulinum-therapy': [
-    ['img/derm-face-poster.webp', 'img/derm-face.mp4', 'Точки на обличчі'],
+    ['img/derm-face-2-poster.webp', 'img/derm-face-2.mp4', 'Точки на обличчі'],
     ['img/ph-blanshynh-syringe.webp', '', 'Шприц із препаратом'],
   ],
   'biorevitalization': [

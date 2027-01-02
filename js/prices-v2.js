@@ -4,7 +4,7 @@ window.PRICES = [
   "id": "derm",
   "tab": "Дерматологія",
   "lead": "Діагностика і лікування шкіри обличчя та тіла у дорослих та дітей, перевірка і видалення утворень.",
-  "photo": "img/ph-derm-face.webp",
+  "photo": "img/ph-derm-face-2.webp",
   "pos": "50% 34%",
   "cards": [
    {
@@ -96,7 +96,7 @@ window.PRICES = [
        "Діагностика й видалення папілом"
       ],
       [
-       "img/ph-derm-face.webp",
+       "img/ph-derm-face-2.webp",
        "",
        "Огляд обличчя дерматоскопом"
       ]
@@ -104,7 +104,7 @@ window.PRICES = [
     }
    },
    {
-    "ph": "img/ph-derm-face.webp",
+    "ph": "img/ph-derm-face-2.webp",
     "matrix": {
      "cols": [
       "Тарабан Анастасія",
@@ -170,7 +170,7 @@ window.PRICES = [
        "Кабінет лікаря"
       ],
       [
-       "img/ph-derm-face.webp",
+       "img/ph-derm-face-2.webp",
        "",
        "Огляд дерматоскопом"
       ],
@@ -208,7 +208,7 @@ window.PRICES = [
        "Трихоскопія на FotoFinder"
       ],
       [
-       "img/ph-derm-face.webp",
+       "img/ph-derm-face-2.webp",
        "",
        "Огляд обличчя дерматоскопом"
       ],
@@ -402,7 +402,7 @@ window.PRICES = [
        "Діагностика й видалення папілом"
       ],
       [
-       "img/ph-derm-face.webp",
+       "img/ph-derm-face-2.webp",
        "",
        "Огляд обличчя дерматоскопом"
       ],
@@ -743,7 +743,7 @@ window.PRICES = [
        "Волосся під збільшенням на моніторі"
       ],
       [
-       "img/ph-derm-face.webp",
+       "img/ph-derm-face-2.webp",
        "",
        "Огляд обличчя дерматоскопом"
       ]
@@ -2106,7 +2106,7 @@ window.PRICES = [
   "cta": "inj",
   "tab": "Контурна пластика",
   "lead": "Губи, вилиці, підборіддя.",
-  "photo": "img/ph-huby-work.webp",
+  "photo": "img/ph-huby-work-2.webp",
   "pos": "50% 30%",
   "cards": [
    {
@@ -2207,7 +2207,7 @@ window.PRICES = [
        "Як проходить контурна пластика губ"
       ],
       [
-       "img/ph-huby-work.webp",
+       "img/ph-huby-work-2.webp",
        "",
        "Введення філера в губи"
       ]
@@ -2278,7 +2278,7 @@ window.PRICES = [
      ],
      "gal": [
       [
-       "img/ph-huby-work.webp",
+       "img/ph-huby-work-2.webp",
        "",
        "Введення філера"
       ],
@@ -3695,7 +3695,7 @@ window.EQUIP = {
     "Волосся під збільшенням на моніторі"
    ],
    [
-    "img/ph-derm-face.webp",
+    "img/ph-derm-face-2.webp",
     "Огляд обличчя камерою FotoFinder"
    ],
    [

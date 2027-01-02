@@ -1,6 +1,11 @@
 // Головна: 8 напрямків рядками, відкритий лише один
 (() => {
   const rows = [...document.querySelectorAll('.dr-row')];
+  // фото при наведенні: рівно на три рядки, від лінії до лінії (рядки бувають різної висоти, тому міряємо)
+  const fit = () => { const h = rows.map(r => r.querySelector('h3').getBoundingClientRect().height);
+    rows.forEach((r, i) => { const s = Math.max(0, Math.min(i - 1, rows.length - 3)); const up = h.slice(s, i).reduce((a, b) => a + b, 0);
+      r.style.setProperty('--ph3-t', -up - (s ? 1 : 0) + 'px'); r.style.setProperty('--ph3-h', h.slice(s, s + 3).reduce((a, b) => a + b, 0) + (s ? 1 : 0) + 'px'); }); };
+  if (rows.length > 2) { fit(); const ro = new ResizeObserver(fit); rows.forEach(r => ro.observe(r.querySelector('h3'))); addEventListener('resize', fit); }
   const set = (r, o) => { r.classList.toggle('open', o); r.querySelector('.dr-btn').setAttribute('aria-expanded', o); r.querySelector('.dr-body').inert = !o; };
   rows.forEach(r => r.querySelector('.dr-btn').addEventListener('click', () => { const o = !r.classList.contains('open'); rows.forEach(x => set(x, x === r && o)); }));
   // опис напрямку розбивається на рядки (як splitLines на еталоні), щоб рядки виростали знизу вгору

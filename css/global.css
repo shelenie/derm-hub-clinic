@@ -1800,3 +1800,9 @@ html .svc-modal::after{background:linear-gradient(180deg,rgba(var(--white-rgb),0
 html .svc-modal .d-list li{background:var(--cream)}
 html .svc-modal .pol-x{background:var(--cream)}
 html .svc-modal .pol-x:hover{background:var(--red)}
+
+/* Підпис у футері: спокійний стан — як сусідній текст; при наведенні «Crafted by» темніє, ім'я червоне */
+.fb-by{display:inline-block;white-space:nowrap}
+.fb-by :is(span,b){font-weight:inherit;color:var(--ink3);transition:color .25s}
+.fb-by:is(:hover,:focus-visible) span{color:var(--ink)}
+.fb-by:is(:hover,:focus-visible) b{color:var(--red)}

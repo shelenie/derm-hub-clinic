@@ -41,6 +41,8 @@
   /* фото по центру середньої колонки і свого рядка; у відкритому тягнеться до рівних полів згори і знизу */
   .dr-ph{display:block;position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:var(--ph-w);height:clamp(var(--ph-h),100% - 2*var(--py),var(--ph-h)*1.4);border-radius:var(--r-l);overflow:hidden;pointer-events:none;clip-path:inset(50% 0 50% 0 round var(--r-l));transition:clip-path .35s cubic-bezier(.76,0,.24,1)}   /* закривається за .45с, відкривається за .8с (як на еталоні); нове фото лягає зверху */
   .dr-ph img{display:block;width:100%;height:100%;object-fit:cover;scale:1.22;transition:scale .9s cubic-bezier(.19,1,.22,1)}
+  /* закритий рядок: фото рівно на три рядки, від лінії до лінії, на будь-якому екрані (раніше висота йшла від ширини вікна і не збігалась із рядками) */
+  .dr .dr-row:not(.open,.open + .dr-row,:has(+ .open)) .dr-ph{top:var(--ph3-t,0);bottom:auto;height:var(--ph3-h,var(--ph-h));translate:-50% 0}
   .dr-row.open .dr-ph{clip-path:inset(0 round var(--r-l));transition-duration:.5s}
   .dr-row.open .dr-ph img{scale:1}
   /* крайні рядки: фото не вилазить за список; сусіди відкритого: лише трохи заходить на бежеве, не на чуже фото */
